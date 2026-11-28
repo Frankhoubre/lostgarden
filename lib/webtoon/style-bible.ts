@@ -27,6 +27,11 @@ export type StyleBible = {
   canon?: Record<string, string[]>;
   /** Characters who never speak: a line given to them belongs to someone else. */
   mute?: string[];
+  /**
+   * The strip keeps the rendering of the source film (its light, its materials, its palette)
+   * instead of redrawing it flat: the film frames are then a rendering reference too.
+   */
+  faithful?: boolean;
   /** Characters who never hold a weapon: a blade "of theirs" is a misreading of the frame. */
   unarmed?: string[];
 };
@@ -100,10 +105,45 @@ export const FLAT_WEBTOON_BIBLE: StyleBible = {
   ],
 };
 
+/**
+ * FAITHFUL TO THE FILM: the strip looks like the film it adapts. Nothing is
+ * simplified or restyled; the frames of the film attached to each panel give
+ * the rendering as well as the design, and the panel is that same world
+ * recomposed for a vertical page. For a film whose look is the point (a
+ * painted micro-drama, a 3D short), where the flat style would lose it.
+ */
+export const FILM_FAITHFUL_BIBLE: StyleBible = {
+  id: "film-faithful-v1",
+  faithful: true,
+  base:
+    "A webtoon panel adapted from a finished film, drawn in exactly the visual style of that film. The reference frames of the film are the authority for everything: the character designs, the way surfaces, skin, fabric, metal and water are rendered, the brushwork or shading, the lighting, the contrast, the atmosphere and the palette. A reader who knows the film must believe this panel is a frame of it, recomposed for a vertical page. Do not simplify, flatten, restyle or modernise anything: no added outlines if the film has none, no cel shading if the film is painted, no extra saturation, no change of mood.",
+  rendering: [
+    "Single illustration, one scene only, no collage, no split screen, no page layout, no multiple panels.",
+    "Same level of detail, same light direction and same colour grading as the reference frames of the film; dark scenes stay dark, with the subject still readable.",
+    "The same character keeps exactly the same face, age, hair, clothes and proportions in every panel, as the character sheets and the film frames show them.",
+    "Composition designed for a vertical webtoon panel read on a phone: the subject stays readable at small size, the eye reads top to bottom. Recompose the shot for the requested ratio (extend the set above and below as the film would show it) instead of stretching or cropping a frame.",
+    "The artwork fills the whole image edge to edge with no frame, border, margin or vignette drawn into it.",
+  ],
+  palettes: {},
+  negative: [
+    "No text, letters, numbers, logo, signature, watermark, subtitle or caption anywhere in the image.",
+    "No speech bubbles and no panel borders drawn in the artwork.",
+    "No extra characters, animals or creatures unless named in the prompt.",
+    "No change of art style from the film: no flat cartoon redraw, no manga or anime restyle, no photographic realism unless the film is photographic.",
+  ],
+};
+
 export const STYLE_BIBLES: Record<string, StyleBible> = {
   [STYLE_BIBLE.id]: STYLE_BIBLE,
   [FLAT_WEBTOON_BIBLE.id]: FLAT_WEBTOON_BIBLE,
+  [FILM_FAITHFUL_BIBLE.id]: FILM_FAITHFUL_BIBLE,
 };
+
+/** The styles a project can choose from, in the order the studio shows them. */
+export const PROJECT_STYLES: { id: string; title: string; text: string }[] = [
+  { id: FILM_FAITHFUL_BIBLE.id, title: "Fidèle au film", text: "Les cases gardent le rendu de la vidéo : sa lumière, ses matières, sa palette. Pour un film dont le style fait l'identité." },
+  { id: FLAT_WEBTOON_BIBLE.id, title: "Webtoon à plats", text: "Le film est redessiné en aplats nets et traits propres, comme une page de webtoon hebdomadaire. Plus simple, plus graphique." },
+];
 
 /** The bible of a script or project; the Lost Garden one when the id is unknown. */
 export function bibleFor(id: string | undefined | null): StyleBible {

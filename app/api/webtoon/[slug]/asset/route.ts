@@ -151,7 +151,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   const base = [
     body.prompt?.trim() ? body.prompt.trim() : prepared,
     webtonize
-      ? "WEBTONIZE: the first reference image is the author's own picture of this subject, in another style (a photo, a painting, a 3D render, a sketch). Convert it: the same subject, recognisable at a glance, redrawn in the flat webtoon style of the series (clean line art, cel shading, the palette treatment described), as the sheet described above. Do not redesign, simplify away or add anything."
+      ? "WEBTONIZE: the first reference image is the author's own picture of this subject, in another style (a photo, a painting, a 3D render, a sketch). Convert it: the same subject, recognisable at a glance, redrawn in " + (bible.faithful ? "the rendering of the film described above (its light, its materials, its palette)" : "the flat webtoon style of the series (clean line art, cel shading, the palette treatment described)") + ", as the sheet described above. Do not redesign, simplify away or add anything."
       : "",
   ]
     .filter(Boolean)
@@ -159,7 +159,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   const roles = references.map((r, i) => {
     const role = r.tags.includes("webtonize")
       ? "THE SUBJECT TO WEBTONIZE: redraw exactly this subject (every part of its design, its clothes or materials, its colours, its proportions, its distinctive details) in the webtoon style described above; change only the rendering, never the design"
-      : r.kind === "style" ? "rendering reference only: copy its flatness, line weight and colour treatment, nothing of its content" : r.tags.includes("own") ? "the design to follow, given by the author" : r.tags.includes("film") ? (kind === "location" ? "the place as the finished film shows it: copy the place only; the characters and creatures in the frame are NOT to be drawn" : "the subject as the finished film shows it: copy its design exactly, ignore the rendering and the rest of the frame") : r.id === asset.id ? "the current image of this place: keep the design of the place, not its viewpoint, and never the characters or creatures it shows" : "an earlier sheet: copy the design only, never its layout, its extra views or its portraits";
+      : r.kind === "style" ? (bible.faithful ? "rendering reference only: copy its rendering, light and colour treatment, nothing of its content" : "rendering reference only: copy its flatness, line weight and colour treatment, nothing of its content") : r.tags.includes("own") ? "the design to follow, given by the author" : r.tags.includes("film") ? (kind === "location" ? "the place as the finished film shows it: copy the place only; the characters and creatures in the frame are NOT to be drawn" : (bible.faithful ? "the subject as the finished film shows it: copy its design AND its rendering exactly, ignore the rest of the frame" : "the subject as the finished film shows it: copy its design exactly, ignore the rendering and the rest of the frame")) : r.id === asset.id ? "the current image of this place: keep the design of the place, not its viewpoint, and never the characters or creatures it shows" : "an earlier sheet: copy the design only, never its layout, its extra views or its portraits";
     return `image ${i + 1} is ${r.name} (${role})`;
   });
   const promptFor = (fix?: string) => [base, roles.length ? `REFERENCE IMAGES, in order: ${roles.join("; ")}.` : "", fix ?? ""].filter(Boolean).join("\n\n");

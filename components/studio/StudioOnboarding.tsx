@@ -1,5 +1,6 @@
 "use client";
 
+import { PROJECT_STYLES } from "@/lib/webtoon/style-bible";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StudioBibleStep } from "@/components/studio/StudioBibleStep";
@@ -278,6 +279,18 @@ function SourceStep({ project, updateProject, notify, onNext }: { project: Studi
           ))}
         </div>
       </section>
+      <section className="space-y-3">
+        <h2 className="font-display text-lg text-lily">Quel style pour les cases ?</h2>
+        <div className="studio-source-grid">
+          {PROJECT_STYLES.map((s) => (
+            <button key={s.id} type="button" className={`studio-card studio-source ${project.style === s.id ? "is-on" : ""}`} onClick={() => updateProject((p) => ({ ...p, style: s.id }))}>
+              <b>{s.title}</b>
+              <span>{s.text}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-lily/60">Le style vaut pour tout le projet. En changer plus tard demande de regénérer les cases déjà dessinées.</p>
+      </section>
       {project.source !== "scratch" ? (
         <section className="studio-card space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -366,6 +379,9 @@ function FramesStep({
       const videoInfo = await extractFrames({
         file,
         skip,
+        // Written at the start, not at the end: an extraction cut by an error or a closed tab is then
+        // recognised as the same video and resumes, where it used to read and send everything again.
+        onInfo: (info) => updateProject((p) => ({ ...p, video: { name: file.name, duration: info.duration, width: info.width, height: info.height, interval: 1 } })),
         onFrame: async (seconds, blob) => {
           const src = await uploadFrame(project.id, seconds, blob);
           collected.current.push({ src, seconds });

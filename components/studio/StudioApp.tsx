@@ -235,6 +235,10 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
     };
   }, [menuOpen]);
   const [loaded, setLoaded] = useState(false);
+  /** Why the stored draft could not be read, when it could not: saving is refused until a read succeeds. */
+  const [loadFailed, setLoadFailed] = useState<string | null>(null);
+  const loadFailedRef = useRef(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   /**
    * The version of the stored draft this tab last loaded or saved. When
    * another tab (or another session) saves after it, this tab stops saving
@@ -379,16 +383,20 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
-    const withTimeout = <T,>(promise: Promise<T>): Promise<T> =>
-      Promise.race([promise, new Promise<T>((_, reject) => window.setTimeout(() => reject(new Error("timeout")), 8000))]);
+    const withTimeout = <T,>(promise: Promise<T>, ms = 8000): Promise<T> =>
+      Promise.race([promise, new Promise<T>((_, reject) => window.setTimeout(() => reject(new Error("délai dépassé")), ms))]);
     const run = async () => {
       try {
+        // The draft is the work itself: it gets the time a 600-panel strip needs on a slow line, and a failure
+        // to read it is shown and blocks saving. The published date and the library are not worth that wait.
         const [draft, published, storedLibrary] = await Promise.all([
-          withTimeout(loadStrip(DRAFTS_COLLECTION, script.slug)),
-          withTimeout(loadStrip(PUBLISHED_COLLECTION, script.slug)),
+          withTimeout(loadStrip(DRAFTS_COLLECTION, script.slug), 60000),
+          withTimeout(loadStrip(PUBLISHED_COLLECTION, script.slug), 20000).catch(() => null),
           withTimeout(loadLibrary(script.slug)).catch(() => null),
         ]);
         if (cancelled) return;
+        loadFailedRef.current = false;
+        setLoadFailed(null);
         // A project never sits on the Lost Garden library, even if its document says nothing about it.
         if (storedLibrary) setLibraryState(isProject ? { ...storedLibrary, base: "none" } : storedLibrary);
         if (draft) {
@@ -399,8 +407,12 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
           syncedAt.current = draft.updated_at;
         }
         if (published) setPublishedAt(published.updated_at);
-      } catch {
-        // No Firestore (local work or rules not deployed yet): the engine version is the draft.
+      } catch (error) {
+        // The stored draft could not be read. What is on screen is NOT the draft (the engine version, or an
+        // empty strip for a project): saving it would replace the real one, so nothing is saved until a read succeeds.
+        if (cancelled) return;
+        loadFailedRef.current = true;
+        setLoadFailed(error instanceof Error ? error.message : "erreur");
       } finally {
         if (!cancelled) setLoaded(true);
       }
@@ -409,7 +421,7 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
     return () => {
       cancelled = true;
     };
-  }, [script.slug, user, isProject]);
+  }, [script.slug, user, isProject, loadAttempt]);
 
   const panelsRef = useRef(panels);
   const conflictRef = useRef<DraftMeta | null>(null);
@@ -500,7 +512,7 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
   const autosaving = useRef(false);
   const autosaveAgain = useRef(false);
   const runAutosave = useCallback(async () => {
-    if (!user || conflictRef.current) return;
+    if (!user || conflictRef.current || loadFailedRef.current) return;
     if (autosaving.current) {
       autosaveAgain.current = true;
       return;
@@ -535,6 +547,10 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
   const save = useCallback(async () => {
     if (!user) {
       notify("Pas de compte connecté : rien n'est enregistré (mode local).");
+      return;
+    }
+    if (loadFailedRef.current) {
+      notify("Enregistrement impossible : le brouillon enregistré n'a pas pu être chargé. Rechargez-le d'abord, sinon il serait écrasé.");
       return;
     }
     if (conflict && !window.confirm(`Un autre onglet a enregistré le brouillon à ${formatTime(conflict.updated_at)}. L'écraser avec la version de cet onglet ?`)) return;
@@ -638,6 +654,10 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
 
   const publishNow = async () => {
     if (!user) return;
+    if (loadFailedRef.current) {
+      notify("Publication impossible : le brouillon enregistré n'a pas pu être chargé.");
+      return;
+    }
     const online = publishReview?.online;
     setPublishReview(null);
     setWorking("publish");
@@ -645,8 +665,16 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
     if (online?.length) await createSnapshot(script.slug, `En ligne jusqu'au ${new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}`, online, user, true).catch(() => undefined);
     try {
       // The reader loads light WebP versions: made now for the images that have none yet.
-      const ready = await optimizeForReader(panels);
-      if (ready !== panels) setPanels(ready);
+      // It takes minutes on a first publication and the editor stays open meanwhile: the light versions
+      // are laid on the strip as it is NOW, so an edit made during the wait is published, not erased.
+      const optimized = await optimizeForReader(panels);
+      const webOf = new Map(optimized.filter((p) => p.image.web).map((p) => [p.panel_id, p.image] as const));
+      const current = panelsRef.current;
+      const ready = optimized === panels && current === panels ? panels : current.map((p) => {
+        const made = webOf.get(p.panel_id);
+        return made?.web && made.src === p.image.src && p.image.web !== made.web ? { ...p, image: { ...p.image, web: made.web } } : p;
+      });
+      if (ready !== current) setPanels(ready);
       const at = await saveStrip(DRAFTS_COLLECTION, script.slug, ready, user);
       syncedAt.current = at;
       await saveStrip(PUBLISHED_COLLECTION, script.slug, ready, user);
@@ -921,6 +949,16 @@ export function StudioApp({ script, project = null, frames }: StudioAppProps) {
           <input ref={fileInput} type="file" accept="application/json" className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) importJson(f); e.target.value = ""; }} />
         </div>
       </header>
+      {loadFailed ? (
+        <div className="studio-conflict" role="alert">
+          <p>
+            <b>Le brouillon enregistré n&apos;a pas pu être chargé</b> ({loadFailed}). Ce que vous voyez n&apos;est pas votre brouillon : rien ne sera enregistré tant qu&apos;il n&apos;est pas rechargé.
+          </p>
+          <button type="button" className="webtoon-mini studio-primary" onClick={() => { setLoaded(false); setLoadAttempt((n) => n + 1); }}>
+            Recharger le brouillon
+          </button>
+        </div>
+      ) : null}
       {conflict ? (
         <div className="studio-conflict" role="alert">
           <p>
