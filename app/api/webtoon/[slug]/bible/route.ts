@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import { slugId, type BibleCandidate, type BibleStep } from "@/lib/webtoon/bible";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
@@ -208,10 +208,10 @@ export async function POST(request: Request, { params }: RouteContext) {
         ...(typeof raw.same_as === "string" && previousIds.has(raw.same_as) ? { same_as: raw.same_as } : {}),
       });
     }
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     return Response.json({ candidates, sampled: seen.length ? Math.min(MAX_SAMPLES, context.frames.length) : 0, cost_usd: usd });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     return Response.json({ error: error instanceof Error ? error.message : "detection failed" }, { status: 502 });
   }
 }
@@ -268,10 +268,10 @@ async function matchCandidates(
     });
     const matches: Record<string, string> = {};
     for (const m of answer.matches ?? []) if (m?.candidate && m.earlier && ids.has(m.earlier) && candidates.some((c) => c.id === m.candidate)) matches[m.candidate] = m.earlier;
-    void recordCost({ idToken: idToken ?? null, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: idToken ?? null, slug, usd, kind: "writer" });
     return Response.json({ matches, cost_usd: usd });
   } catch (error) {
-    void recordCost({ idToken: idToken ?? null, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: idToken ?? null, slug, usd, kind: "writer" });
     return Response.json({ error: error instanceof Error ? error.message : "rapprochement impossible" }, { status: 502 });
   }
 }

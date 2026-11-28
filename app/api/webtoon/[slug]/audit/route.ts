@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
 import { libraryWith } from "@/lib/webtoon/references";
@@ -93,7 +93,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         usd += value;
       },
     });
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     const known = new Set(ids);
     const results: Record<string, PanelAuditIssue[]> = {};
     for (const p of panels) {

@@ -22,7 +22,7 @@ import {
   type Moment,
   type StoryEvent,
 } from "@/lib/webtoon/continuity";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
 import { libraryCharacters, libraryLocations, libraryObjects, libraryWith } from "@/lib/webtoon/references";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
@@ -139,7 +139,12 @@ async function analyzeFrames(input: {
 async function analyzeWindow(input: Parameters<typeof analyzeFrames>[0]): Promise<FrameNote[]> {
   const chunks: (typeof input.frames)[] = [];
   for (let i = 0; i < input.frames.length; i += NOTES_CHUNK) chunks.push(input.frames.slice(i, i + NOTES_CHUNK));
-  const notes = await Promise.all(chunks.map((frames) => analyzeFrames({ ...input, frames }).catch(() => [] as FrameNote[])));
+  // A chunk that fails or comes back empty is read once more: left empty, its seconds were declared covered without ever being read.
+  const read = async (frames: typeof input.frames) => {
+    const first = await analyzeFrames({ ...input, frames }).catch(() => [] as FrameNote[]);
+    return first.length ? first : analyzeFrames({ ...input, frames }).catch(() => [] as FrameNote[]);
+  };
+  const notes = await Promise.all(chunks.map(read));
   return notes.flat().sort((a, b) => Number(a.seconds) - Number(b.seconds));
 }
 
@@ -617,9 +622,25 @@ const isUsable = (i: NextPanelIntent | undefined): i is NextPanelIntent => Boole
  */
 function sanitizeIntent(intent: NextPanelIntent): NextPanelIntent {
   const list = <T,>(value: unknown): T[] => (Array.isArray(value) ? value : value === undefined || value === null || value === "" ? [] : typeof value === "string" ? (value.split(/\s*,\s*/) as unknown as T[]) : [value as T]);
-  const texts = (value: unknown) => list<NextText>(value).map((t) => (typeof t === "string" ? { en: t } : t)).filter((t) => t && typeof t === "object");
+  // A text field answered as a list or a number ("location": ["forest"], "emotion": 3) made the
+  // engine throw ".trim is not a function" and the whole paid batch was lost: every text is a string here.
+  const str = (value: unknown): string => (typeof value === "string" ? value : Array.isArray(value) ? value.map((v) => (typeof v === "string" || typeof v === "number" ? String(v) : "")).filter(Boolean).join(", ") : typeof value === "number" ? String(value) : "");
+  const optional = (value: unknown): string | undefined => (value === undefined || value === null ? undefined : str(value));
+  const texts = (value: unknown) =>
+    list<NextText>(value)
+      .map((t) => (typeof t === "string" ? { en: t } : t))
+      .filter((t) => t && typeof t === "object")
+      .map((t) => ({ ...t, en: str(t.en), ...(t.fr === undefined || t.fr === null ? {} : { fr: str(t.fr) }), ...(t.speaker === undefined || t.speaker === null ? {} : { speaker: str(t.speaker) }) }));
   return {
     ...intent,
+    description: str(intent.description),
+    action: str(intent.action),
+    emotion: str(intent.emotion),
+    title_card: optional(intent.title_card),
+    purpose: optional(intent.purpose),
+    composition: optional(intent.composition),
+    location: optional(intent.location),
+    state: optional(intent.state),
     characters: list<string>(intent.characters).map(String),
     objects: list<string>(intent.objects).map(String),
     effects: list<string>(intent.effects).map(String),
@@ -692,6 +713,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     if (!window.length) return Response.json({ error: "Fin de l'épisode : il n'y a plus d'image du film après la dernière case" }, { status: 400 });
 
     const [rawNotes, helmet] = await Promise.all([analyzeWindow({ script, lostGarden, screenplay, frames: window, characters, objects: objectEntries.map((o) => o.name), meter }), lostGarden ? helmetChecks(window, meter) : Promise.resolve(new Map<number, "on" | "off" | "absent">())]);
+    if (!rawNotes.length) recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     if (!rawNotes.length) return Response.json({ error: "Le superviseur n'a rien lu sur ces images du film" }, { status: 502 });
     // Black and white is measured on the pixels: the model sees a memory in greyscale and still writes "blue forest".
     const grades = await Promise.all(window.map(async (frame) => [frame.seconds, await isMonochrome(frame.src)] as const));
@@ -905,9 +927,10 @@ export async function POST(request: Request, { params }: RouteContext) {
         return fixed;
       });
     }
+    if (!panels.length) recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     if (!panels.length) return Response.json({ error: "Le modèle n'a renvoyé aucune case exploitable" }, { status: 502 });
     created.push(...panels);
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     return Response.json({
       panels: created,
       notes: lastNotes,
@@ -921,7 +944,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       cost_usd: meter.usd,
     });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     const message = error instanceof Error ? error.message : "writing failed";
     // In the function logs, so a failing stretch of film can be understood afterwards.
     console.error(`continue ${slug} from ${start.length} panels failed: ${message}`);

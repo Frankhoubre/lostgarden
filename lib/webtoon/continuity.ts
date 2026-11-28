@@ -219,9 +219,13 @@ export function momentsOf(notes: FrameNote[]): Moment[] {
     ].join("|");
   const moments: Moment[] = [];
   const spoken = new Set<string>();
+  // The spacing of the frames (one second in the studio, five on the oldest strips).
+  const gaps = sorted.slice(1).map((n, i) => Number(n.seconds) - Number(sorted[i].seconds)).filter((g) => g > 0);
+  const step = gaps.length ? Math.min(...gaps) : 1;
   for (const n of sorted) {
     const last = moments[moments.length - 1];
-    if (last && key(last) === key(n)) {
+    // Two notes more than a second apart are never the same moment: the seconds between them were not read (a chunk of the supervisor failed).
+    if (last && key(last) === key(n) && Number(n.seconds) - last.to <= step) {
       last.to = Number(n.seconds);
       last.frames += 1;
       if (n.action && !String(last.action ?? "").includes(String(n.action).slice(0, 30))) last.action = `${last.action ?? ""} Then: ${n.action}`.trim();

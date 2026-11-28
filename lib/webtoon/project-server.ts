@@ -71,17 +71,50 @@ export async function getProjectContext(slug: string, identity: StudioIdentity):
 
 const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
 
+/**
+ * Images of the film and reference sheets never change once stored (their path carries a timestamp
+ * or a timecode), and one batch of the writer reads each frame four or five times (supervisor,
+ * helmet check, black and white, entities, writer). They are kept a few minutes, small ones only.
+ */
+/**
+ * The file of an image of the site, from a path that arrives in a request body (a library asset,
+ * a visual reference). It stays inside public/ and is an image: `/../.env.local` is refused.
+ */
+export function publicImageFile(src: string): string {
+  const root = path.join(process.cwd(), "public");
+  const file = path.resolve(root, `.${path.sep}${src.split(/[?#]/)[0]}`);
+  if (!file.startsWith(root + path.sep) || !MIME[path.extname(file).toLowerCase()]) throw new Error(`image refused: ${src.slice(0, 80)}`);
+  return file;
+}
+
+const REMOTE_CACHE = new Map<string, { at: number; value: Promise<string> }>();
+const REMOTE_TTL_MS = 10 * 60_000;
+const REMOTE_MAX_ENTRIES = 300;
+const REMOTE_MAX_CHARS = 600_000;
+
+async function fetchAsDataUrl(src: string): Promise<string> {
+  const response = await fetch(src, { cache: "no-store", signal: AbortSignal.timeout(30_000) });
+  if (!response.ok) throw new Error(`image ${response.status}: ${src.slice(0, 80)}`);
+  const type = response.headers.get("content-type") ?? "image/jpeg";
+  const bytes = Buffer.from(await response.arrayBuffer());
+  return `data:${type};base64,${bytes.toString("base64")}`;
+}
+
 /** An image as a data URL: a file of the site (`/webtoon/...`) or a Storage URL of a project. */
 export async function imageAsDataUrl(src: string): Promise<string> {
   if (src.startsWith("data:")) return src;
   if (/^https?:\/\//.test(src)) {
-    const response = await fetch(src, { cache: "no-store" });
-    if (!response.ok) throw new Error(`image ${response.status}: ${src.slice(0, 80)}`);
-    const type = response.headers.get("content-type") ?? "image/jpeg";
-    const bytes = Buffer.from(await response.arrayBuffer());
-    return `data:${type};base64,${bytes.toString("base64")}`;
+    const now = Date.now();
+    const hit = REMOTE_CACHE.get(src);
+    if (hit && now - hit.at < REMOTE_TTL_MS) return hit.value;
+    const value = fetchAsDataUrl(src);
+    REMOTE_CACHE.set(src, { at: now, value });
+    // A failed read or a heavy image (a 2k panel) is not kept.
+    value.then((data) => { if (data.length > REMOTE_MAX_CHARS) REMOTE_CACHE.delete(src); }, () => REMOTE_CACHE.delete(src));
+    if (REMOTE_CACHE.size > REMOTE_MAX_ENTRIES) for (const key of [...REMOTE_CACHE.keys()].slice(0, REMOTE_CACHE.size - REMOTE_MAX_ENTRIES)) REMOTE_CACHE.delete(key);
+    return value;
   }
-  const file = path.join(process.cwd(), "public", src);
+  const file = publicImageFile(src);
   const bytes = await readFile(file);
-  return `data:${MIME[path.extname(file).toLowerCase()] ?? "image/jpeg"};base64,${bytes.toString("base64")}`;
+  return `data:${MIME[path.extname(file).toLowerCase()]};base64,${bytes.toString("base64")}`;
 }

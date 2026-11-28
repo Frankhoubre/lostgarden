@@ -91,6 +91,7 @@ export async function generateWithGateway(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(240_000),
   });
   if (!response.ok) {
     const detail = await response.text();

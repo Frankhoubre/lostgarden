@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
@@ -68,7 +68,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         usd += value;
       },
     });
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     const names = new Map((body.cast ?? []).map((c) => [c.id, c.name]));
     const lines = (answer.characters ?? []).filter((c) => c?.state?.trim()).map((c) => `${names.get(String(c.id)) ?? c.id}: ${c.state!.trim()}`);
     // Whole lines only, under what a generation carries of a state (600 characters).

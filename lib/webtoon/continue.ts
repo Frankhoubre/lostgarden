@@ -116,7 +116,9 @@ const anchor = (value: Anchor | undefined, fallback: Anchor): Anchor =>
     ? { x: Math.min(95, Math.max(5, value.x)), y: Math.min(95, Math.max(5, value.y)) }
     : fallback;
 
-const text = (item: NextText) => ({ en: (item.en ?? "").trim(), ...(item.fr?.trim() ? { fr: item.fr.trim() } : {}) });
+// A line the writer gave in French only (a French subtitle) is kept: it stands in for the English until translated.
+const text = (item: NextText) => ({ en: (item.en ?? "").trim() || (item.fr ?? "").trim(), ...(item.fr?.trim() ? { fr: item.fr.trim() } : {}) });
+const hasText = (item: NextText | undefined) => Boolean(item?.en?.trim() || item?.fr?.trim());
 
 /**
  * Full panels from the writer's intents, appended after the current strip.
@@ -216,7 +218,7 @@ export function panelsFromIntents(
       spacing_before: SPACING_BY_TRANSITION[transition],
       background,
       dialogue: (intent.dialogue ?? [])
-        .filter((line) => line?.en?.trim())
+        .filter(hasText)
         .map((line, i) => ({
           speaker: (line.speaker ?? "").trim(),
           text: text(line),
@@ -225,14 +227,14 @@ export function panelsFromIntents(
           tail: { x: 50, y: 50 },
         })),
       caption: (intent.caption ?? [])
-        .filter((box) => box?.en?.trim())
+        .filter(hasText)
         .map((box, i) => ({
           text: text(box),
           anchor: anchor(box.anchor, { x: 8, y: 8 + i * 14 }),
           style: pick(box.style, new Set(["narration", "location", "time"] as const), "narration"),
         })),
       sfx: (intent.sfx ?? [])
-        .filter((effect) => effect?.en?.trim())
+        .filter(hasText)
         .map((effect, i) => ({
           text: text(effect),
           anchor: anchor(effect.anchor, { x: 62, y: 30 + i * 20 }),

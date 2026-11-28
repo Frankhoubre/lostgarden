@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { MOTION_MODEL, MOTION_RESOLUTION, motionEstimate, motionSeconds } from "@/lib/webtoon/motion";
 import { startVideo, videoStatus, type VideoImage } from "@/lib/webtoon/providers/gateway-video";
-import { getProjectContext } from "@/lib/webtoon/project-server";
+import { getProjectContext, publicImageFile } from "@/lib/webtoon/project-server";
 import { uploadToStorage } from "@/lib/webtoon/storage-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
 import type { PanelMotion } from "@/lib/webtoon/types";
@@ -46,7 +46,7 @@ async function gatewayImage(image: string): Promise<VideoImage> {
   } catch {
     // Not reachable: the bytes below.
   }
-  const file = path.join(process.cwd(), "public", image);
+  const file = publicImageFile(image);
   const bytes = await readFile(file);
   return { type: "file", mediaType: MIME[path.extname(file).toLowerCase()] ?? "image/jpeg", data: bytes.toString("base64") };
 }
@@ -99,7 +99,7 @@ export async function POST(request: Request, { params }: RouteContext) {
 
     const bytes = await videoBytes(state.video);
     const cost = state.cost_usd || motionEstimate(seconds);
-    void recordCost({ idToken: identity.idToken, slug, usd: cost, kind: "video" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: cost, kind: "video" });
     const src = identity.idToken
       ? await uploadToStorage({ idToken: identity.idToken, path: `webtoon/${slug}/${panelId}/motion/${Date.now()}.mp4`, bytes, contentType: "video/mp4" })
       : `data:video/mp4;base64,${bytes.toString("base64")}`;

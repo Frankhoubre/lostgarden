@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { imageAsDataUrl, getProjectContext } from "@/lib/webtoon/project-server";
 import { completeJson } from "@/lib/webtoon/providers/gateway-text";
 import { generateWithGateway } from "@/lib/webtoon/providers/vercel-gateway";
@@ -223,7 +223,7 @@ export async function POST(request: Request, { params }: RouteContext) {
     }
     const base64 = kind === "location" ? image.base64 : await cleanWhite(image.base64);
     const mediaType = kind === "location" ? image.media_type : "image/png";
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "sheets" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "sheets" });
     const safe = asset.id.replace(/[^a-z0-9._-]/gi, "_");
     const src = await storeGeneratedImage({
       idToken: identity.idToken,
@@ -243,7 +243,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       cost_usd: usd,
     });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "sheets" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "sheets" });
     const message = error instanceof Error ? error.message : "generation failed";
     return Response.json({ error: message }, { status: 502 });
   }

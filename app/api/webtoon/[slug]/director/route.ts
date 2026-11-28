@@ -1,4 +1,4 @@
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson } from "@/lib/webtoon/providers/gateway-text";
 import { libraryCharacters, libraryLocations } from "@/lib/webtoon/references";
 import { getProjectContext } from "@/lib/webtoon/project-server";
@@ -95,11 +95,11 @@ export async function POST(request: Request, { params }: RouteContext) {
         meter.usd += usd;
       },
     });
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     const actions = Array.isArray(answer.actions) ? answer.actions.filter((a) => a && typeof a.type === "string").slice(0, 12) : [];
     return Response.json({ reply: typeof answer.reply === "string" ? answer.reply : "", actions, cost_usd: meter.usd });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     return Response.json({ error: error instanceof Error ? error.message : "director failed" }, { status: 502 });
   }
 }

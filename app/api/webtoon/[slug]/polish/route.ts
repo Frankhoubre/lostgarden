@@ -1,5 +1,5 @@
 import { cleanFrame, panelsFromIntents, type NextPanelIntent } from "@/lib/webtoon/continue";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson } from "@/lib/webtoon/providers/gateway-text";
 import { getProjectContext } from "@/lib/webtoon/project-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
@@ -101,10 +101,10 @@ export async function POST(request: Request, { params }: RouteContext) {
       inserts.push({ after, panel });
       current = [...current, panel];
     }
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     return Response.json({ frames, inserts, cost_usd: meter.usd });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: meter.usd, kind: "writer" });
     const message = error instanceof Error ? error.message : "polish failed";
     return Response.json({ error: message }, { status: 502 });
   }

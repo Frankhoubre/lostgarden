@@ -1,9 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { generateWithGateway } from "@/lib/webtoon/providers/vercel-gateway";
 import { libraryWith } from "@/lib/webtoon/references";
-import { getProjectContext } from "@/lib/webtoon/project-server";
+import { getProjectContext, publicImageFile } from "@/lib/webtoon/project-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
 import { bibleFor } from "@/lib/webtoon/style-bible";
 import type { LibraryOverlay, WebtoonPanel } from "@/lib/webtoon/types";
@@ -31,7 +31,7 @@ const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg"
 
 async function referenceAsDataUrl(image: string): Promise<string> {
   if (image.startsWith("http") || image.startsWith("data:")) return image;
-  const file = path.join(process.cwd(), "public", image);
+  const file = publicImageFile(image);
   const bytes = await readFile(file);
   return `data:${MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream"};base64,${bytes.toString("base64")}`;
 }
@@ -102,7 +102,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       { panel_id: panel?.panel_id ?? "panel", model: "openai/gpt-image-2.5-sunburst", aspect_ratio: "4:5", width: 1080, height: 1350, prompt, negative_constraints: bible.negative, references },
       { resolveReference: referenceAsDataUrl, ...(zone ? { mask: body.mask } : {}), size, outputFormat: "jpeg", outputCompression: 92, quality: body.quality === "medium" ? "medium" : "high" },
     );
-    void recordCost({ idToken: identity.idToken, slug, usd: image.cost_usd, kind: "images" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: image.cost_usd, kind: "images" });
     return Response.json({ data_url: `data:${image.media_type};base64,${image.base64}`, model: image.model, cost_usd: image.cost_usd });
   } catch (error) {
     const message = error instanceof Error ? error.message : "retouch failed";

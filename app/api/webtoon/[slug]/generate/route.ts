@@ -8,8 +8,8 @@ import { autoPlaced, fixLettering, imageToPanel, layoutBubbles, moveSfxOffBubble
 import { libraryWith } from "@/lib/webtoon/references";
 import { bibleFor } from "@/lib/webtoon/style-bible";
 import { generateWithGateway } from "@/lib/webtoon/providers/vercel-gateway";
-import { getProjectContext } from "@/lib/webtoon/project-server";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { getProjectContext, publicImageFile } from "@/lib/webtoon/project-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { storeGeneratedImage } from "@/lib/webtoon/storage-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
 import type { LibraryOverlay, WebtoonPanel } from "@/lib/webtoon/types";
@@ -38,7 +38,7 @@ const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg"
 
 async function referenceAsDataUrl(image: string): Promise<string> {
   if (image.startsWith("http")) return image;
-  const file = path.join(process.cwd(), "public", image);
+  const file = publicImageFile(image);
   const bytes = await readFile(file);
   const mime = MIME[path.extname(file).toLowerCase()] ?? "application/octet-stream";
   return `data:${mime};base64,${bytes.toString("base64")}`;
@@ -78,6 +78,9 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
   }
 
+  // What the gateway billed, counted whether the route answers an image or an error.
+  let spent = 0;
+  let checkCost = 0;
   try {
     const built = buildGenerationRequest(panel, body.model, overlay);
     // A panel silent about the state (a close-up on a hand) keeps the state of the panel before.
@@ -89,7 +92,7 @@ export async function POST(request: Request, { params }: RouteContext) {
       resolveReference: referenceAsDataUrl,
     };
     let image = await generateWithGateway(generation, options);
-    let spent = image.cost_usd;
+    spent = image.cost_usd;
     // The drawn image, checked against the panel: cast, canon, state. One redraw with the faults named.
     const library = libraryWith(overlay);
     const canon = bibleFor(script.style_bible_id).canon;
@@ -109,17 +112,21 @@ export async function POST(request: Request, { params }: RouteContext) {
       previous = { image: prevImage, state: String(body.previous.state ?? "").slice(0, 600), description: String(body.previous.description ?? "").slice(0, 400) };
     }
     let check = await checkPanelImage({ image: `data:${image.media_type};base64,${image.base64}`, panel, library, canon, previous });
-    let checkCost = check.cost_usd;
+    checkCost = check.cost_usd;
     const firstIssues = check.issues;
     if (check.issues.length) {
-      const again = await generateWithGateway({ ...generation, prompt: `${generation.prompt}\n\nFIX: the previous drawing of this panel was wrong: ${check.issues.join(" ")} Draw it again without these faults.` }, options);
-      spent += again.cost_usd;
-      image = again;
-      check = await checkPanelImage({ image: `data:${image.media_type};base64,${image.base64}`, panel, library, canon, previous });
-      checkCost += check.cost_usd;
+      // The redraw is a second chance, not a condition: when it fails (rate limit, refusal),
+      // the first image, already paid for, is kept with its faults listed.
+      try {
+        const again = await generateWithGateway({ ...generation, prompt: `${generation.prompt}\n\nFIX: the previous drawing of this panel was wrong: ${check.issues.join(" ")} Draw it again without these faults.` }, options);
+        spent += again.cost_usd;
+        image = again;
+        check = await checkPanelImage({ image: `data:${image.media_type};base64,${image.base64}`, panel, library, canon, previous });
+        checkCost += check.cost_usd;
+      } catch (error) {
+        console.error("[webtoon] redraw failed, first image kept", error);
+      }
     }
-    void recordCost({ idToken: identity.idToken, slug, usd: spent, kind: "images" });
-    void recordCost({ idToken: identity.idToken, slug, usd: checkCost, kind: "writer" });
     // A memory in black and white is delivered in black and white, whatever tint the model left.
     if (panel.grade === "monochrome") {
       const grey = await sharp(Buffer.from(image.base64, "base64")).grayscale().jpeg({ quality: 92 }).toBuffer();
@@ -168,5 +175,8 @@ export async function POST(request: Request, { params }: RouteContext) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "generation failed";
     return Response.json({ error: message }, { status: 502 });
+  } finally {
+    recordCostLater({ idToken: identity.idToken, slug, usd: spent, kind: "images" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: checkCost, kind: "writer" });
   }
 }

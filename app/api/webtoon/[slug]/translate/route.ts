@@ -1,4 +1,4 @@
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { glossaryBrief, glossaryDocId } from "@/lib/webtoon/glossary";
 import { loadGlossaryDoc } from "@/lib/webtoon/job-server";
 import { completeJson } from "@/lib/webtoon/providers/gateway-text";
@@ -73,7 +73,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   try {
     let cost = 0;
     const result = await completeJson<{ translations?: Record<string, Partial<Record<Locale, string>>> }>({ system, user, onCost: (usd) => { cost += usd; } });
-    void recordCost({ idToken: identity.idToken, slug, usd: cost, kind: "translate" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: cost, kind: "translate" });
     const translations = result.translations ?? {};
     return Response.json({ translations, count: Object.keys(translations).length, cost_usd: cost });
   } catch (error) {

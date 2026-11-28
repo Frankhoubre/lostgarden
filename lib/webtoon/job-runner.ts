@@ -156,6 +156,10 @@ export async function runStep(origin: string, slug: string, jobId: string, seale
   job.heartbeat_at = new Date().toISOString();
   await saveJob(job, sealed, idToken);
   const session = `${JOB_SESSION_PREFIX}${job.id}`;
+  // What this step may take from the queues. When the step throws halfway (Firestore, a timeout),
+  // the queues come back as they were: panels taken out of `todo` used to vanish from the job,
+  // neither made nor failed, and the images already paid for were never placed.
+  const before = { todo: [...job.todo], pending_assets: [...job.pending_assets], made: [...job.made], failed: [...job.failed] };
 
   try {
     const [libraryDoc, opening] = await Promise.all([loadLibraryOverlay(slug, idToken).catch(() => null), loadOpening(slug, idToken)]);
@@ -332,7 +336,13 @@ export async function runStep(origin: string, slug: string, jobId: string, seale
       job.status = "done";
       log(job, job.kind === "continue" ? `Terminé : ${job.created.length} cases, ${job.made.length} images` : job.kind === "finalize" ? `Terminé : ${job.made.length} cases finies en HD` : job.kind === "retouch" ? `Terminé : ${job.made.length} cases corrigées` : `Terminé : ${job.made.length} images`);
     }
+    // "In a row": a step that went through clears the count, so six passing errors over 200 panels no longer stop the job.
+    job.step_errors = 0;
   } catch (error) {
+    job.todo = before.todo;
+    job.pending_assets = before.pending_assets;
+    job.made = before.made;
+    job.failed = before.failed;
     log(job, `Étape interrompue (${error instanceof Error ? error.message : "erreur"}), reprise à l'étape suivante`);
     job.step_errors = (job.step_errors ?? 0) + 1;
     if (job.step_errors > 5) {
