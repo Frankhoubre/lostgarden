@@ -194,6 +194,8 @@ export type Sfx = {
   size?: number;
   /** How the sound is drawn: see `lib/webtoon/sfx-library.ts` (a burst behind an impact, steel on metal, speed lines on a rush of air). */
   style: "soft" | "hard" | "rumble" | "impact" | "metal" | "whoosh" | "crack";
+  /** `sober`: ivory letters and ink outline, no colour, no glow, a dark burst (for a sober, period series). Colour by default. */
+  tone?: "color" | "sober";
 };
 
 /** Output of the generation step for a panel. */

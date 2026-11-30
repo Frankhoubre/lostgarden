@@ -2465,6 +2465,10 @@ export function StudioEditor({ script, panels, setPanels, selectedId, setSelecte
                   </select>
                   <label className="webtoon-field"><span>Taille {effect.size ?? 96}</span><input type="range" min={30} max={260} value={effect.size ?? 96} onChange={(e) => patch({ sfx: selected.sfx.map((s, k) => (k === i ? { ...s, size: Number(e.target.value) } : s)) })} /></label>
                 </div>
+                <select value={effect.tone ?? "color"} onChange={(e) => patch({ sfx: selected.sfx.map((s, k) => (k === i ? { ...s, tone: e.target.value as "color" | "sober" } : s)) })}>
+                  <option value="color">Ton : couleurs de bande dessinée</option>
+                  <option value="sober">Ton : sobre (ivoire et encre)</option>
+                </select>
                 <label className="webtoon-field"><span>Rotation {effect.rotate ?? 0}°</span><input type="range" min={-90} max={90} value={effect.rotate ?? 0} onChange={(e) => patch({ sfx: selected.sfx.map((s, k) => (k === i ? { ...s, rotate: Number(e.target.value) } : s)) })} /></label>
                 <button type="button" className="webtoon-mini webtoon-mini-danger" onClick={() => patch({ sfx: selected.sfx.filter((_, k) => k !== i) })}>Supprimer le son</button>
               </div>
