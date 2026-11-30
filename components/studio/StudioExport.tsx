@@ -4,7 +4,7 @@ import { strToU8, zip } from "fflate";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ProgressBar } from "@/components/studio/ProgressBar";
-import { openRowCapture, readyStrip } from "@/components/studio/strip-capture";
+import { enlargeLettering, openRowCapture, readyStrip } from "@/components/studio/strip-capture";
 import { WebtoonReader } from "@/components/webtoon/WebtoonReader";
 import type { Locale } from "@/lib/i18n/config";
 import type { WebtoonPanel } from "@/lib/webtoon/types";
@@ -23,6 +23,19 @@ const LANGUAGES: { id: Locale; label: string }[] = [
   { id: "ja", label: "日本語" },
   { id: "ko", label: "한국어" },
 ];
+
+/**
+ * How much bigger the bubbles and the voice-over come out than in the reader.
+ * The panels fill about 580 of WEBTOON's 800 px: at ×1 the text lands near
+ * 20 px, about 10 px on a phone. ×1.4 was checked on a phone on 30 November 2026.
+ */
+const TEXT_SCALES = [
+  { value: 1, label: "×1, comme le lecteur" },
+  { value: 1.2, label: "×1,2" },
+  { value: 1.4, label: "×1,4, lisible sur téléphone (WEBTOON Canvas)" },
+  { value: 1.6, label: "×1,6" },
+] as const;
+const DEFAULT_TEXT_SCALE = 1.4;
 
 type Props = { slug: string; title: string; panels: WebtoonPanel[]; onClose: () => void };
 
@@ -45,6 +58,7 @@ export function StudioExport({ slug, title, panels, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [platforms, setPlatforms] = useState<PlatformId[]>(["webtoon", "tapas"]);
   const [languages, setLanguages] = useState<Locale[]>(["fr", "en"]);
+  const [textScale, setTextScale] = useState<number>(DEFAULT_TEXT_SCALE);
   const [rendering, setRendering] = useState<Locale | null>(null);
   const [progress, setProgress] = useState<{ started: number; estimate: number; done: number; total: number; label: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -72,7 +86,9 @@ export function StudioExport({ slug, title, panels, onClose }: Props) {
         setRendering(locale);
         // The strip in this language, its images loaded; one capture context for the whole language
         // (a fresh capture per row fetched the fonts every time: forty seconds a row).
-        const { rows, capture, close } = await openRowCapture(await readyStrip(() => host.current));
+        const strip = await readyStrip(() => host.current);
+        await enlargeLettering(strip, textScale);
+        const { rows, capture, close } = await openRowCapture(strip);
         // One piece being filled per platform.
         const state = chosen.map((p) => ({ platform: p, canvas: null as HTMLCanvasElement | null, y: 0, count: 0 }));
         const flush = async (s: (typeof state)[number]) => {
@@ -117,7 +133,7 @@ export function StudioExport({ slug, title, panels, onClose }: Props) {
       }
       setRendering(null);
       files[`${slug}/LISEZ-MOI.txt`] = strToU8(
-        `${title}\n\nExport du studio webtoon, ${new Date().toLocaleString("fr-FR")}.\n\n${chosen.map((p) => `${p.id}/ : ${p.label}, ${p.width} px de large, morceaux de ${p.maxHeight} px au plus`).join("\n")}\n\nLes morceaux se lisent dans l'ordre des numéros.`,
+        `${title}\n\nExport du studio webtoon, ${new Date().toLocaleString("fr-FR")}.\n\n${chosen.map((p) => `${p.id}/ : ${p.label}, ${p.width} px de large, morceaux de ${p.maxHeight} px au plus`).join("\n")}\n\nTexte des bulles et de la voix off : ×${String(textScale).replace(".", ",")} par rapport au lecteur (cartons de lieu et de date, titres et onomatopées inchangés).\n\nLes morceaux se lisent dans l'ordre des numéros.`,
       );
       const archive = await new Promise<Uint8Array>((resolve, reject) => zip(files, { level: 0 }, (err, data) => (err ? reject(err) : resolve(data))));
       const url = URL.createObjectURL(new Blob([archive as BlobPart], { type: "application/zip" }));
@@ -157,6 +173,18 @@ export function StudioExport({ slug, title, panels, onClose }: Props) {
             </label>
           ))}
         </fieldset>
+        <fieldset>
+          <legend>Taille du texte</legend>
+          <label>
+            Bulles et voix off
+            <select value={textScale} onChange={(e) => setTextScale(Number(e.target.value))} disabled={Boolean(progress)}>
+              {TEXT_SCALES.map((s) => (
+                <option key={s.value} value={s.value}>{s.label}</option>
+              ))}
+            </select>
+          </label>
+          <small>Les cases n&apos;occupent qu&apos;une partie de la largeur des plateformes : sans agrandissement, le texte sort trop petit sur téléphone. Les cartons de lieu et de date, les titres et les onomatopées gardent leur taille.</small>
+        </fieldset>
         {progress ? <ProgressBar startedAt={progress.started} estimateMs={progress.estimate} label={progress.label} done={progress.done} total={progress.total} /> : null}
         {error ? <p className="studio-history-error">{error}</p> : null}
         <div className="flex flex-wrap gap-2">
@@ -173,7 +201,8 @@ export function StudioExport({ slug, title, panels, onClose }: Props) {
       {rendering
         ? createPortal(
             <div ref={host} className="studio-export-stage" aria-hidden="true">
-              <WebtoonReader panels={panels} locale={rendering} stills />
+              {/* A fresh render per language: the text enlargement multiplies the sizes it finds. */}
+              <WebtoonReader key={rendering} panels={panels} locale={rendering} stills />
             </div>,
             document.body,
           )
