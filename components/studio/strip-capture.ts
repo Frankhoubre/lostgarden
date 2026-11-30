@@ -99,8 +99,8 @@ function slideIn(start: number, size: number, room: number, margin: number): num
 /**
  * Enlarges the text people read in a strip rendered for an export: each
  * bubble's and narration box's own computed size times `factor`, whatever set
- * it (its style, a size set by hand), and its widest line a little wider
- * (×1.25 for ×1.4), so a longer line does not turn into a column. A box the
+ * it (its style, a size set by hand), with its padding, and its widest line
+ * a little wider (×1.25 for ×1.4), so a longer line does not turn into a column. A box the
  * growth pushes past its panel's edge slides back in (`translate`, which the
  * bubble's tail follows). The title, place and time cards and the sound
  * effects keep their size. Call it on a fresh render (see readyStrip): it
@@ -112,13 +112,18 @@ export async function enlargeLettering(strip: HTMLElement, factor: number): Prom
   // Every size read before any is written: one layout for the strip, not one per box.
   const sizes = boxes.map((el) => {
     const style = getComputedStyle(el);
-    return { font: parseFloat(style.fontSize), width: parseFloat(style.maxWidth) };
+    const pad = [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map((v) => parseFloat(v) || 0);
+    return { font: parseFloat(style.fontSize), width: parseFloat(style.maxWidth), pad };
   });
   const widen = 1 + (factor - 1) * 0.625;
   boxes.forEach((el, i) => {
-    const { font, width } = sizes[i];
+    const { font, width, pad } = sizes[i];
     if (Number.isFinite(font)) el.style.fontSize = `${font * factor}px`;
-    if (Number.isFinite(width)) el.style.maxWidth = `${width * widen}px`;
+    // The padding grows with the text: with the padding of ×1 around ×1.4 letters, the text reached the edge
+    // of the oval and the tail's white fill, drawn over the bubble, hid its first letters (30 November).
+    el.style.padding = pad.map((v) => `${v * factor}px`).join(" ");
+    // The widest line a quarter wider for ×1.4, plus the room the larger padding takes.
+    if (Number.isFinite(width)) el.style.maxWidth = `${width * widen + (pad[1] + pad[3]) * (factor - 1)}px`;
   });
   // In the panel's own layout, never on screen: a tilted panel's screen box is larger than the panel.
   const shifts = boxes.map((el) => {
