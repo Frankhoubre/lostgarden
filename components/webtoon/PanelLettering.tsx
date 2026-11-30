@@ -179,7 +179,7 @@ export function PanelLettering({ dialogue, caption, sfx, locale }: LetteringProp
       {sfx.map((effect, index) => (
         <div
           key={`s${index}`}
-          className={`webtoon-sfx webtoon-sfx-${effect.style}`}
+          className={`webtoon-sfx webtoon-sfx-${effect.style}${effect.tone === "sober" ? " webtoon-sfx-sober" : ""}`}
           style={{
             left: `${effect.anchor.x}%`,
             top: `${effect.anchor.y}%`,

@@ -2599,6 +2599,31 @@ h3 {
   text-shadow: 0.6cqw 0.8cqw 0 var(--wt-ink), 0 0 2cqw rgba(255, 122, 69, 0.45);
 }
 
+.webtoon-sfx.webtoon-sfx-sober,
+.webtoon-sfx.webtoon-sfx-sober .webtoon-sfx-letter {
+  color: #ece3cf;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+/* Sober tone: ivory letters, ink outline, a short hard shadow, never a glow or a bright colour. */
+.webtoon-sfx.webtoon-sfx-sober {
+  -webkit-text-stroke: 0.8cqw #0d0c0a;
+  text-shadow: 0.4cqw 0.5cqw 0 rgba(0, 0, 0, 0.55);
+  filter: none;
+  opacity: 1;
+}
+
+.webtoon-sfx-sober.webtoon-sfx-impact::before {
+  background: rgba(16, 15, 13, 0.78);
+  opacity: 1;
+}
+
+.webtoon-sfx-sober.webtoon-sfx-whoosh::before {
+  background: repeating-linear-gradient(180deg, rgba(236, 227, 207, 0.55) 0 0.3cqw, transparent 0.3cqw 1.6cqw);
+}
+
 .studio-sfx-library {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr));
