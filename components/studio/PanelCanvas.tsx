@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { bubbleFont, sfxFont } from "@/components/webtoon/fonts";
+import { bubbleFont, narrationFont, sfxFont } from "@/components/webtoon/fonts";
 import { ProgressBar } from "@/components/studio/ProgressBar";
 import { PanelLettering } from "@/components/webtoon/PanelLettering";
 import type { Locale } from "@/lib/i18n/config";
@@ -190,7 +190,7 @@ export function PanelCanvas({ panel, locale, onChange, showFocal = false, varian
 
   return (
     <div
-      className={`studio-canvas ${variant === "strip" ? "studio-canvas-strip" : ""} ${selected ? "is-selected" : ""} ${cropping ? "is-cropping" : ""} ${bubbleFont.variable} ${sfxFont.variable}`}
+      className={`studio-canvas ${variant === "strip" ? "studio-canvas-strip" : ""} ${selected ? "is-selected" : ""} ${cropping ? "is-cropping" : ""} ${bubbleFont.variable} ${sfxFont.variable} ${narrationFont.variable}`}
       style={{ background: BG[panel.background] }}
       onPointerMove={move}
       onPointerUp={end}

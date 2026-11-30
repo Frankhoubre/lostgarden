@@ -170,7 +170,8 @@ export function PanelLettering({ dialogue, caption, sfx, locale }: LetteringProp
         <div
           key={`c${index}`}
           className={`webtoon-caption webtoon-caption-${box.style}`}
-          style={{ left: `${box.anchor.x}%`, top: `${box.anchor.y}%` }}
+          // A voice-over box is centred on its anchor; the other captions hang from their top-left corner.
+          style={{ left: `${box.anchor.x}%`, top: `${box.anchor.y}%`, transform: box.style === "voiceover" ? "translateX(-50%)" : undefined }}
         >
           {localizedText(box.text, locale)}
         </div>

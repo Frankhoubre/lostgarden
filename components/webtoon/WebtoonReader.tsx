@@ -1,7 +1,7 @@
 "use client";
 
 import type { Locale } from "@/lib/i18n/config";
-import { bubbleFont, sfxFont } from "@/components/webtoon/fonts";
+import { bubbleFont, narrationFont, sfxFont } from "@/components/webtoon/fonts";
 import { PanelLettering } from "@/components/webtoon/PanelLettering";
 import { PanelMotionVideo } from "@/components/webtoon/PanelMotionVideo";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -52,7 +52,7 @@ export function WebtoonReader({
 
   return (
     <div
-      className={`webtoon-strip ${bubbleFont.variable} ${sfxFont.variable} ${className}`}
+      className={`webtoon-strip ${bubbleFont.variable} ${sfxFont.variable} ${narrationFont.variable} ${className}`}
       style={{ background: BG[panels[0]?.background ?? "black"] }}
       role="list"
       aria-label={dict.webtoon.headline}

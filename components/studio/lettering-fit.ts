@@ -1,7 +1,7 @@
 "use client";
 
 import type { Locale } from "@/lib/i18n/config";
-import { bubbleFont, sfxFont } from "@/components/webtoon/fonts";
+import { bubbleFont, narrationFont, sfxFont } from "@/components/webtoon/fonts";
 import { localizedText } from "@/lib/webtoon/text";
 import { LETTERING_LOCALES } from "@/lib/webtoon/translate";
 import { WEBTOON_WIDTH, type WebtoonPanel } from "@/lib/webtoon/types";
@@ -36,7 +36,7 @@ const TOLERANCE = 1;
 
 function hiddenPanel(): { host: HTMLDivElement; bubble: HTMLDivElement; caption: HTMLDivElement } {
   const host = document.createElement("div");
-  host.className = `webtoon-strip ${bubbleFont.variable} ${sfxFont.variable}`;
+  host.className = `webtoon-strip ${bubbleFont.variable} ${sfxFont.variable} ${narrationFont.variable}`;
   host.setAttribute("aria-hidden", "true");
   Object.assign(host.style, { position: "fixed", left: "-20000px", top: "0", width: `${WEBTOON_WIDTH}px`, maxWidth: "none", visibility: "hidden", pointerEvents: "none" });
   const panel = document.createElement("div");
@@ -57,6 +57,7 @@ function hiddenPanel(): { host: HTMLDivElement; bubble: HTMLDivElement; caption:
 export async function measureLettering(panels: WebtoonPanel[], locales: Locale[] = LETTERING_LOCALES): Promise<LetteringSizes> {
   try {
     await document.fonts.load(`800 36px ${bubbleFont.style.fontFamily}`);
+    await document.fonts.load(`italic 500 36px ${narrationFont.style.fontFamily}`);
     await document.fonts.ready;
   } catch {
     // Measured with the fallback face: close enough to flag the bubbles that overflow by much.
