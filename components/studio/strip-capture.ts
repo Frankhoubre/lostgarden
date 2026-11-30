@@ -139,6 +139,10 @@ export async function enlargeLettering(strip: HTMLElement, factor: number): Prom
   boxes.forEach((el, i) => {
     if (shifts[i]) el.style.translate = shifts[i];
   });
-  // The bubbles measure their new size and redraw their tails.
+  // The bubbles measure their new size and redraw their tails. Their ResizeObserver only reports on a frame
+  // the browser paints, and a tab in the background paints none: Japanese and Korean, rendered while Chrome
+  // was behind, came out with the tails of the text at ×1 over the enlarged letters (30 November). Two frames
+  // first (the export waits while the tab is hidden), then the time for React to draw the new tails.
+  await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
   await wait(300);
 }
