@@ -179,8 +179,11 @@ export type Dialogue = {
 export type Caption = {
   text: LocalizedText;
   anchor: Anchor;
-  /** `title` is a title card: centred, large, on a plain background, no image behind. */
-  style: "narration" | "location" | "time" | "title";
+  /**
+   * `title` is a title card: centred, large, on a plain background, no image behind.
+   * `voiceover` is a voice-over box: dark ground, thin muted gold rule, serif italic, centred on its anchor.
+   */
+  style: "narration" | "voiceover" | "location" | "time" | "title";
 };
 
 export type Sfx = {
