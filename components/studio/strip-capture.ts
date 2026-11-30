@@ -84,3 +84,56 @@ export function panelBox(row: HTMLElement): { x: number; y: number; width: numbe
     height: Math.max(1, Math.min(outer.height - y, inner.height)),
   };
 }
+
+/** The text people read: bubbles, voice-over and narration boxes. Not the title, place and time cards, nor the sound effects. */
+const READ_TEXT =
+  ".webtoon-bubble, .webtoon-caption:not(.webtoon-caption-title):not(.webtoon-caption-time):not(.webtoon-caption-location)";
+
+/** Where a box must move along one axis to be whole inside its panel again; 0 when nothing of it is cut. */
+function slideIn(start: number, size: number, room: number, margin: number): number {
+  if (start >= 0 && start + size <= room) return 0;
+  if (size > room - 2 * margin) return (room - size) / 2 - start;
+  return start < 0 ? margin - start : room - margin - (start + size);
+}
+
+/**
+ * Enlarges the text people read in a strip rendered for an export: each
+ * bubble's and narration box's own computed size times `factor`, whatever set
+ * it (its style, a size set by hand), and its widest line a little wider
+ * (×1.25 for ×1.4), so a longer line does not turn into a column. A box the
+ * growth pushes past its panel's edge slides back in (`translate`, which the
+ * bubble's tail follows). The title, place and time cards and the sound
+ * effects keep their size. Call it on a fresh render (see readyStrip): it
+ * multiplies what it finds.
+ */
+export async function enlargeLettering(strip: HTMLElement, factor: number): Promise<void> {
+  if (!Number.isFinite(factor) || Math.abs(factor - 1) < 0.001) return;
+  const boxes = [...strip.querySelectorAll<HTMLElement>(READ_TEXT)];
+  // Every size read before any is written: one layout for the strip, not one per box.
+  const sizes = boxes.map((el) => {
+    const style = getComputedStyle(el);
+    return { font: parseFloat(style.fontSize), width: parseFloat(style.maxWidth) };
+  });
+  const widen = 1 + (factor - 1) * 0.625;
+  boxes.forEach((el, i) => {
+    const { font, width } = sizes[i];
+    if (Number.isFinite(font)) el.style.fontSize = `${font * factor}px`;
+    if (Number.isFinite(width)) el.style.maxWidth = `${width * widen}px`;
+  });
+  // In the panel's own layout, never on screen: a tilted panel's screen box is larger than the panel.
+  const shifts = boxes.map((el) => {
+    const panel = el.offsetParent as HTMLElement | null;
+    if (!panel || !panel.clientWidth || !panel.clientHeight) return null;
+    const transform = getComputedStyle(el).transform;
+    const { e, f } = new DOMMatrixReadOnly(transform && transform !== "none" ? transform : undefined);
+    const margin = panel.clientWidth * 0.02;
+    const dx = slideIn(el.offsetLeft + e, el.offsetWidth, panel.clientWidth, margin);
+    const dy = slideIn(el.offsetTop + f, el.offsetHeight, panel.clientHeight, margin);
+    return dx || dy ? `${dx.toFixed(1)}px ${dy.toFixed(1)}px` : null;
+  });
+  boxes.forEach((el, i) => {
+    if (shifts[i]) el.style.translate = shifts[i];
+  });
+  // The bubbles measure their new size and redraw their tails.
+  await wait(300);
+}

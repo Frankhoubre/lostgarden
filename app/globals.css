@@ -7835,6 +7835,15 @@ select.studio-input {
   color: var(--st-faint, #6c7280);
 }
 
+.studio-export-body select {
+  margin-left: auto;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid var(--st-line-2, rgba(255, 255, 255, 0.14));
+  border-radius: 8px;
+  background: var(--st-panel, #14161a);
+  color: inherit;
+}
+
 .studio-export-stage {
   position: fixed;
   top: 0;

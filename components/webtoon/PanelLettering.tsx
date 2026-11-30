@@ -87,11 +87,15 @@ function Bubble({ line, locale }: { line: Dialogue; locale: Locale }) {
       const w = layer.clientWidth;
       const h = layer.clientHeight;
       if (!w || !h || !el.offsetWidth) return;
-      const width = parseFloat(getComputedStyle(el).borderTopWidth);
+      const style = getComputedStyle(el);
+      const width = parseFloat(style.borderTopWidth);
       setBorder(Number.isFinite(width) && width > 0 ? width : null);
+      // A bubble the platform export slid back inside its panel (`translate`, see enlargeLettering): the tail
+      // leaves from where the bubble is now. The reader never sets it.
+      const [sx = 0, sy = 0] = style.translate && style.translate !== "none" ? style.translate.split(" ").map((v) => parseFloat(v) || 0) : [];
       setTail(
         tailPath(
-          { cx: (ax / 100) * w, cy: (ay / 100) * h, rx: el.offsetWidth / 2, ry: el.offsetHeight / 2 },
+          { cx: (ax / 100) * w + sx, cy: (ay / 100) * h + sy, rx: el.offsetWidth / 2, ry: el.offsetHeight / 2 },
           { x: (tx / 100) * w, y: (ty / 100) * h },
           { w, h },
         ),
