@@ -1,4 +1,5 @@
 import "server-only";
+import { after } from "next/server";
 
 /**
  * Running total of what a strip has cost in generations, kept in Firestore
@@ -39,4 +40,15 @@ export async function recordCost(input: { idToken: string | null; slug: string; 
   } catch (error) {
     console.error("[webtoon] cost not recorded", error);
   }
+}
+
+/**
+ * Same as `recordCost`, from a route handler that is about to answer: the write
+ * runs after the response and the function stays alive until it is done. A bare
+ * `void recordCost()` followed by `return` could be frozen before Firestore
+ * answered, and the batch never reached the studio's counter.
+ */
+export function recordCostLater(input: Parameters<typeof recordCost>[0]): void {
+  if (!input.idToken || !(input.usd > 0)) return;
+  after(() => recordCost(input));
 }

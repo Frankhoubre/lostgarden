@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { checkPanelImage } from "@/lib/webtoon/image-check";
 import { fixLettering, imageToPanel, layoutBubbles, moveSfxOffBubbles, type Figure } from "@/lib/webtoon/lettering";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
@@ -36,7 +36,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   try {
     const image = await imageAsDataUrl(panel.image.src);
     const check = await checkPanelImage({ image, panel, library: libraryWith(overlay), canon: bibleFor(context.script.style_bible_id).canon });
-    void recordCost({ idToken: identity.idToken, slug, usd: check.cost_usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd: check.cost_usd, kind: "writer" });
     const meta = await sharp(Buffer.from(image.slice(image.indexOf(",") + 1), "base64")).metadata();
     const mute = bibleFor(context.script.style_bible_id).mute ?? [];
     const lastSpeaker = (body.previous_speakers ?? []).find((s) => s && s !== "voice" && !mute.includes(s));

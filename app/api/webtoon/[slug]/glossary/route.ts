@@ -1,4 +1,4 @@
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { glossaryBrief, type CharacterVoice, type Glossary, type GlossaryTerm } from "@/lib/webtoon/glossary";
 import { completeJson } from "@/lib/webtoon/providers/gateway-text";
 import { getProjectContext } from "@/lib/webtoon/project-server";
@@ -51,7 +51,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         temperature: 0,
         onCost,
       });
-      void recordCost({ idToken: identity.idToken, slug, usd, kind: "translate" });
+      recordCostLater({ idToken: identity.idToken, slug, usd, kind: "translate" });
       const known = new Set((body.known ?? []).map((t) => t.fr.toLowerCase()));
       const terms = (answer.terms ?? []).filter((t) => t?.fr?.trim() && !known.has(t.fr.trim().toLowerCase())).map((t) => ({ fr: t.fr.trim(), en: t.en?.trim(), ja: t.ja?.trim(), ko: t.ko?.trim(), ...(t.note?.trim() ? { note: t.note.trim() } : {}) }));
       return Response.json({ terms, cost_usd: usd });
@@ -77,7 +77,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         temperature: 0,
         onCost,
       });
-      void recordCost({ idToken: identity.idToken, slug, usd, kind: "translate" });
+      recordCostLater({ idToken: identity.idToken, slug, usd, kind: "translate" });
       const byKey = new Map(items.map((i) => [i.key, i]));
       // A "rewrite" identical to the line is a doubt, not a fault.
       const issues = (answer.issues ?? []).filter((i) => byKey.has(i?.key) && LOCALES.includes(i.locale) && i.suggestion?.trim() && i.suggestion.trim() !== (byKey.get(i.key)!.text[i.locale] ?? "").trim()).map((i) => ({ key: i.key, locale: i.locale, problem: String(i.problem ?? "").slice(0, 300), suggestion: i.suggestion.trim().replace(/\u2014/g, ",") }));

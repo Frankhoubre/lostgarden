@@ -1,4 +1,4 @@
-import { FLAT_WEBTOON_BIBLE } from "./style-bible";
+import { FILM_FAITHFUL_BIBLE, FLAT_WEBTOON_BIBLE } from "./style-bible";
 import type { BibleCandidate, BibleStep } from "./bible";
 import type { LibraryOverlay, SourceAnalysis, WebtoonScript } from "./types";
 
@@ -83,7 +83,8 @@ export function blankProject(input: { id: string; title: string; source: Project
     created_at: now,
     updated_at: now,
     language: input.language ?? "fr",
-    style: FLAT_WEBTOON_BIBLE.id,
+    // A project that starts from a video keeps the look of that video unless the author chooses otherwise.
+    style: input.source === "video" ? FILM_FAITHFUL_BIBLE.id : FLAT_WEBTOON_BIBLE.id,
     synopsis: "",
     screenplay: "",
   };

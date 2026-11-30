@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { GUIDE_WINDOW, SEQUENCE_KINDS, cleanWindow, type GuideBeat, type GuideSequence } from "@/lib/webtoon/film-guide";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
@@ -115,10 +115,10 @@ async function readDetail(
       }
     }
     const answer = { gestures: kept.sort((x, y) => x.seconds - y.seconds) };
-    void recordCost({ idToken: idToken ?? null, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: idToken ?? null, slug, usd, kind: "writer" });
     return Response.json({ beats: [], gestures: answer.gestures ?? [], from, to, dense: dense.length, cost_usd: usd });
   } catch (error) {
-    void recordCost({ idToken: idToken ?? null, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: idToken ?? null, slug, usd, kind: "writer" });
     return Response.json({ error: error instanceof Error ? error.message : "relecture impossible" }, { status: 502 });
   }
 }
@@ -182,10 +182,10 @@ export async function POST(request: Request, { params }: RouteContext) {
       },
     });
     const window = cleanWindow(raw, frames[0].seconds, to);
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     return Response.json({ ...window, from: frames[0].seconds, to, next: to + 1, duration, done: to >= duration, cost_usd: usd });
   } catch (error) {
-    void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+    recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
     return Response.json({ error: error instanceof Error ? error.message : "lecture du film impossible" }, { status: 502 });
   }
 }

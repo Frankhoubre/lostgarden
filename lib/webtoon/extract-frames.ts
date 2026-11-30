@@ -46,22 +46,57 @@ export function loadVideo(file: File): Promise<{ video: HTMLVideoElement; info: 
   });
 }
 
-function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
+function seekOnce(video: HTMLVideoElement, seconds: number, timeoutMs: number): Promise<void> {
   return new Promise((resolve, reject) => {
-    const done = () => {
+    const clean = () => {
+      window.clearTimeout(timer);
       video.removeEventListener("seeked", done);
       video.removeEventListener("error", fail);
+    };
+    const done = () => {
+      clean();
       resolve();
     };
     const fail = () => {
-      video.removeEventListener("seeked", done);
-      video.removeEventListener("error", fail);
+      clean();
       reject(new Error("Lecture de la vidéo interrompue"));
     };
+    // On a file with a damaged index, or in a tab the browser put to sleep, `seeked` never comes:
+    // the promise used to hang for ever, the bar froze and "Arrêter" did nothing.
+    const timer = window.setTimeout(() => {
+      clean();
+      reject(new Error("seek timeout"));
+    }, timeoutMs);
     video.addEventListener("seeked", done);
     video.addEventListener("error", fail);
     video.currentTime = seconds;
   });
+}
+
+/** Moves the video to a time; a seek that does not answer is tried again, a hair later, before giving up. */
+async function seek(video: HTMLVideoElement, seconds: number): Promise<void> {
+  try {
+    await seekOnce(video, seconds, 10000);
+  } catch (error) {
+    if (!(error instanceof Error) || error.message !== "seek timeout") throw error;
+    try {
+      await seekOnce(video, seconds + 0.02, 20000);
+    } catch {
+      throw new Error("La vidéo ne répond plus à cet endroit (gardez l'onglet affiché pendant l'extraction)");
+    }
+  }
+}
+
+/** A frame that fails to upload is sent again, twice, before it counts as an error: one lost request no longer costs the whole run. */
+async function withRetry(send: () => Promise<void>): Promise<void> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await send();
+    } catch (error) {
+      if (attempt >= 2) throw error;
+      await new Promise((resolve) => window.setTimeout(resolve, 800 * (attempt + 1)));
+    }
+  }
 }
 
 export async function extractFrames(input: {
@@ -77,9 +112,12 @@ export async function extractFrames(input: {
   onFrame: (seconds: number, blob: Blob) => Promise<void>;
   onProgress?: (state: { read: number; sent: number; total: number }) => void;
   shouldStop?: () => boolean;
+  /** Called once the video is readable, before the first frame: what the resume needs to recognise the file. */
+  onInfo?: (info: VideoInfo) => void;
 }): Promise<VideoInfo> {
   const interval = input.interval ?? 1;
   const { video, info, release } = await loadVideo(input.file);
+  input.onInfo?.(info);
   const width = Math.min(input.width ?? 640, info.width);
   const height = Math.round((info.height * width) / info.width);
   const canvas = document.createElement("canvas");
@@ -111,8 +149,7 @@ export async function extractFrames(input: {
       read += 1;
       input.onProgress?.({ read, sent, total });
       if (!blob) continue;
-      const upload = input
-        .onFrame(seconds, blob)
+      const upload = withRetry(() => input.onFrame(seconds, blob))
         .then(() => {
           sent += 1;
           input.onProgress?.({ read, sent, total });

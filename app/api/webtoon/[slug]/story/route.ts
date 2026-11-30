@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import { recordCost } from "@/lib/webtoon/cost-server";
+import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { completeJson, type UserPart } from "@/lib/webtoon/providers/gateway-text";
 import { getProjectContext, imageAsDataUrl } from "@/lib/webtoon/project-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
@@ -50,7 +50,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         temperature: 0,
         onCost,
       });
-      void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+      recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
       const byIndex = new Map((answer.scenes ?? []).map((s) => [Number(s.index), s]));
       const seq = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v < sequences.length ? v : null);
       let scenes: ScriptScene[] = parts.map((part) => {
@@ -113,7 +113,7 @@ export async function POST(request: Request, { params }: RouteContext) {
         temperature: 0,
         onCost,
       });
-      void recordCost({ idToken: identity.idToken, slug, usd, kind: "writer" });
+      recordCostLater({ idToken: identity.idToken, slug, usd, kind: "writer" });
       const ids = new Set(cast.map((c) => c.id));
       const bySecond = new Map((answer.frames ?? []).map((f) => [Number(f.seconds), f]));
       const out: FilmReadFrame[] = frames.map((f) => {

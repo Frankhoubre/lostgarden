@@ -666,6 +666,11 @@ export function StudioEditor({ script, panels, setPanels, selectedId, setSelecte
 
   const regenerate = async () => {
     if (!selected || drawing.has(selected.panel_id)) return;
+    // The batch is drawing this panel or is about to: a second request would be a second paid image.
+    if (job?.running?.includes(selected.panel_id) || job?.queue?.includes(selected.panel_id)) {
+      notify("Cette case est déjà dans le lot en cours");
+      return;
+    }
     if (!selected.description.trim() && !selected.generation_prompt.trim()) {
       notify("Écris d'abord une description de la case");
       return;
@@ -806,8 +811,12 @@ export function StudioEditor({ script, panels, setPanels, selectedId, setSelecte
     if (list[0]) select(list[0].panel_id);
     const worker = async () => {
       while (!stopBatch.current && next < list.length) {
-        const panel = list[next];
+        // The panel as it is now, not as it was when the batch started: a description corrected while it
+        // waited is the one drawn, and a panel deleted meanwhile is not drawn (and not paid for) at all.
+        const queued = list[next];
         next += 1;
+        const panel = panelsRef.current.find((p) => p.panel_id === queued.panel_id);
+        if (!panel) continue;
         const started = Date.now();
         running.set(panel.panel_id, started);
         report();
@@ -1723,7 +1732,7 @@ export function StudioEditor({ script, panels, setPanels, selectedId, setSelecte
               <div className="studio-job-head">
                 <span className="studio-spinner" aria-hidden />
                 <span className="studio-job-label">{job.label}</span>
-                <button type="button" className="webtoon-mini webtoon-mini-danger" onClick={() => { stopBatch.current = true; }} disabled={job.phase !== "images"}>Arrêter</button>
+                <button type="button" className="webtoon-mini webtoon-mini-danger" onClick={() => { stopBatch.current = true; }}>Arrêter</button>
               </div>
               <ProgressBar
                 key={`${job.phase}-${job.started ?? 0}`}

@@ -45,6 +45,8 @@ export async function completeJson<T>(input: {
         { role: "user", content: input.user },
       ],
     }),
+    // A call that hangs used to hold the function until Vercel killed it at its limit: no partial answer, no cost counted.
+    signal: AbortSignal.timeout(TEXT_TIMEOUT_MS),
   });
   if (!response.ok) {
     const detail = await response.text();
@@ -60,6 +62,9 @@ export async function completeJson<T>(input: {
   }
   return parseJsonAnswer<T>(content, apiKey, baseUrl, input.onCost);
 }
+
+/** Under the 300 s of the longest routes, so their `catch` still answers what was written and counts what was spent. */
+const TEXT_TIMEOUT_MS = 240_000;
 
 const REPAIR_MODEL = "anthropic/claude-haiku-4.5";
 
@@ -88,6 +93,7 @@ async function parseJsonAnswer<T>(content: string, apiKey: string, baseUrl: stri
           { role: "user", content: `This JSON fails to parse (${reason}):\n\n${first}` },
         ],
       }),
+      signal: AbortSignal.timeout(90_000),
     });
     if (!response.ok) throw new Error(`AI Gateway returned invalid JSON (${reason}) and the repair failed (${response.status})`);
     const repaired = (await response.json()) as { choices?: { message?: { content?: string } }[]; usage?: { cost?: number | string } };

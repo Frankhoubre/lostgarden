@@ -34,6 +34,20 @@ export async function uploadToStorage(input: {
   const json = (await response.json()) as { name?: string; downloadTokens?: string };
   const token = json.downloadTokens?.split(",")[0];
   if (!json.name || !token) throw new Error("Storage returned no download token");
+  // Stored paths carry a timestamp, so a file never changes: without this the reader revalidated
+  // every panel on every visit (`private, max-age=0`), where the browser's own uploads are cached a year.
+  // Best effort: an image without the header is still an image.
+  try {
+    const meta = await fetch(`https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${encodeURIComponent(json.name)}`, {
+      method: "PATCH",
+      headers: { Authorization: `Firebase ${input.idToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ cacheControl: "public, max-age=31536000, immutable" }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!meta.ok) console.error("[webtoon] cache header not set", meta.status);
+  } catch (error) {
+    console.error("[webtoon] cache header not set", error);
+  }
   return `https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${encodeURIComponent(json.name)}?alt=media&token=${token}`;
 }
 

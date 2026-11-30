@@ -114,19 +114,46 @@ function parsePanels(raw: string | undefined): WebtoonPanel[] {
   }
 }
 
+/** The panels of a slice the header announced: a missing or broken slice is an error, never an empty list. */
+function parseSlice(raw: string | undefined, index: number): WebtoonPanel[] {
+  if (typeof raw !== "string") throw new Error(`brouillon incomplet (tranche ${index} absente)`);
+  try {
+    const panels = JSON.parse(raw) as WebtoonPanel[];
+    if (!Array.isArray(panels)) throw new Error("not a list");
+    return panels;
+  } catch {
+    throw new Error(`brouillon incomplet (tranche ${index} illisible)`);
+  }
+}
+
+/**
+ * Reads a strip. `null` means there is no stored strip; a strip that exists but
+ * cannot be read whole throws. The two used to look the same: a draft cut short
+ * by a missing slice loaded without a word, and the next save froze the loss.
+ */
 export async function loadStrip(collectionName: string, slug: string): Promise<StoredStrip | null> {
   const db = getDb();
-  const snapshot = await getDoc(doc(db, collectionName, slug));
-  if (!snapshot.exists()) return null;
-  const data = snapshot.data() as Partial<StripDocument>;
-  const panels = parsePanels(data.panels_json);
-  const count = Math.max(1, Math.floor(data.chunk_count ?? 1));
-  for (let index = 1; index < count; index += 1) {
-    const chunk = await getDoc(doc(db, collectionName, slug, CHUNKS_SUBCOLLECTION, String(index)));
-    panels.push(...parsePanels((chunk.data() as { panels_json?: string } | undefined)?.panels_json));
+  const read = async () => {
+    const snapshot = await getDoc(doc(db, collectionName, slug));
+    if (!snapshot.exists()) return null;
+    const data = snapshot.data() as Partial<StripDocument>;
+    const count = Math.max(1, Math.floor(data.chunk_count ?? 1));
+    // The slices are read together: one after the other, a 600-panel draft took five round trips.
+    const chunks = await Promise.all(Array.from({ length: count - 1 }, (_, i) => getDoc(doc(db, collectionName, slug, CHUNKS_SUBCOLLECTION, String(i + 1)))));
+    const panels = count > 1 ? parseSlice(data.panels_json, 0) : parsePanels(data.panels_json);
+    chunks.forEach((chunk, i) => panels.push(...parseSlice((chunk.data() as { panels_json?: string } | undefined)?.panels_json, i + 1)));
+    return { panels, updated_at: data.updated_at_iso ?? null, updated_by: data.updated_by ?? null };
+  };
+  let strip: Awaited<ReturnType<typeof read>>;
+  try {
+    strip = await read();
+  } catch (error) {
+    // A save landing between the header and its slices: read once more before giving up.
+    if (!(error instanceof Error) || !error.message.startsWith("brouillon incomplet")) throw error;
+    strip = await read();
   }
-  if (!panels.length) return null;
-  return { panels, updated_at: data.updated_at_iso ?? null, updated_by: data.updated_by ?? null };
+  if (!strip || !strip.panels.length) return null;
+  return strip;
 }
 
 export async function saveStrip(collectionName: string, slug: string, panels: WebtoonPanel[], user: User): Promise<string> {
