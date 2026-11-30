@@ -259,7 +259,11 @@ const RE_GROW = /\b(grow|grows|growing|grew|sprout|sprouts|extends?|extending|st
 const RE_FIGHT = /\b(fight|fights|fighting|clash|clashes|battle|battling|grapple|grappling|wrestl|attack(s|ing)? (each other|one another|the other)|struggle with|locked together)\b/i;
 const RE_ROAR = /roar|scream|howl|shriek|bellow|screech/i;
 const RE_RISE = /\brises?\b|rising|stands? up|rears?( up)?|lifts? (itself|its body|its bulk|off the ground)|unfold|straighten|gets? up|towers? up|comes? alive|wakes?( up)?|awaken/i;
-const RE_ELECTRIC = /electric|lightning|spark|arc(s|ing)?\b|crackl|surge|voltage|static/i;
+// Electricity only when it is named: "static" (a still camera), "arc" (of light), "surge" (of water) and
+// "crackling" (a fire) drew the arcs and the BZZZT of the Lost Garden machine into every other film.
+const RE_ELECTRIC = /\belectric(al|ity)?\b|\blightning\b|\bsparks?\b|\bvoltage\b/i;
+/** The electric effect, said generically: where the film shows it, never added to things that do not spark. */
+const ELECTRIC_EFFECT = "thin bright electric arcs and small sparks exactly where the film shows them, a cold glow on the nearby surfaces";
 const RE_IMPACT = /impact|crash|thud|boom|slam|explo|shatter|breaks?|smash|bang|lands? hard|crunch/i;
 const RE_FOOTSTEPS = /footstep|running|runs|sprint|flee|dash/i;
 const RE_SILENT = /^\s*(silence|silent|none|nothing|no sound|quiet)\b/i;
@@ -300,7 +304,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
     // no kneel, no landing (8:57, Lanterne kneeling in the memory made a knee slam with its KLANG).
     const prev = moments[i - 1] && (moments[i - 1].grade ?? "") === (cur.grade ?? "") ? moments[i - 1] : undefined;
     const text = words(cur.action, cur.motion, cur.sound, cur.in_hands);
-    const electric = has(words(cur.action, cur.motion, cur.others_visible, cur.sound), RE_ELECTRIC) ? ["crackling blue-white electric arcs jumping between its metal parts, small sparks, a cold glow thrown on the nearby surfaces"] : undefined;
+    const electric = has(words(cur.action, cur.motion, cur.others_visible, cur.sound), RE_ELECTRIC) ? [ELECTRIC_EFFECT] : undefined;
 
     if (prev) {
       const prevH = helmetState(prev.helmet);
@@ -380,7 +384,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
           from: Math.max(prev.from, prev.to - 1),
           to: cur.to,
           what: "he falls to the ground",
-          beats: ["the body in the air or tipping over, motion lines", "the body hitting the ground, extreme close-up on the contact, one giant sound effect", "down and still, dust or petals settling"],
+          beats: ["the body in the air or tipping over, motion lines", "the body hitting the ground, extreme close-up on the contact, one giant sound effect", "down and still, dust settling"],
           min_panels: 3,
           sfx: SFX.bam,
         });
@@ -416,7 +420,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
           what: `${curFirst} appears${scale ? ` (${scale})` : ""}`,
           beats: [
             `a fragment of it glimpsed first, partly hidden: one part of ${curFirst} huge in the foreground or between the trunks`,
-            `the reveal, wide and tall, low angle, ${scale ? `at true scale: ${scale}, ` : ""}Lanterne tiny in the frame`,
+            `the reveal, wide and tall, low angle, ${scale ? `at true scale: ${scale}, ` : ""}the characters tiny in the frame`,
             "his reaction: frozen, the body turned toward it",
           ],
           min_panels: 3,
@@ -433,7 +437,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
         from: Math.max(prev.from, prev.to - 1),
         to: cur.from,
         what: "he lands",
-        beats: ["the landing: feet or knees hitting the ground, close on the contact, a burst of dust and moss, one sound effect", "him straightening up from the landing, the cape settling"],
+        beats: ["the landing: feet or knees hitting the ground, close on the contact, a burst of dust, one sound effect", "the character straightening up from the landing, clothing settling"],
         min_panels: 2,
         sfx: SFX.land,
       });
@@ -448,13 +452,13 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
         what: `a ${subject} grows`,
         beats: [
           `the first stir: close on the ${subject} cracking and starting to move, earth splitting, a sound`,
-          `the surge, the most spectacular panel of the sequence: a very tall panel, the ${subject} rising and twisting huge, glowing magic particles along it, earth and moss falling, the character tiny`,
+          `the surge, the most spectacular panel of the sequence: a very tall panel, the ${subject} rising and twisting huge, earth falling from it, the character tiny`,
           `the result: the new ${subject} whole, forming its path or bridge, wide`,
           "the character's reaction, or the first step onto it",
         ],
         min_panels: 3,
         sfx: SFX.grow,
-        effects: ["a soft magical glow and floating light particles along the growing part", "earth, moss and small stones falling from it", "motion lines along the growth"],
+        effects: ["earth and small stones falling from it", "motion lines along the growth"],
       });
     }
     if (has(words(cur.changed, cur.action, cur.sound, cur.in_hands, cur.others_visible), RE_RING)) {
@@ -487,7 +491,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
         from: cur.from,
         to: Math.max(cur.to, cur.from + 1),
         what: "a blow on the ground",
-        beats: ["the fist rising, tension in the arm", "the fist hitting the ground, extreme close-up on the contact, one giant sound effect", "the aftermath: moss and dirt thrown up, the fist still down, the body bent over it"],
+        beats: ["the fist rising, tension in the arm", "the fist hitting the ground, extreme close-up on the contact, one giant sound effect", "the aftermath: dirt thrown up, the fist still down, the body bent over it"],
         min_panels: 3,
         sfx: SFX.bam,
       });
@@ -504,8 +508,8 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
         what: `${subject} rises`,
         beats: [
           `before: ${subject} as it was, low, dormant, close to the ground`,
-          `the movement: its legs or limbs unfolding, the body lifting off the ground, debris, dust and moss falling from it, motion lines${electric ? ", electric arcs crackling over it" : ""}`,
-          `after: its full height against Lanterne, low angle, ${cur.scale ? `at true scale (${cur.scale}), ` : ""}he is tiny`,
+          `the movement: its legs or limbs unfolding, the body lifting off the ground, debris and dust falling from it, motion lines${electric ? ", electric arcs crackling over it" : ""}`,
+          `after: its full height against the characters, low angle, ${cur.scale ? `at true scale (${cur.scale}), ` : ""}they are tiny`,
         ],
         min_panels: 3,
         sfx: SFX.rumble,
@@ -521,7 +525,7 @@ export function eventsOf(moments: Moment[], options: { /** Text of the last pane
         from: cur.from,
         to: cur.to,
         what: "he runs",
-        beats: ["the run in pieces: feet hitting the moss, the cape stretched, a look back, the threat behind; sounds everywhere (footsteps, cracking roots, the roar, his own metal rattling)"],
+        beats: ["the run in pieces: feet hitting the ground, clothing stretched, a look back, the threat behind; the sounds of the run (footsteps, what breaks under them)"],
         min_panels: Math.max(1, Math.min(3, Math.ceil(cur.frames / 2))),
         sfx: SFX.steps,
       });
@@ -622,8 +626,12 @@ const soundEffect = (sfx: SoundEffect, anchor: { x: number; y: number }, rotate 
 const RE_AMBIENT = /^\s*(a |an |the )?(soft|faint|quiet|distant|low|gentle)?\s*(footstep|step|rustl|breeze|wind|hum|drip|whisper|murmur|echo|ambien|silence|nothing|quiet|calm|moss|cloth|fabric|cape)/i;
 
 /** A sound effect guessed from what the writer said would be heard, for a panel that letters none. */
+/** Sounds of the place rather than of an event: a ticking clock, the sea, an engine, voices, music. */
+const RE_BACKGROUND = /\b(tick(ing|s)?|clock|waves?|sea|ocean|surf|rain|crowd|chatter|conversation|voices?|dialogue|narration|voice-?over|music|engines?|paddle ?wheels?|machinery)\b/i;
+
 export function sfxForSound(sound: string | undefined): SoundEffect | null {
   if (!sound || RE_SILENT.test(sound) || RE_AMBIENT.test(sound)) return null;
+  if (RE_BACKGROUND.test(sound) && !RE_IMPACT.test(sound) && !RE_ROAR.test(sound)) return null;
   if (RE_ROAR.test(sound)) return SFX.roar;
   if (RE_ELECTRIC.test(sound)) return SFX.bzzt;
   if (/metal|clang|armour|armor|helmet/i.test(sound)) return SFX.clang;
@@ -681,9 +689,9 @@ export function ensureSoundEffects(panels: WebtoonPanel[], intents: IntentLike[]
 export function motionCues(motion: string | undefined): string {
   switch ((motion ?? "").toLowerCase()) {
     case "slow":
-      return "MOTION: slow movement: the pose leaning into the movement, one or two thin motion lines, the cape settling.";
+      return "MOTION: slow movement: the pose leaning into the movement, one or two thin motion lines, loose clothing settling.";
     case "fast":
-      return "MOTION: fast movement: speed lines and motion streaks behind the moving parts, the cape and scarf stretched by the movement, dust or petals kicked up, the pose caught mid-movement, never a static standing pose.";
+      return "MOTION: fast movement: speed lines and motion streaks behind the moving parts, loose clothing and hair stretched by the movement, dust kicked up, the pose caught mid-movement, never a static standing pose.";
     case "violent":
       return "MOTION: violent movement: strong diagonal composition, tilted horizon, debris and fragments flying, impact lines radiating from the point of contact, motion streaks, the ground cracking.";
     default:
@@ -695,7 +703,7 @@ export function motionCues(motion: string | undefined): string {
 export function effectCues(effects: string[] | undefined): string {
   const list = (effects ?? []).map((e) => String(e).trim()).filter(Boolean);
   if (!list.length) return "";
-  const expanded = list.map((e) => (RE_ELECTRIC.test(e) ? "crackling blue-white electric arcs jumping between its metal parts, small sparks, a cold glow thrown on the nearby surfaces" : e));
+  const expanded = list.map((e) => (RE_ELECTRIC.test(e) ? ELECTRIC_EFFECT : e));
   return `EFFECTS, drawn clearly: ${[...new Set(expanded)].join("; ")}.`;
 }
 
