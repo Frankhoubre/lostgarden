@@ -36,6 +36,10 @@ export function tailPath(
   const t = 1 / Math.sqrt((dx / bubble.rx) ** 2 + (dy / bubble.ry) ** 2);
   if (t >= 0.98) return null;
   const length = Math.hypot(dx, dy);
+  // The tip stops at 0.9 of the way to the target: a speaker right at the bubble's edge leaves a tail that
+  // hardly shows outside the oval, while its white base, drawn over the bubble, still hides letters (the text
+  // enlarged for the platforms, 30 November). Under 1.5 % of the panel's width outside, no tail.
+  if ((0.9 - t) * length < panel.w * 0.015) return null;
   const nx = -dy / length;
   const ny = dx / length;
   // Both corners of the base stay inside the oval: a corner past the edge left the outline of the base
