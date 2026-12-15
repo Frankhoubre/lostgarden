@@ -25,6 +25,7 @@ const ARTICLES = [
     path: "/ai-anime-vs-traditional-animation",
     meta: "aiAnimeVsTraditional",
   },
+  { path: "/public-domain-fantasy-ai-anime", meta: "publicDomainFantasy" },
   { path: "/process", meta: "process" },
   { path: "/vision", meta: "vision" },
 ] as const;

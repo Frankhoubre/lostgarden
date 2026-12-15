@@ -36,6 +36,7 @@ export const INDEXABLE_PATH_SUFFIXES = [
   "/ai-character-consistency",
   "/is-ai-anime-real-anime",
   "/ai-anime-vs-traditional-animation",
+  "/public-domain-fantasy-ai-anime",
   "/press",
   "/stickers",
   "/game",
@@ -76,6 +77,7 @@ const SITEMAP_HINTS: Record<
   "/ai-character-consistency": { changeFrequency: "monthly", priority: 0.7 },
   "/is-ai-anime-real-anime": { changeFrequency: "monthly", priority: 0.8 },
   "/ai-anime-vs-traditional-animation": { changeFrequency: "monthly", priority: 0.7 },
+  "/public-domain-fantasy-ai-anime": { changeFrequency: "monthly", priority: 0.7 },
   "/legal-notice": { changeFrequency: "yearly", priority: 0.2 },
   "/privacy-policy": { changeFrequency: "yearly", priority: 0.2 },
 };
@@ -464,6 +466,7 @@ const PAGE_LAST_MODIFIED: Record<IndexablePathSuffix, string> = {
   "/ai-character-consistency": "2026-09-04",
   "/is-ai-anime-real-anime": "2026-09-04",
   "/ai-anime-vs-traditional-animation": "2026-09-04",
+  "/public-domain-fantasy-ai-anime": "2026-12-15",
   "/legal-notice": "2026-09-24",
   "/privacy-policy": "2026-09-29",
 };

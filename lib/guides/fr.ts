@@ -370,9 +370,101 @@ const aiVsTraditional: Guide = {
   ],
 };
 
+const publicDomainFantasy: Guide = {
+  article: {
+    byline:
+      "Partir d'un roman de fantasy déjà libre de droits pour faire un animé IA : ce que le domaine public vous laisse prendre, et ce qu'il ne vous donne pas.",
+    sections: [
+      {
+        paragraphs: [
+          "Lost Garden a commencé par une bible du monde : forêts bleues, brume cyan, pierre humide, jamais de soleil. L'écrire a pris plus de temps que n'importe quelle scène. Si vous voulez faire un animé avec l'IA sans avoir encore de monde à vous, il existe une autre porte d'entrée. Partez d'un roman de fantasy tombé dans le domaine public, et laissez son auteur faire le worldbuilding à votre place.",
+          "Tout tient dans ce que recouvre vraiment « domaine public ». L'histoire est libre. Une bonne partie de ce qui s'est construit autour depuis ne l'est pas.",
+        ],
+      },
+      {
+        heading: "La fantasy n'a pas attendu Tolkien",
+        paragraphs: [
+          "La fantasy moderne n'est pas née en 1954. William Morris, designer et écrivain anglais mort en 1896, écrivait des décennies plus tôt des romans situés dans des mondes inventés. Le Bois au-delà du monde (1894) envoie un jeune marchand dans une forêt gouvernée par une enchanteresse. La Maison des Wolfings (1889) oppose des tribus gothes à Rome, dans une prose entrecoupée de chants. Tolkien cite Morris parmi ses sources dans ses lettres.",
+          "Ces livres sont libres partout, puisque Morris est mort depuis plus d'un siècle. Beaucoup d'autres romans de fantasy et de fantastique de la même époque, signés David Lindsay, Algernon Blackwood ou C. J. Cutcliffe Hyne, sont libres aux États-Unis, au Royaume-Uni et dans l'Union européenne. Chacun arrive avec sa géographie et ses règles, et on les adapte bien moins souvent que Dracula.",
+        ],
+      },
+      {
+        heading: "Ce que le domaine public vous donne",
+        paragraphs: [
+          "Quand un roman est dans le domaine public, vous pouvez prendre :",
+        ],
+        list: [
+          "L'intrigue, en entier ou en partie, et la modifier.",
+          "Les personnages, leurs noms et tout ce que l'auteur dit d'eux.",
+          "Le monde, avec ses lieux, ses règles et son histoire.",
+          "Les descriptions de l'auteur, qui sont la matière première de votre bible : à quoi ressemble la lumière, ce que portent les gens, de quoi sont faits les bâtiments.",
+          "Les illustrations anciennes, si l'illustrateur est lui aussi mort depuis assez longtemps. Vérifiez l'illustrateur séparément de l'auteur.",
+        ],
+        trailingParagraphs: [
+          "Pour un animé IA, ce sont les descriptions qui comptent le plus. Lisez le roman un carnet à la main et recopiez chaque phrase qui décrit quelque chose de visible. Classez-les par lieu et par personnage. Vous tenez le premier jet d'une bible, cohérent dès le départ, puisqu'une seule personne l'a écrit.",
+        ],
+      },
+      {
+        heading: "Ce qu'il ne vous donne pas",
+        paragraphs: [
+          "Les adaptations précédentes. Si un studio a déjà tiré un animé ou un film du livre, ses designs de personnages, sa musique et les scènes qu'il a ajoutées lui appartiennent. Travaillez à partir du roman lui-même, et ne donnez pas d'images d'une adaptation antérieure à un modèle comme références.",
+          "Le style d'un studio. Le droit d'auteur protège en général des œuvres précises, pas un style dans l'abstrait. Ce n'est pas pour autant une bonne idée de mettre le nom d'un studio ou d'un artiste dans un prompt. Vous obtenez des images très proches du travail de quelqu'un d'autre, et certains festivals et plateformes demandent comment une œuvre IA a été faite. Construisez votre propre esthétique à partir des descriptions du livre, comme la bible de Lost Garden fixe sa propre palette.",
+          "Les traductions récentes. Le texte original est libre. Une traduction est une œuvre à part, protégée dans l'Union européenne pendant 70 ans après la mort du traducteur. Une traduction française récente d'un roman anglais n'est donc pas libre, même quand le roman l'est. Travaillez sur le texte original, ou écrivez vos propres dialogues.",
+          "Les marques. Certaines sociétés déposent des noms de personnages célèbres comme marques pour des films et des jouets, longtemps après que les livres sont devenus libres. Avant de mettre un nom dans votre titre, cherchez-le dans [la base de marques de l'USPTO](https://tmsearch.uspto.gov/) et dans [EUIPO eSearch](https://euipo.europa.eu/eSearch/).",
+          "Tous les pays à la fois. Un épisode sur YouTube se regarde partout. L'Union européenne protège les œuvres 70 ans après la mort de l'auteur, le Mexique 100 ans, et l'Espagne 80 ans quand l'auteur est mort avant le 7 décembre 1987. Morris est libre dans tous ces pays. Un écrivain mort en 1951, comme Blackwood, est encore protégé au Mexique et en Espagne. Vérifiez les pays où votre épisode sera vu avant de commencer.",
+          "Rien de tout cela ne remplace un avocat. Pour une sortie commerciale, montrez vos notes à un spécialiste du droit d'auteur.",
+        ],
+      },
+      {
+        heading: "Du roman au premier épisode",
+        paragraphs: [
+          "Une fois les droits vérifiés, le pipeline est le même que pour une série originale, à une différence près : le scénario est une adaptation. Réduisez le roman à un fil par épisode, écrivez des scènes avec une intention, puis construisez la bible et les références des personnages avant de générer le moindre plan. L'ordre des opérations est détaillé dans [comment faire un animé avec l'IA, étape par étape](/how-to-make-ai-anime), et les jeux de références qui gardent les visages stables dans [garder un personnage cohérent d'un plan à l'autre](/ai-character-consistency).",
+          "Gardez le texte de l'auteur sous la main. Quand un plan généré est beau mais contredit la description du livre, c'est le livre qui gagne. C'est en s'y tenant qu'une adaptation ressemble à un seul monde, et pas à une suite de belles images sans lien entre elles.",
+        ],
+      },
+      {
+        heading: "Où lire les livres",
+        paragraphs: [
+          "Les textes anglais des romans de Morris se trouvent dans des bibliothèques du domaine public comme le Projet Gutenberg. En français, les éditions Relume ont traduit les deux romans en intégralité, Le Bois au-delà du monde et La Maison des Wolfings : la [page de William Morris chez Relume](https://relume-editions.com/auteurs/william-morris/) les présente. Ces traductions sont protégées. Lisez-les pour découvrir les histoires, et adaptez à partir du texte anglais.",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "Peut-on faire un animé à partir d'un roman du domaine public et le publier sur YouTube ?",
+      answer:
+        "Oui, si le roman est libre dans les pays où votre épisode sera vu, et si vous adaptez le texte original ou une traduction elle-même libre. Votre animé est une œuvre nouvelle et il vous appartient. Créditez l'auteur.",
+    },
+    {
+      question: "Peut-on reprendre le style d'un grand studio d'animation ?",
+      answer:
+        "Un style seul n'est en général pas protégé, mais citer un studio dans un prompt donne des images proches d'œuvres protégées et peut faire refuser votre projet. Construisez votre propre esthétique à partir du livre.",
+    },
+    {
+      question: "Les illustrations d'origine d'un vieux roman sont-elles libres aussi ?",
+      answer:
+        "Seulement si l'illustrateur est mort depuis assez longtemps. La durée se compte à partir de la mort de l'illustrateur, pas de celle de l'auteur.",
+    },
+    {
+      question: "Quel roman de fantasy du domaine public est le plus simple à animer ?",
+      answer:
+        "Un roman avec peu de personnages et peu de lieux. Le Bois au-delà du monde suit trois personnages principaux, et une grande partie de l'histoire se passe dans une seule forêt, ce qui aide à garder visages et décors cohérents.",
+    },
+  ],
+  related: [
+    { label: "Comment faire un animé avec l'IA, étape par étape", href: "/how-to-make-ai-anime" },
+    { label: "Garder un personnage cohérent d'un plan à l'autre", href: "/ai-character-consistency" },
+    { label: "Un animé fait par IA est-il un vrai animé ?", href: "/is-ai-anime-real-anime" },
+    { label: "Le top 6 des animés créés par IA", href: "/best-ai-anime" },
+    { label: "Notes de production de Lost Garden", href: "/process" },
+  ],
+};
+
 export const guidesFr: Record<GuideSlug, Guide> = {
   "/how-to-make-ai-anime": howToMakeAiAnime,
   "/ai-character-consistency": characterConsistency,
   "/is-ai-anime-real-anime": isAiAnimeRealAnime,
   "/ai-anime-vs-traditional-animation": aiVsTraditional,
+  "/public-domain-fantasy-ai-anime": publicDomainFantasy,
 };

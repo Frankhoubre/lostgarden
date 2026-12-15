@@ -40,6 +40,10 @@
       "title": "Animé IA contre animation traditionnelle : ce qui change vraiment",
       "description": "Écrit après avoir fini seul un épisode de 17 minutes : ce qu'un pipeline assisté par IA change réellement, ce qu'il laisse intact, et là où il reste nettement moins bon."
     },
+    "publicDomainFantasy": {
+      "title": "Fantasy du domaine public et animé IA : ce que vous pouvez emprunter",
+      "description": "Un monde inventé demande des mois de travail. Un roman de fantasy du domaine public vous en donne un. Ce que vous pouvez en tirer pour un animé IA, et ce qui reste interdit."
+    },
     "press": {
       "title": "Lost Garden Press Kit · Série animée indépendante par Frank Houbre",
       "description": "Press kit officiel de Lost Garden, épisode animé dark fantasy de 17 minutes produit en solo par Frank Houbre avec un workflow de production assisté par IA.",
@@ -392,6 +396,17 @@
         "coût animation IA",
         "animation IA ou dessin à la main",
         "pipeline animation IA",
+        "Lost Garden"
+      ]
+    },
+    "publicDomainFantasy": {
+      "headline": "Adapter un roman de fantasy du domaine public en animé IA",
+      "keywords": [
+        "fantasy domaine public",
+        "adapter un roman du domaine public",
+        "animé IA adaptation",
+        "William Morris fantasy",
+        "bible du monde animé IA",
         "Lost Garden"
       ]
     }

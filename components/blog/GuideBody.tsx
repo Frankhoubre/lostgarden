@@ -41,7 +41,7 @@ export function GuideBody({
 }: GuideBodyProps) {
   return (
     <>
-      <VisionArticle article={guide.article} siteName={siteName} />
+      <VisionArticle article={guide.article} siteName={siteName} locale={locale} />
       <ProcessFaq heading={faqHeading} items={guide.faq} />
       <section className="mt-12 border-t border-glow/20 pt-8">
         <h2 className="anime-heading font-display text-xl text-lily">
