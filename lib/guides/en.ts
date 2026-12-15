@@ -370,9 +370,101 @@ const aiVsTraditional: Guide = {
   ],
 };
 
+const publicDomainFantasy: Guide = {
+  article: {
+    byline:
+      "Starting an AI anime from a fantasy novel that is already free: what the public domain lets you take, and what it does not.",
+    sections: [
+      {
+        paragraphs: [
+          "Lost Garden started with a world bible: blue forests, cyan mist, wet stone, no sunlight, ever. Writing that bible took longer than any single scene. If you want to make an AI anime and have no world yet, there is another way in. Start from a fantasy novel that is already in the public domain, and let its author do the worldbuilding.",
+          "The catch is knowing what \"public domain\" covers. The story itself is free. A lot of what has grown around it since is not.",
+        ],
+      },
+      {
+        heading: "Fantasy existed before Tolkien",
+        paragraphs: [
+          "Modern fantasy did not start in 1954. William Morris, the English designer and writer who died in 1896, was writing novels set in invented worlds decades earlier. The Wood Beyond the World (1894) sends a young merchant into a forest ruled by an enchantress. The House of the Wolfings (1889) sets Gothic tribes against Rome, in prose broken up by songs. Tolkien named Morris among his sources in his letters.",
+          "Those books are free everywhere, because Morris has been dead for more than a century. Many fantasy and weird fiction novels from the same period, by David Lindsay, Algernon Blackwood or C. J. Cutcliffe Hyne, are free in the US, the UK and the EU. Each comes with its own geography and its own rules, and far fewer people adapt them than adapt Dracula.",
+        ],
+      },
+      {
+        heading: "What the public domain gives you",
+        paragraphs: [
+          "When a novel is in the public domain, you can take:",
+        ],
+        list: [
+          "The plot, in full or in part, and you can change it.",
+          "The characters, their names and everything the author says about them.",
+          "The world, with its places, its rules and its history.",
+          "The author's descriptions, which are the raw material of your bible: what the light looks like, what people wear, what the buildings are made of.",
+          "Old illustrations, if the illustrator also died long enough ago. Check the illustrator separately from the author.",
+        ],
+        trailingParagraphs: [
+          "For an AI anime, the descriptions matter most. Read the novel with a notebook and copy every line that describes something you could see. Group them by place and by character. That is the first draft of a world bible, and it is consistent from the start, because one person wrote all of it.",
+        ],
+      },
+      {
+        heading: "What it does not give you",
+        paragraphs: [
+          "Earlier adaptations. If a studio already made an anime or a film from the book, its character designs, its music and the scenes it added belong to that studio. Work from the novel itself, and do not feed frames from an earlier adaptation to an image model as references.",
+          "A studio's look. Copyright generally protects specific works, not a style in the abstract. That still does not make it a good idea to put a studio's or an artist's name in a prompt. You get images that sit close to someone else's work, and some festivals and platforms ask how an AI work was made. Build your own look from the book's descriptions instead, the way the Lost Garden bible fixes its own palette.",
+          "Recent translations. The original text is free. A translation is a separate work, protected in the EU for 70 years after the translator's death. Work from the original language, or write your own dialogue.",
+          "Trademarks. Some companies register famous character names as trademarks for films and toys, long after the books went out of copyright. Before a name goes into your title, look it up in the [USPTO trademark search](https://tmsearch.uspto.gov/) and in [EUIPO eSearch](https://euipo.europa.eu/eSearch/).",
+          "Every country at once. A YouTube episode is watched everywhere. The EU protects works for 70 years after the author's death, Mexico for 100, and Spain for 80 when the author died before 7 December 1987. Morris is free in all of them. A writer who died in 1951, like Blackwood, is still protected in Mexico and Spain. Check the countries where your episode will be seen before you start.",
+          "None of this replaces a lawyer. For a commercial release, show your notes to a copyright specialist.",
+        ],
+      },
+      {
+        heading: "From the novel to the first episode",
+        paragraphs: [
+          "Once the rights are clear, the pipeline is the same as for an original series, with one difference: the script is an adaptation. Cut the novel down to one thread per episode, write scenes with intent, then build the bible and the character references before you generate a single shot. The order of operations is in [how to make an AI anime, step by step](/how-to-make-ai-anime), and the reference sets that keep faces stable are in [AI character consistency](/ai-character-consistency).",
+          "Keep the author's words close. When a generated shot looks good but contradicts the book's description, the book wins. Holding to one source is what makes an adaptation look like a single world rather than a run of pretty, unrelated frames.",
+        ],
+      },
+      {
+        heading: "Where to read the books",
+        paragraphs: [
+          "The English texts of Morris's novels are in public domain libraries such as Project Gutenberg. If you read French, the publisher Relume has translated both novels in full, and [William Morris's author page at Relume](https://relume-editions.com/en/authors/william-morris/) lists them. Those translations are protected, so read them for the stories and adapt from the English.",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "Can I make an anime from a public domain novel and publish it on YouTube?",
+      answer:
+        "Yes, if the novel is free in the countries where your episode will be seen and you adapt from the original text or a translation that is itself free. Your anime is a new work and belongs to you. Credit the author.",
+    },
+    {
+      question: "Can I use the art style of a famous anime studio?",
+      answer:
+        "Style alone is generally not protected, but prompting with a studio's name produces images close to protected work and can get your project rejected. Build your own look from the book.",
+    },
+    {
+      question: "Are the original illustrations of an old novel free too?",
+      answer:
+        "Only if the illustrator died long enough ago. The term counts from the illustrator's death, not the author's.",
+    },
+    {
+      question: "Which public domain fantasy novel is easiest to animate?",
+      answer:
+        "One with few characters and few places. The Wood Beyond the World follows three main characters, and much of the story takes place in one forest, which helps keep faces and sets consistent.",
+    },
+  ],
+  related: [
+    { label: "How to make an AI anime, step by step", href: "/how-to-make-ai-anime" },
+    { label: "Keeping a character consistent across shots", href: "/ai-character-consistency" },
+    { label: "Is AI anime really anime?", href: "/is-ai-anime-real-anime" },
+    { label: "The 6 best AI anime, ranked", href: "/best-ai-anime" },
+    { label: "Lost Garden production notes", href: "/process" },
+  ],
+};
+
 export const guidesEn: Record<GuideSlug, Guide> = {
   "/how-to-make-ai-anime": howToMakeAiAnime,
   "/ai-character-consistency": characterConsistency,
   "/is-ai-anime-real-anime": isAiAnimeRealAnime,
   "/ai-anime-vs-traditional-animation": aiVsTraditional,
+  "/public-domain-fantasy-ai-anime": publicDomainFantasy,
 };

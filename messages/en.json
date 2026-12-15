@@ -40,6 +40,10 @@
       "title": "AI Anime vs Traditional Animation: What Actually Changes",
       "description": "Written after finishing a 17 minute episode alone: what an AI-assisted pipeline genuinely changes, what it leaves untouched, and where it is still clearly worse."
     },
+    "publicDomainFantasy": {
+      "title": "Public Domain Fantasy for AI Anime: What You Can Borrow",
+      "description": "An invented world takes months to build. A public domain fantasy novel hands you one. What you can take from it for an AI anime, and what stays off limits."
+    },
     "press": {
       "title": "Lost Garden Press Kit · AI-Assisted Anime by Frank Houbre",
       "description": "Official press kit for Lost Garden, a 17-minute independent animated dark fantasy episode produced solo by Frank Houbre through an AI-assisted creative workflow.",
@@ -393,6 +397,17 @@
         "will AI replace animators",
         "AI animation cost",
         "AI animation pipeline",
+        "Lost Garden"
+      ]
+    },
+    "publicDomainFantasy": {
+      "headline": "Public domain fantasy for AI anime: what you can borrow",
+      "keywords": [
+        "public domain fantasy",
+        "public domain novel anime adaptation",
+        "AI anime adaptation",
+        "William Morris fantasy",
+        "AI anime world bible",
         "Lost Garden"
       ]
     }

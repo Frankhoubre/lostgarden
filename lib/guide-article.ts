@@ -15,4 +15,5 @@ export type GuideSlug =
   | "/how-to-make-ai-anime"
   | "/ai-character-consistency"
   | "/is-ai-anime-real-anime"
-  | "/ai-anime-vs-traditional-animation";
+  | "/ai-anime-vs-traditional-animation"
+  | "/public-domain-fantasy-ai-anime";
