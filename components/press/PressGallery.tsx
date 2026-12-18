@@ -59,7 +59,6 @@ export function PressGallery({ dict }: PressGalleryProps) {
               src={image.src}
               alt={dict.alts[image.altKey]}
               fill
-              unoptimized
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover transition duration-500 group-hover:scale-[1.03]"
             />
@@ -81,7 +80,7 @@ export function PressGallery({ dict }: PressGalleryProps) {
         >
           <button
             type="button"
-            className="absolute right-4 top-4 z-10 rounded-md border border-glow/30 bg-cavern/80 px-3 py-2 font-display text-xs tracking-widest text-lily transition hover:border-glow/55"
+            className="absolute right-4 top-4 z-10 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-glow/30 bg-cavern/85 px-4 py-2 font-display text-xs tracking-widest text-lily transition hover:border-glow/55"
             onClick={close}
           >
             {dict.close}
@@ -89,7 +88,7 @@ export function PressGallery({ dict }: PressGalleryProps) {
 
           <button
             type="button"
-            className="press-lightbox-nav absolute left-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-md border border-glow/30 bg-cavern/80 px-3 py-4 font-display text-lg text-lily sm:block"
+            className="press-lightbox-nav absolute left-3 top-1/2 z-10 hidden min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-lg border border-glow/30 bg-cavern/85 px-3 py-4 font-display text-lg text-lily sm:inline-flex"
             onClick={(event) => {
               event.stopPropagation();
               showPrev();
@@ -101,7 +100,7 @@ export function PressGallery({ dict }: PressGalleryProps) {
 
           <button
             type="button"
-            className="press-lightbox-nav absolute right-3 top-1/2 z-10 hidden -translate-y-1/2 rounded-md border border-glow/30 bg-cavern/80 px-3 py-4 font-display text-lg text-lily sm:block"
+            className="press-lightbox-nav absolute right-3 top-1/2 z-10 hidden min-h-12 min-w-12 -translate-y-1/2 items-center justify-center rounded-lg border border-glow/30 bg-cavern/85 px-3 py-4 font-display text-lg text-lily sm:inline-flex"
             onClick={(event) => {
               event.stopPropagation();
               showNext();
@@ -120,7 +119,6 @@ export function PressGallery({ dict }: PressGalleryProps) {
                 src={PRESS_GALLERY_IMAGES[activeIndex].src}
                 alt={dict.alts[PRESS_GALLERY_IMAGES[activeIndex].altKey]}
                 fill
-                unoptimized
                 className="object-contain bg-cave-night"
                 sizes="100vw"
                 priority
@@ -129,6 +127,24 @@ export function PressGallery({ dict }: PressGalleryProps) {
             <p className="mt-4 text-center font-body text-sm text-ivory/80">
               {dict.captions[PRESS_GALLERY_IMAGES[activeIndex].altKey]}
             </p>
+            <div className="mt-4 flex items-center justify-center gap-3 sm:hidden">
+              <button
+                type="button"
+                className="btn-secondary min-h-11 min-w-11 px-5 py-2 text-base"
+                onClick={showPrev}
+                aria-label={dict.prev}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="btn-secondary min-h-11 min-w-11 px-5 py-2 text-base"
+                onClick={showNext}
+                aria-label={dict.next}
+              >
+                ›
+              </button>
+            </div>
           </div>
         </div>
       ) : null}

@@ -2,6 +2,7 @@
 
 import { AnimatedInView } from "./AnimatedInView";
 import { AtmosphereLayer } from "./AtmosphereLayer";
+import { LoginSceneBackground } from "./auth/LoginSceneBackground";
 import { KnightsCarousel } from "./knights/KnightsCarousel";
 import { SectionTitle } from "./SectionTitle";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -11,6 +12,7 @@ export function KnightsSection() {
 
   return (
     <section id="knights" className="section-pad section-discover scroll-mt-14">
+      <LoginSceneBackground />
       <AtmosphereLayer />
       <AnimatedInView>
         <SectionTitle subtitle={dict.knights.subtitle}>

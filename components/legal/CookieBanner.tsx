@@ -1,13 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   COOKIE_CONSENT_KEY,
   type CookieConsent,
 } from "@/lib/legal";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localePath } from "@/lib/i18n/navigation";
+
+const CONSENT_EVENT = "lg-cookie-consent-change";
 
 function readConsent(): CookieConsent | null {
   if (typeof window === "undefined") return null;
@@ -18,22 +20,29 @@ function readConsent(): CookieConsent | null {
 
 function storeConsent(value: CookieConsent) {
   localStorage.setItem(COOKIE_CONSENT_KEY, value);
+  window.dispatchEvent(new Event(CONSENT_EVENT));
+}
+
+function subscribeConsent(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(CONSENT_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(CONSENT_EVENT, callback);
+  };
+}
+
+function shouldShowBanner(): boolean {
+  return readConsent() === null;
 }
 
 export function CookieBanner() {
   const { locale, dict } = useLocale();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (!readConsent()) {
-      setVisible(true);
-    }
-  }, []);
-
-  function dismiss(choice: CookieConsent) {
-    storeConsent(choice);
-    setVisible(false);
-  }
+  const visible = useSyncExternalStore(
+    subscribeConsent,
+    shouldShowBanner,
+    () => false,
+  );
 
   if (!visible) return null;
 
@@ -42,19 +51,19 @@ export function CookieBanner() {
       role="dialog"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-desc"
-      className="cookie-banner fixed inset-x-0 bottom-0 z-[100] border-t-2 border-glow/30 bg-abyss/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_32px_rgba(2,8,23,0.85)] backdrop-blur-md sm:p-5"
+      className="cookie-banner fixed bottom-3 left-3 right-3 z-[100] rounded-2xl border border-glow/25 bg-abyss/92 px-3.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_12px_40px_rgba(2,8,23,0.75)] backdrop-blur-xl sm:bottom-5 sm:left-auto sm:right-5 sm:max-w-md sm:p-4"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-col gap-2">
+        <div className="min-w-0">
           <p
             id="cookie-banner-title"
-            className="anime-label font-display text-sm text-lily"
+            className="anime-label sr-only font-display text-[0.7rem] tracking-[0.14em] text-lily sm:not-sr-only"
           >
             {dict.cookies.title}
           </p>
           <p
             id="cookie-banner-desc"
-            className="mt-1.5 font-body text-[0.8rem] leading-snug text-ivory/85 sm:mt-2 sm:text-sm sm:leading-relaxed"
+            className="mt-0.5 font-body text-[0.72rem] leading-snug text-ivory/80 sm:text-xs"
           >
             {dict.cookies.bodyBefore}{" "}
             <Link
@@ -66,18 +75,18 @@ export function CookieBanner() {
             {dict.cookies.bodyAfter}
           </p>
         </div>
-        <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex sm:items-center">
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            onClick={() => dismiss("rejected")}
-            className="btn-secondary min-h-11 px-4 py-2 text-xs sm:text-sm"
+            onClick={() => storeConsent("rejected")}
+            className="btn-secondary cookie-banner-btn text-xs"
           >
             {dict.cookies.decline}
           </button>
           <button
             type="button"
-            onClick={() => dismiss("accepted")}
-            className="btn-primary min-h-11 px-4 py-2 text-xs sm:text-sm"
+            onClick={() => storeConsent("accepted")}
+            className="btn-primary cookie-banner-btn text-xs"
           >
             {dict.cookies.accept}
           </button>

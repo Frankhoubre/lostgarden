@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { locales, localeLabels, LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
-import { replaceLocaleInPath } from "@/lib/i18n/navigation";
+import { locales, localeLabels, type Locale } from "@/lib/i18n/config";
+import { replaceLocaleInPath, writeLocaleCookie } from "@/lib/i18n/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
@@ -12,7 +12,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
 
   function onChange(nextLocale: Locale) {
     if (nextLocale === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    writeLocaleCookie(nextLocale);
     router.push(replaceLocaleInPath(pathname, nextLocale));
   }
 
@@ -28,7 +28,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       <select
         value={locale}
         onChange={(event) => onChange(event.target.value as Locale)}
-        className="lang-switcher-select rounded-md border border-glow/25 bg-cavern/70 px-2 py-1.5 font-body text-xs font-medium text-lily outline-none transition focus:border-magic/50 focus:ring-2 focus:ring-glow/30 sm:text-sm"
+        className="lang-switcher-select min-h-11 rounded-lg border border-glow/25 bg-cavern/75 px-3 py-2 font-body text-xs font-medium text-lily outline-none transition hover:border-glow/45 focus:border-magic/55 focus:ring-2 focus:ring-glow/30 sm:min-h-10 sm:py-1.5 sm:text-sm"
         aria-label={dict.lang.switcherLabel}
       >
         {locales.map((code) => (

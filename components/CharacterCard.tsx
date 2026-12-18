@@ -58,7 +58,7 @@ export function CharacterCard({
         )}
       </div>
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <span className="anime-label character-type-badge w-fit rounded-md border-2 border-glow/35 bg-cavern/80 px-3 py-1 font-display text-[0.7rem] text-soft-glow">
+        <span className="anime-label character-type-badge w-fit rounded-md border border-glow/35 bg-cavern/80 px-3 py-1 font-display text-xs text-soft-glow">
           {type}
         </span>
         <h3 className="anime-heading mt-4 font-display text-2xl text-lily">

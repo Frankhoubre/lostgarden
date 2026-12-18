@@ -47,19 +47,26 @@ export function WebtoonReader({
 }: WebtoonReaderProps) {
   const { locale: pageLocale, dict } = useLocale();
   const locale = forcedLocale ?? pageLocale;
-  const layout = computeLayout(panels);
+  const visiblePanels = showIds
+    ? panels
+    : panels.filter(
+        (panel) =>
+          (panel.image.status !== "missing" && Boolean(panel.image.src)) ||
+          panel.caption.some((c) => c.style === "title"),
+      );
+  const layout = computeLayout(visiblePanels);
   const pct = (px: number) => `${(px / WEBTOON_WIDTH) * 100}%`;
 
   return (
     <div
       className={`webtoon-strip ${bubbleFont.variable} ${sfxFont.variable} ${narrationFont.variable} ${className}`}
-      style={{ background: BG[panels[0]?.background ?? "black"] }}
+      style={{ background: BG[visiblePanels[0]?.background ?? "black"] }}
       role="list"
       aria-label={dict.webtoon.headline}
     >
-      {panels.map((panel, index) => {
+      {visiblePanels.map((panel, index) => {
         const placement = layout.placements[index];
-        const previous = index > 0 ? panels[index - 1] : null;
+        const previous = index > 0 ? visiblePanels[index - 1] : null;
         const interactive = Boolean(onSelect);
         const selected = selectedId === panel.panel_id;
         const still = panel.image.web && panel.image.web.of === panel.image.src ? panel.image.web.src : panel.image.src;

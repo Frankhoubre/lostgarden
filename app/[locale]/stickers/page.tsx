@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SectionTitle } from "@/components/SectionTitle";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GifGrid, StickerGrid } from "@/components/stickers/StickerGrids";
 import { isLocale, type Locale } from "@/lib/i18n/config";
@@ -81,27 +80,15 @@ export default async function StickersPage({ params }: StickersPageProps) {
         })}
       />
 
-      <header className="site-nav border-b border-glow/20 px-5 py-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Link
-            href={homePath}
-            className="anime-heading font-display text-lg text-lily transition hover:text-magic"
-          >
-            {dict.common.siteName}
-          </Link>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link
-              href={homePath}
-              className="hidden font-body text-sm font-medium text-cyan-pale/80 underline-offset-4 transition hover:text-magic hover:underline sm:inline"
-            >
-              {dict.legal.backToSite}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-mist focus:px-4 focus:py-2 focus:text-lily"
+      >
+        {dict.common.skipToContent}
+      </a>
+      <SiteNav variant="inner" maxWidthClass="max-w-6xl" />
 
-      <main>
+      <main id="main">
         <section className="section-pad section-misty">
           <div className="mx-auto max-w-6xl">
             <p className="anime-label font-display text-[0.7rem] tracking-[0.2em] text-cyan-pale/75 sm:text-xs">

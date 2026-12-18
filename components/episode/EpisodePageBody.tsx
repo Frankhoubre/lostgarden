@@ -13,6 +13,7 @@ import { localePath } from "@/lib/i18n/navigation";
 import {
   breadcrumbJsonLd,
   buildPageMetadata,
+  episodeJsonLd,
   episodeVideoJsonLd,
   webPageJsonLd,
 } from "@/lib/seo";
@@ -66,6 +67,15 @@ export async function EpisodePageBody({
           name: copy.headline,
           description: meta.description,
           path: episodePath,
+        })}
+      />
+      <JsonLd
+        data={episodeJsonLd({
+          locale,
+          episode,
+          name: copy.headline,
+          description: meta.description,
+          videoName: meta.title,
         })}
       />
       <JsonLd

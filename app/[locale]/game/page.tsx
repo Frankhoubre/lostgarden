@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GameGate } from "@/components/game/GameGate";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { SiteFooter } from "@/components/SiteFooter";
+import { SiteNav } from "@/components/SiteNav";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
@@ -56,27 +55,15 @@ export default async function GamePage({ params }: GamePageProps) {
         })}
       />
 
-      <header className="site-nav border-b border-glow/20 px-5 py-4">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-4">
-          <Link
-            href={homePath}
-            className="anime-heading font-display text-lg text-lily transition hover:text-magic"
-          >
-            {dict.common.siteName}
-          </Link>
-          <div className="flex items-center gap-3">
-            <LanguageSwitcher />
-            <Link
-              href={homePath}
-              className="font-body text-sm font-medium text-cyan-pale/80 underline-offset-4 transition hover:text-magic hover:underline"
-            >
-              {dict.legal.backToSite}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-mist focus:px-4 focus:py-2 focus:text-lily"
+      >
+        {dict.common.skipToContent}
+      </a>
+      <SiteNav variant="inner" maxWidthClass="max-w-4xl" />
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
+      <main id="main" className="mx-auto max-w-4xl px-4 py-8 sm:px-5 sm:py-12">
         <h1 className="anime-heading font-display text-3xl text-lily sm:text-4xl">
           {copy.headline}
         </h1>

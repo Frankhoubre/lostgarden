@@ -8,6 +8,8 @@ import {
 } from "@/lib/i18n/config";
 
 const PUBLIC_FILE = /\.[^/]+$/;
+const BOT_USER_AGENT =
+  /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|twitterbot|linkedinbot/i;
 
 function pickLocaleFromAcceptLanguage(header: string | null): Locale {
   if (!header) return defaultLocale;
@@ -16,9 +18,11 @@ function pickLocaleFromAcceptLanguage(header: string | null): Locale {
     .split(",")
     .map((part) => {
       const [tag, q = "q=1"] = part.trim().split(";");
-      const weight = Number.parseFloat(q.replace("q=", "")) || 1;
+      const raw = Number.parseFloat(q.replace("q=", ""));
+      const weight = Number.isNaN(raw) ? 1 : raw;
       return { tag: tag.toLowerCase(), weight };
     })
+    .filter(({ weight }) => weight > 0)
     .sort((a, b) => b.weight - a.weight);
 
   for (const { tag } of preferences) {
@@ -35,6 +39,26 @@ function detectLocale(request: NextRequest): Locale {
   const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
   if (cookie && isLocale(cookie)) return cookie;
   return pickLocaleFromAcceptLanguage(request.headers.get("accept-language"));
+}
+
+function isHttpsRequest(request: NextRequest): boolean {
+  return (
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https"
+  );
+}
+
+function setLocaleCookie(
+  response: NextResponse,
+  request: NextRequest,
+  locale: Locale,
+) {
+  response.cookies.set(LOCALE_COOKIE, locale, {
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+    sameSite: "lax",
+    secure: isHttpsRequest(request),
+  });
 }
 
 export function proxy(request: NextRequest) {
@@ -62,36 +86,43 @@ export function proxy(request: NextRequest) {
       const url = request.nextUrl.clone();
       url.pathname = afterLocale.startsWith("/") ? afterLocale : `/${afterLocale}`;
       const response = NextResponse.redirect(url);
-      response.cookies.set(LOCALE_COOKIE, nestedLocale, {
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365,
-        sameSite: "lax",
-      });
+      setLocaleCookie(response, request, nestedLocale);
       return response;
     }
 
     const response = NextResponse.next();
-    // Only write the cookie when the language really changes: a Set-Cookie on every
-    // response (crawlers included) keeps pages out of shared caches for nothing.
-    if (request.cookies.get(LOCALE_COOKIE)?.value !== pathnameLocale) {
-      response.cookies.set(LOCALE_COOKIE, pathnameLocale, {
-        path: "/",
-        maxAge: 60 * 60 * 24 * 365,
-        sameSite: "lax",
-      });
+    // Only write the cookie when the language really changes (and skip crawlers):
+    // a Set-Cookie on every response keeps pages out of shared caches for nothing.
+    const ua = request.headers.get("user-agent") ?? "";
+    if (
+      !BOT_USER_AGENT.test(ua) &&
+      request.cookies.get(LOCALE_COOKIE)?.value !== pathnameLocale
+    ) {
+      setLocaleCookie(response, request, pathnameLocale);
     }
     return response;
+  }
+
+  // Handle uppercase or mixed-case locale prefixes (e.g. /EN, /FR/press -> /en, /fr/press).
+  const firstSegment = pathname.split("/").filter(Boolean)[0];
+  if (firstSegment) {
+    const lowerSegment = firstSegment.toLowerCase();
+    if (isLocale(lowerSegment) && firstSegment !== lowerSegment) {
+      const rest = pathname.slice(`/${firstSegment}`.length);
+      const url = request.nextUrl.clone();
+      url.pathname = `/${lowerSegment}${rest}`;
+      const response = NextResponse.redirect(url);
+      setLocaleCookie(response, request, lowerSegment);
+      return response;
+    }
   }
 
   const locale = detectLocale(request);
   const url = request.nextUrl.clone();
   url.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   const response = NextResponse.redirect(url);
-  response.cookies.set(LOCALE_COOKIE, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
+  response.headers.set("Vary", "Accept-Language, Cookie");
+  setLocaleCookie(response, request, locale);
   return response;
 }
 

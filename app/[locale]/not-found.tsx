@@ -8,8 +8,15 @@ import { localePath } from "@/lib/i18n/navigation";
 export default function NotFound() {
   const { locale, dict } = useLocale();
 
+  const quickLinks = [
+    { href: localePath(locale, "/episode-2"), label: dict.footer.episodeTwo },
+    { href: localePath(locale, "/webtoon"), label: dict.nav.webtoon },
+    { href: localePath(locale, "/stickers"), label: dict.footer.stickers },
+    { href: localePath(locale, "/game"), label: dict.nav.game },
+  ];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-24 text-center">
+    <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-24 text-center">
       <Link
         href={localePath(locale, "/")}
         className="hero-logo-wrap hero-logo-float block w-[min(70vw,16rem)]"
@@ -20,7 +27,6 @@ export default function NotFound() {
           width={1024}
           height={576}
           priority
-          unoptimized
           className="hero-logo-img"
           sizes="(max-width: 768px) 70vw, 16rem"
         />
@@ -42,6 +48,21 @@ export default function NotFound() {
       >
         {dict.notFound.cta}
       </Link>
+
+      <nav aria-label={dict.footer.projectAria} className="mt-8">
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          {quickLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="inline-flex min-h-11 items-center px-2 font-display text-xs uppercase tracking-wider text-cyan-pale/80 underline-offset-4 transition hover:text-magic hover:underline sm:text-sm"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </main>
   );
 }

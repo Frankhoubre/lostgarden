@@ -1,5 +1,6 @@
 "use client";
 
+import { YouTubeFacade } from "@/components/media/YouTubeFacade";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import {
   episodeCopy,
@@ -26,19 +27,17 @@ export function EpisodeWatchBlock({
 }: EpisodeWatchBlockProps) {
   const { dict } = useLocale();
   const copy = episodeCopy(dict, episode);
-  const frameTitle = title ?? `${dict.common.siteName} · ${copy.label}`;
+  const frameTitle = title ?? `${dict.common.siteName} · ${copy.label} · ${copy.title}`;
 
   return (
     <div id={id} className={className}>
-      <div className="trailer-frame relative aspect-video w-full overflow-hidden rounded-2xl">
-        <iframe
-          src={`${episode.embedUrl}?rel=0`}
-          title={frameTitle}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full border-0"
-        />
-      </div>
+      <YouTubeFacade
+        youtubeId={episode.youtubeId}
+        title={frameTitle}
+        playLabel={dict.episode.playVideo}
+        badge={copy.label}
+        priority={compact}
+      />
       <p
         className={`text-center font-body font-medium leading-relaxed text-ivory/85 ${
           compact ? "mt-3 text-xs sm:text-sm" : "mt-5 text-sm sm:text-base"

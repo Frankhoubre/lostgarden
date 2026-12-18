@@ -28,7 +28,7 @@ export const maxDuration = 120;
 type RouteContext = { params: Promise<{ slug: string }> };
 
 /** Where the gateway can fetch the images of the code library: the live site (never a local server). */
-const PUBLIC_ORIGIN = /^https:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL ?? "") ? process.env.NEXT_PUBLIC_SITE_URL : "https://lostgarden.world";
+const PUBLIC_ORIGIN = /^https:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL ?? "") ? process.env.NEXT_PUBLIC_SITE_URL : "https://www.lostgarden.world";
 const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
 const LOCAL_IMAGE = /^\/[\w./%-]+\.(jpe?g|png|webp)$/i;
 const STORAGE_IMAGE = /^https:\/\/firebasestorage\.googleapis\.com\/\S+$/;

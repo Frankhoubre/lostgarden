@@ -285,45 +285,48 @@ h3 {
 /* Buttons */
 .btn-primary {
   display: inline-flex;
-  min-height: 3.25rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  padding: 0.85rem 1.75rem;
+  border-radius: 0.625rem;
+  padding: 0.75rem 1.6rem;
   font-family: var(--font-oswald), sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--abyss);
   background: linear-gradient(
     180deg,
-    rgba(185, 243, 255, 1) 0%,
-    rgba(56, 189, 248, 0.95) 100%
+    rgba(205, 247, 255, 1) 0%,
+    rgba(56, 189, 248, 0.96) 100%
   );
-  border: 2px solid rgba(2, 8, 23, 0.55);
+  border: 1px solid rgba(185, 243, 255, 0.55);
   box-shadow:
-    0 4px 0 rgba(2, 8, 23, 0.65),
-    0 0 24px rgba(76, 201, 255, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    0 4px 18px rgba(56, 189, 248, 0.28),
+    0 1px 2px rgba(2, 8, 23, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 200ms ease;
 }
 
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 6px 0 rgba(2, 8, 23, 0.55),
-    0 0 32px rgba(125, 223, 255, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+@media (hover: hover) {
+  .btn-primary:hover {
+    transform: translateY(-1.5px);
+    box-shadow:
+      0 8px 28px rgba(125, 223, 255, 0.4),
+      0 2px 6px rgba(2, 8, 23, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
 }
 
 .btn-primary:active {
-  transform: translateY(1px);
+  transform: scale(0.985);
   box-shadow:
-    0 2px 0 rgba(2, 8, 23, 0.65),
-    0 0 18px rgba(76, 201, 255, 0.28);
+    0 2px 10px rgba(76, 201, 255, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .btn-primary:focus-visible {
@@ -333,47 +336,55 @@ h3 {
 
 .btn-secondary {
   display: inline-flex;
-  min-height: 3.25rem;
+  min-height: 3rem;
   align-items: center;
   justify-content: center;
-  border-radius: 0.5rem;
-  padding: 0.85rem 1.75rem;
+  border-radius: 0.625rem;
+  padding: 0.75rem 1.6rem;
   font-family: var(--font-oswald), sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--cyan-pale);
-  background: rgba(6, 22, 47, 0.88);
-  border: 2px solid rgba(125, 223, 255, 0.45);
+  background: rgba(6, 22, 47, 0.76);
+  border: 1px solid rgba(125, 223, 255, 0.34);
   box-shadow:
-    0 4px 0 rgba(2, 8, 23, 0.7),
-    0 0 16px rgba(56, 189, 248, 0.12);
-  backdrop-filter: blur(10px);
+    0 4px 16px rgba(2, 8, 23, 0.45),
+    inset 0 1px 0 rgba(185, 243, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: rgba(185, 243, 255, 0.65);
-  background: rgba(8, 42, 74, 0.92);
-  box-shadow:
-    0 6px 0 rgba(2, 8, 23, 0.6),
-    0 0 28px rgba(56, 189, 248, 0.22);
+@media (hover: hover) {
+  .btn-secondary:hover {
+    transform: translateY(-1.5px);
+    border-color: rgba(185, 243, 255, 0.6);
+    background: rgba(8, 42, 74, 0.88);
+    box-shadow:
+      0 8px 24px rgba(56, 189, 248, 0.2),
+      inset 0 1px 0 rgba(185, 243, 255, 0.18);
+  }
 }
 
 .btn-secondary:active {
-  transform: translateY(1px);
-  box-shadow: 0 2px 0 rgba(2, 8, 23, 0.7);
+  transform: scale(0.985);
+  box-shadow: 0 2px 8px rgba(2, 8, 23, 0.55);
 }
 
 .btn-secondary:focus-visible {
   outline: 2px solid var(--mushroom-glow);
   outline-offset: 3px;
+}
+
+.cookie-banner-btn {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
 }
 
 .btn-waitlist {
@@ -392,31 +403,34 @@ h3 {
 
 /* Glass */
 .glass-card {
-  border-radius: 0.75rem;
-  border: 2px solid rgba(125, 223, 255, 0.28);
+  border-radius: 1rem;
+  border: 1px solid rgba(125, 223, 255, 0.2);
   background: linear-gradient(
     165deg,
-    rgba(8, 42, 74, 0.78) 0%,
-    rgba(4, 11, 28, 0.92) 100%
+    rgba(8, 42, 74, 0.72) 0%,
+    rgba(4, 11, 28, 0.9) 100%
   );
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 5px 0 rgba(2, 8, 23, 0.75),
-    0 0 36px rgba(56, 189, 248, 0.14),
-    inset 0 1px 0 rgba(185, 243, 255, 0.08);
+    0 12px 32px rgba(2, 8, 23, 0.55),
+    0 0 28px rgba(56, 189, 248, 0.08),
+    inset 0 1px 0 rgba(185, 243, 255, 0.14);
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.glass-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(185, 243, 255, 0.5);
-  box-shadow:
-    0 8px 0 rgba(2, 8, 23, 0.65),
-    0 12px 48px rgba(56, 189, 248, 0.2),
-    0 0 56px rgba(88, 199, 245, 0.12);
+@media (hover: hover) {
+  .glass-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(185, 243, 255, 0.42);
+    box-shadow:
+      0 18px 42px rgba(2, 8, 23, 0.65),
+      0 0 40px rgba(56, 189, 248, 0.18),
+      inset 0 1px 0 rgba(185, 243, 255, 0.22);
+  }
 }
 
 .glass-input {
@@ -925,10 +939,11 @@ h3 {
 }
 
 .site-nav {
-  background: rgba(2, 8, 23, 0.92);
-  border-bottom-width: 2px;
-  border-bottom-color: rgba(125, 223, 255, 0.22);
-  box-shadow: 0 4px 24px rgba(2, 8, 23, 0.6);
+  background: rgba(2, 8, 23, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(125, 223, 255, 0.16);
+  box-shadow: 0 8px 32px rgba(2, 8, 23, 0.45);
 }
 
 .universe-item {
@@ -950,15 +965,16 @@ h3 {
 }
 
 .trailer-frame {
-  border: 2px solid rgba(125, 223, 255, 0.32);
+  border: 1px solid rgba(125, 223, 255, 0.26);
   background: linear-gradient(
     165deg,
     rgba(8, 42, 74, 0.55),
     rgba(4, 11, 28, 0.96)
   );
   box-shadow:
-    0 0 60px rgba(56, 189, 248, 0.1),
-    inset 0 0 80px rgba(6, 22, 47, 0.45);
+    0 18px 48px rgba(2, 8, 23, 0.65),
+    0 0 52px rgba(56, 189, 248, 0.12),
+    inset 0 1px 0 rgba(185, 243, 255, 0.12);
 }
 
 .trailer-frame::before {
@@ -1001,27 +1017,32 @@ h3 {
 
 .site-footer {
   background: linear-gradient(180deg, var(--indigo-shadow), var(--abyss));
-  border-top: 1px solid rgba(125, 223, 255, 0.08);
+  border-top: 1px solid rgba(125, 223, 255, 0.12);
 }
 
-/* Discover / login scene */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(92%, 52rem);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(125, 223, 255, 0.28),
+    rgba(56, 189, 248, 0.16),
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Discover / login scene (backdrop image is rendered lazily via LoginSceneBackground) */
 .section-discover {
   min-height: min(100dvh, 56rem);
   isolation: isolate;
   background-color: var(--cave-night);
-}
-
-.section-discover::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-image: url("/images/login-background.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  filter: saturate(1.05) brightness(0.9) contrast(1.06);
-  pointer-events: none;
 }
 
 .section-discover::after {
@@ -1033,11 +1054,11 @@ h3 {
   background:
     radial-gradient(
       ellipse 75% 60% at 50% 45%,
-      rgba(2, 8, 23, 0.72),
-      rgba(2, 8, 23, 0.35) 58%,
-      rgba(2, 8, 23, 0.65) 100%
+      rgba(2, 8, 23, 0.68),
+      rgba(2, 8, 23, 0.32) 58%,
+      rgba(2, 8, 23, 0.62) 100%
     ),
-    linear-gradient(180deg, rgba(2, 8, 23, 0.35) 0%, rgba(2, 8, 23, 0.7) 100%);
+    linear-gradient(180deg, rgba(2, 8, 23, 0.35) 0%, rgba(2, 8, 23, 0.72) 100%);
 }
 
 .section-pad.section-discover > * {
@@ -1224,6 +1245,12 @@ h3 {
   transform: translateY(-1px);
 }
 
+.site-nav-link.is-active {
+  background: rgba(8, 42, 74, 0.68);
+  color: var(--lily);
+}
+
+.site-nav-link.is-active::after,
 .site-nav-link:hover::after {
   width: 70%;
 }
@@ -1297,13 +1324,20 @@ h3 {
 }
 
 .site-nav-mobile-link {
-  display: block;
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
   border-radius: 0.5rem;
-  padding: 0.8rem 0.75rem;
+  padding: 0.65rem 0.75rem;
   font-family: var(--font-oswald), sans-serif;
   font-size: 0.85rem;
-  color: rgba(185, 243, 255, 0.8);
+  color: rgba(185, 243, 255, 0.82);
   transition: color 0.2s ease, background 0.2s ease, padding-left 0.2s ease;
+}
+
+.site-nav-mobile-link.is-active {
+  background: rgba(8, 42, 74, 0.72);
+  color: var(--lily);
 }
 
 .site-nav-mobile-link:hover {
@@ -1520,27 +1554,28 @@ h3 {
   position: relative;
   width: 0.55rem;
   height: 0.55rem;
-  border-radius: 50%;
+  border-radius: 999px;
   border: 1px solid rgba(125, 223, 255, 0.35);
   background: rgba(6, 22, 47, 0.8);
   transition:
-    transform 0.2s ease,
+    width 0.25s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.2s ease,
+    border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
-/* The dot stays small to the eye, the finger gets a 24px target. */
+/* The dot stays sleek to the eye, the finger gets a >=44px touch target. */
 .knights-carousel-dot::after {
   content: "";
   position: absolute;
-  inset: -0.5rem;
+  inset: -0.95rem -0.65rem;
 }
 
 .knights-carousel-dot.is-active {
-  transform: scale(1.25);
-  border-color: rgba(125, 223, 255, 0.7);
-  background: rgba(76, 201, 255, 0.55);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+  width: 1.35rem;
+  border-color: rgba(125, 223, 255, 0.75);
+  background: rgba(76, 201, 255, 0.65);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
 }
 
 .character-visual--hidden {
@@ -2153,6 +2188,13 @@ h3 {
   margin: 0 auto;
   overflow: hidden;
   --wt-ink: #0b0f1a;
+}
+
+/* Skip layout/paint cost for off-screen panels in the public vertical strip;
+   scoped to .webtoon-stage so studio exports remain untouched. */
+.webtoon-stage .webtoon-strip > [role="listitem"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 .webtoon-panel {

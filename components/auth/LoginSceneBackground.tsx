@@ -16,7 +16,6 @@ export function LoginSceneBackground({ fixed = false }: LoginSceneBackgroundProp
         alt=""
         fill
         priority={fixed}
-        unoptimized
         className="login-scene-layer object-cover object-center"
         sizes="100vw"
       />

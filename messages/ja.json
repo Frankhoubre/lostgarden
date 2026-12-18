@@ -46,9 +46,9 @@
     },
     "press": {
       "title": "Lost Garden プレスキット · Frank Houbreによるインディー・アニメーションシリーズ",
-      "description": "Frank Houbreが一人で制作した、17分のダークファンタジー・アニメーション・エピソード「Lost Garden」の公式プレスキット。AI支援の制作ワークフローによる完成作品。",
+      "description": "Frank Houbreが一人で制作した、全2話（約38分）のダークファンタジー・アニメーションシリーズ「Lost Garden」の公式プレスキット。AI支援ワークフローによる制作。",
       "ogTitle": "Lost Garden プレスキット · インディー・アニメーションシリーズ",
-      "ogDescription": "17分の完成エピソード、ワンパーソン制作、美術演出と視聴者の反響。公式プレス素材を掲載。"
+      "ogDescription": "全2話（約38分）、ワンパーソン制作、美術演出と視聴者の反響。公式プレス素材を掲載。"
     },
     "stickers": {
       "title": "Lost Garden ステッカー＆GIF · 自由に使えるリアクション素材",
@@ -64,7 +64,7 @@
     },
     "legalNotice": {
       "title": "法的通知 | Lost Garden",
-      "description": "Lost Gardenウェブサイトの法的情報。"
+      "description": "Lost Garden公式ウェブサイトの法的通知、運営者情報、およびホスティングに関する詳細情報。"
     },
     "privacy": {
       "title": "プライバシーポリシー | Lost Garden",
@@ -76,7 +76,7 @@
     },
     "webtoon": {
       "title": "Lost Garden ウェブトゥーン：ダークファンタジーを縦読みで",
-      "description": "Lost Garden を縦読みウェブトゥーンに翻案。第1話の冒頭をコマごとに、絵コンテと翻案エンジンとともに。"
+      "description": "Lost Garden を縦読みウェブトゥーンに翻案。第1話をコマごとに、絵コンテと翻案エンジンとともにオンラインで楽しめます。"
     }
   },
   "episode": {
@@ -90,7 +90,9 @@
     "two": {
       "label": "第2話",
       "title": "The King Beneath the Vault"
-    }
+    },
+    "playVideo": "エピソードを再生",
+    "readWebtoon": "第1話を縦読みウェブトゥーンで読む"
   },
   "common": {
     "siteName": "Lost Garden",
@@ -113,7 +115,7 @@
     "ariaLabel": "ページセクション",
     "characters": "キャラクター",
     "knights": "騎士",
-    "trailer": "第1話",
+    "trailer": "視聴",
     "watchShort": "視聴",
     "join": "登録",
     "joinShort": "登録",
@@ -184,17 +186,17 @@
     "hiddenTitle": "騎士 {number}",
     "hiddenTeaser": "正体は今後のエピソードで明かされます。",
     "revealed": {
-      "12": {
-        "name": "Lanterne",
-        "title": "沈黙の騎士",
-        "tagline": "声もなく、体もなく。守るべき子だけがいる。",
-        "description": "Lanterneは第12騎士で、十三人の中でも最も弱い一人。\n\n古い祭壇で一人目覚め、奇妙な青いエネルギーに動かされる。鎧の中に体はない。話せない。書けない。自分が誰で、何を覚えているのか説明できない。\n\n首にはRoseの顔が描かれたペンダントを下げている, 失った人間の命と結ばれた謎のソース・チャイルド。Roseが近づくと、ペンダントは青い光を放つ。\n\nLanterneは伝統的な英雄ではない。よろめき、ためらい、倒れ、存在の仕方を忘れた者のような脆い注意で世界を見る。\n\nだが沈黙の下に、何かが残っている：温もり。\n\n最弱の騎士かもしれないが、Roseを守りながら人間らしさを失わない唯一の騎士かもしれない。"
-      },
       "9": {
         "name": "Serrure",
         "title": "錠の騎士",
         "tagline": "その優しさは本物。その誓いは危険だ。",
         "description": "Serrureは第9騎士。\n\n誓いに縛られた多くの騎士と違い、温もりを失っていない。優しく、歓迎するように、どの騎士も敵になりうる世界で奇妙に安心させる。\n\nLanterneが弱く、迷い、周りの危険を理解できないとき、Serrureはすべての騎士が敵ではない最初の兆候の一人になる。\n\n優しく語り、誓い、ソース・チャイルド、忘れられた庭への道をLanterneに教える。\n\nだがSerrureは自由ではない。\n\nすべての騎士のように、自分のソース・チャイルドに縛られている：赤と白の髪の少年Aren, その覚醒が第1話を閉じる。\n\nSerrureの温もりは彼を尊くする。\n誓いは彼を危険にする。\nいつか、その優しさは待ち望んだ子によって試されるかもしれない。"
+      },
+      "12": {
+        "name": "Lanterne",
+        "title": "沈黙の騎士",
+        "tagline": "声もなく、体もなく。守るべき子だけがいる。",
+        "description": "Lanterneは第12騎士で、十三人の中でも最も弱い一人。\n\n古い祭壇で一人目覚め、奇妙な青いエネルギーに動かされる。鎧の中に体はない。話せない。書けない。自分が誰で、何を覚えているのか説明できない。\n\n首にはRoseの顔が描かれたペンダントを下げている, 失った人間の命と結ばれた謎のソース・チャイルド。Roseが近づくと、ペンダントは青い光を放つ。\n\nLanterneは伝統的な英雄ではない。よろめき、ためらい、倒れ、存在の仕方を忘れた者のような脆い注意で世界を見る。\n\nだが沈黙の下に、何かが残っている：温もり。\n\n最弱の騎士かもしれないが、Roseを守りながら人間らしさを失わない唯一の騎士かもしれない。"
       }
     }
   },
@@ -579,7 +581,8 @@
       "cta": "エピソードを視聴",
       "openEpisodeTwo": "YouTubeで第2話を視聴",
       "openEpisodeOne": "YouTubeで第1話を視聴",
-      "openTiktok": "TikTokで視聴"
+      "openTiktok": "TikTokで視聴",
+      "loadTiktok": "TikTokプレビューを読み込む"
     },
     "audience": {
       "title": "視聴者の反響",
@@ -753,7 +756,9 @@
     "tenor": "Tenor",
     "telegram": "Telegram アニメパック",
     "telegramStickers": "Telegram ステッカー",
-    "license": "シェアやリアクションには無料で自由に使えます。商用利用はご遠慮ください。"
+    "license": "シェアやリアクションには無料で自由に使えます。商用利用はご遠慮ください。",
+    "pausePreview": "プレビューを一時停止",
+    "playPreview": "プレビューを再生"
   },
   "episodeOnePublic": {
     "headline": "第1話",

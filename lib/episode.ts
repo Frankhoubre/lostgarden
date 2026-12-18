@@ -37,6 +37,7 @@ export const EPISODE_TWO: Episode = {
   watchUrl: "https://youtu.be/z-YRrutXaFE",
   embedUrl: "https://www.youtube.com/embed/z-YRrutXaFE",
   publishedAt: "2026-09-15",
+  duration: "PT21M",
 };
 
 /** Oldest first. Add new episodes at the end. */

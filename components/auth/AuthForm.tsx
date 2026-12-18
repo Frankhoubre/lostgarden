@@ -1,22 +1,13 @@
 "use client";
 
-import {
-  createUserWithEmailAndPassword,
-  GoogleAuthProvider,
-  sendPasswordResetEmail,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  updateProfile,
-} from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { AuthField } from "@/components/auth/AuthField";
 import { GoogleIcon } from "@/components/auth/GoogleIcon";
+import { useAuth } from "@/components/providers/AuthProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { getAuthErrorMessage } from "@/lib/auth-errors";
 import { isNewFirebaseUser } from "@/lib/firebase-user";
-import { getFirebaseAuth } from "@/lib/firebase";
-import { syncUserProfile } from "@/lib/sync-user-profile";
 
 type AuthMode = "signin" | "signup";
 
@@ -31,6 +22,7 @@ export function AuthForm({
   redirectTo = "/experience",
   onSuccess,
 }: AuthFormProps) {
+  const { ensureAuth } = useAuth();
   const { dict } = useLocale();
   const router = useRouter();
   const [mode, setMode] = useState<AuthMode>("signin");
@@ -81,9 +73,23 @@ export function AuthForm({
       return;
     }
 
+    ensureAuth();
     setLoading(true);
     const justJoined = mode === "signup";
     try {
+      const [
+        {
+          createUserWithEmailAndPassword,
+          signInWithEmailAndPassword,
+          updateProfile,
+        },
+        { getFirebaseAuth },
+        { syncUserProfile },
+      ] = await Promise.all([
+        import("firebase/auth"),
+        import("@/lib/firebase"),
+        import("@/lib/sync-user-profile"),
+      ]);
       const auth = getFirebaseAuth();
       if (mode === "signup") {
         const credential = await createUserWithEmailAndPassword(
@@ -108,8 +114,18 @@ export function AuthForm({
 
   async function handleGoogle() {
     clearMessages();
+    ensureAuth();
     setLoading(true);
     try {
+      const [
+        { GoogleAuthProvider, signInWithPopup },
+        { getFirebaseAuth },
+        { syncUserProfile },
+      ] = await Promise.all([
+        import("firebase/auth"),
+        import("@/lib/firebase"),
+        import("@/lib/sync-user-profile"),
+      ]);
       const auth = getFirebaseAuth();
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
@@ -130,8 +146,13 @@ export function AuthForm({
       setError(dict.auth.validation.resetEmailHint);
       return;
     }
+    ensureAuth();
     setLoading(true);
     try {
+      const [{ sendPasswordResetEmail }, { getFirebaseAuth }] = await Promise.all([
+        import("firebase/auth"),
+        import("@/lib/firebase"),
+      ]);
       await sendPasswordResetEmail(getFirebaseAuth(), trimmedEmail);
       setInfo(dict.auth.resetSent);
     } catch (err) {
@@ -152,7 +173,7 @@ export function AuthForm({
           type="button"
           role="tab"
           aria-selected={mode === "signin"}
-          className={`auth-tab flex-1 rounded-md py-2 font-body text-sm tracking-wide transition ${mode === "signin" ? "auth-tab--active" : ""}`}
+          className={`auth-tab min-h-10 flex-1 rounded-md py-2 font-body text-sm tracking-wide transition ${mode === "signin" ? "auth-tab--active" : ""}`}
           onClick={() => switchMode("signin")}
           disabled={loading}
         >
@@ -162,7 +183,7 @@ export function AuthForm({
           type="button"
           role="tab"
           aria-selected={mode === "signup"}
-          className={`auth-tab flex-1 rounded-md py-2 font-body text-sm tracking-wide transition ${mode === "signup" ? "auth-tab--active" : ""}`}
+          className={`auth-tab min-h-10 flex-1 rounded-md py-2 font-body text-sm tracking-wide transition ${mode === "signup" ? "auth-tab--active" : ""}`}
           onClick={() => switchMode("signup")}
           disabled={loading}
         >
@@ -174,19 +195,21 @@ export function AuthForm({
         type="button"
         onClick={handleGoogle}
         disabled={loading}
-        className="btn-google mt-6 flex w-full min-h-12 items-center justify-center gap-3 rounded-xl px-4 py-3 font-body text-sm font-medium tracking-wide text-lily transition disabled:opacity-60"
+        className="btn-secondary mt-6 flex w-full min-h-12 items-center justify-center gap-3 text-sm normal-case tracking-normal"
       >
         <GoogleIcon />
         {dict.auth.continueGoogle}
       </button>
 
-      <div className="auth-divider my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-glow/15" aria-hidden="true" />
-        <span className="font-body text-xs tracking-wide text-ivory/40">{dict.common.or}</span>
-        <span className="h-px flex-1 bg-glow/15" aria-hidden="true" />
+      <div className="my-6 flex items-center gap-4">
+        <div className="h-px flex-1 bg-glow/20" />
+        <span className="font-body text-xs tracking-widest text-cyan-pale/45 uppercase">
+          {dict.common.or}
+        </span>
+        <div className="h-px flex-1 bg-glow/20" />
       </div>
 
-      <form onSubmit={handleEmailSubmit} className="space-y-4" noValidate>
+      <form onSubmit={handleEmailSubmit} className="space-y-4">
         {mode === "signup" ? (
           <AuthField
             id="auth-name"
@@ -227,7 +250,7 @@ export function AuthForm({
             type="button"
             onClick={handleResetPassword}
             disabled={loading}
-            className="font-body text-xs text-cyan-pale/55 underline-offset-2 transition hover:text-magic hover:underline"
+            className="inline-flex min-h-11 items-center font-body text-xs text-cyan-pale/70 underline-offset-4 transition hover:text-magic hover:underline"
           >
             {dict.auth.forgotPassword}
           </button>
@@ -253,10 +276,6 @@ export function AuthForm({
           {info}
         </p>
       ) : null}
-
-      <p className="mt-6 text-center text-xs leading-relaxed text-ivory/40">
-        {dict.auth.consent}
-      </p>
     </div>
   );
 }

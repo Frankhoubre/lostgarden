@@ -46,9 +46,9 @@
     },
     "press": {
       "title": "Lost Garden 프레스 키트 · Frank Houbre의 독립 다크 판타지 애니메이션 시리즈",
-      "description": "Frank Houbre가 1인으로 제작한 17분 독립 다크 판타지 애니메이션 에피소드 Lost Garden의 공식 프레스 키트. AI 지원 크리에이티브 워크플로로 완성.",
+      "description": "Frank Houbre가 1인으로 제작한 총 2화(약 38분) 분량의 독립 다크 판타지 애니메이션 시리즈 Lost Garden의 공식 프레스 키트.",
       "ogTitle": "Lost Garden 프레스 키트 · 독립 애니메이션",
-      "ogDescription": "17분 완성 에피소드, 1인 제작, 미술 연출과 시청자 반응. 공식 프레스 자료."
+      "ogDescription": "총 2화(약 38분), 1인 제작, 미술 연출과 시청자 반응. 공식 프레스 자료."
     },
     "stickers": {
       "title": "Lost Garden 스티커 & GIF · 자유롭게 쓰는 리액션",
@@ -64,7 +64,7 @@
     },
     "legalNotice": {
       "title": "법적 고지 | Lost Garden",
-      "description": "Lost Garden 웹사이트 법적 정보."
+      "description": "Lost Garden 공식 웹사이트의 법적 고지, 발행인 및 호스팅 관련 정보 안내."
     },
     "privacy": {
       "title": "개인정보 처리방침 | Lost Garden",
@@ -76,7 +76,7 @@
     },
     "webtoon": {
       "title": "Lost Garden 웹툰: 다크 판타지 시리즈를 세로 스크롤로",
-      "description": "Lost Garden을 세로 스크롤 웹툰으로 각색. 1화 오프닝을 컷 단위로, 스토리보드와 각색 엔진과 함께."
+      "description": "Lost Garden을 세로 스크롤 웹툰으로 각색했습니다. 1화 전체를 컷 단위로, 스토리보드와 각색 엔진과 함께 감상하세요."
     }
   },
   "episode": {
@@ -90,7 +90,9 @@
     "two": {
       "label": "2화",
       "title": "The King Beneath the Vault"
-    }
+    },
+    "playVideo": "에피소드 재생",
+    "readWebtoon": "1화를 세로 웹툰으로 읽기"
   },
   "common": {
     "siteName": "Lost Garden",
@@ -113,7 +115,7 @@
     "ariaLabel": "페이지 섹션",
     "characters": "캐릭터",
     "knights": "기사",
-    "trailer": "1화",
+    "trailer": "시청",
     "watchShort": "시청",
     "join": "가입",
     "joinShort": "가입",
@@ -184,17 +186,17 @@
     "hiddenTitle": "기사 {number}",
     "hiddenTeaser": "정체는 다음 에피소드에서 공개됩니다.",
     "revealed": {
-      "12": {
-        "name": "Lanterne",
-        "title": "침묵의 기사",
-        "tagline": "목소리도, 몸도 없다. 지켜야 할 아이만 있다.",
-        "description": "Lanterne는 12번 기사이며, 열세 기사 중 가장 약한 자 중 하나다.\n\n고대 제단에서 홀로 깨어나 이상한 푸른 에너지에 움직인다. 갑옷 안에는 몸이 없다. 말할 수 없다. 쓸 수 없다. 자신이 누구인지, 무엇을 기억하는지 설명할 수 없다.\n\n목에는 Rose의 얼굴이 새겨진 펜던트를 걸고 있다, 잃어버린 인간의 삶과 연결된 신비한 소스 차일드. Rose가 가까이 오면 펜던트는 푸른 빛으로 빛난다.\n\nLanterne는 전통적인 영웅이 아니다. 비틀거리고, 망설이고, 넘어지며, 존재하는 법을 잊은 이의 연약한 주의로 세계를 바라본다.\n\n그러나 침묵 아래 무언가가 남아 있다: 따뜻함.\n\n가장 약한 기사일지 모르지만, Rose를 지키면서 인간다움을 잃지 않을 수 있는 유일한 자일지도 모른다."
-      },
       "9": {
         "name": "Serrure",
         "title": "자물쇠의 기사",
         "tagline": "그의 친절은 진짜다. 그의 맹세는 위험하다.",
         "description": "Serrure는 9번 기사다.\n\n맹세에 묶인 다른 기사들과 달리, Serrure는 따뜻함을 잃지 않았다. 부드럽고, 환대하며, 모든 기사가 라이벌이 될 수 있는 세계에서 이상할 정도로 안심시킨다.\n\nLanterne가 약하고, 길을 잃고, 주변의 위험을 이해하지 못할 때, Serrure는 모든 기사가 적이 아니라는 첫 징후 중 하나가 된다.\n\n친절하게 말하고, 맹세, 소스 차일드, 잊혀진 정원으로 가는 길을 Lanterne에게 가르친다.\n\n하지만 Serrure는 자유롭지 않다.\n\n모든 기사처럼 자신의 소스 차일드에 묶여 있다: 붉고 흰 머리의 소년 Aren. 그의 각성이 1화를 맺는다.\n\nSerrure의 따뜻함은 그를 소중하게 만든다.\n맹세는 그를 위험하게 만든다.\n언젠가, 그가 기다리던 아이가 그의 친절을 시험할지도 모른다."
+      },
+      "12": {
+        "name": "Lanterne",
+        "title": "침묵의 기사",
+        "tagline": "목소리도, 몸도 없다. 지켜야 할 아이만 있다.",
+        "description": "Lanterne는 12번 기사이며, 열세 기사 중 가장 약한 자 중 하나다.\n\n고대 제단에서 홀로 깨어나 이상한 푸른 에너지에 움직인다. 갑옷 안에는 몸이 없다. 말할 수 없다. 쓸 수 없다. 자신이 누구인지, 무엇을 기억하는지 설명할 수 없다.\n\n목에는 Rose의 얼굴이 새겨진 펜던트를 걸고 있다, 잃어버린 인간의 삶과 연결된 신비한 소스 차일드. Rose가 가까이 오면 펜던트는 푸른 빛으로 빛난다.\n\nLanterne는 전통적인 영웅이 아니다. 비틀거리고, 망설이고, 넘어지며, 존재하는 법을 잊은 이의 연약한 주의로 세계를 바라본다.\n\n그러나 침묵 아래 무언가가 남아 있다: 따뜻함.\n\n가장 약한 기사일지 모르지만, Rose를 지키면서 인간다움을 잃지 않을 수 있는 유일한 자일지도 모른다."
       }
     }
   },
@@ -578,7 +580,8 @@
       "cta": "에피소드 시청",
       "openEpisodeTwo": "YouTube에서 2화 시청",
       "openEpisodeOne": "YouTube에서 1화 시청",
-      "openTiktok": "TikTok에서 시청"
+      "openTiktok": "TikTok에서 시청",
+      "loadTiktok": "TikTok 미리보기 불러오기"
     },
     "audience": {
       "title": "시청자 반응",
@@ -752,7 +755,9 @@
     "tenor": "Tenor",
     "telegram": "텔레그램 애니메이션 팩",
     "telegramStickers": "텔레그램 스티커",
-    "license": "공유하고 리액션할 때는 무료로 자유롭게 쓰세요. 상업적 이용은 안 됩니다."
+    "license": "공유하고 리액션할 때는 무료로 자유롭게 쓰세요. 상업적 이용은 안 됩니다.",
+    "pausePreview": "미리보기 일시정지",
+    "playPreview": "미리보기 재생"
   },
   "episodeOnePublic": {
     "headline": "1화",

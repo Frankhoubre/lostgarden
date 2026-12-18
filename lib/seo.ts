@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import {
   EPISODES,
   LATEST_EPISODE,
+  episodeCopy,
   episodeThumbnailUrl,
   SERIES_PUBLISHED_AT,
   type Episode,
@@ -13,7 +14,7 @@ import { CREATOR_WIKIDATA, DATABASE_LINKS, SOCIAL_LINKS } from "@/lib/social";
 import type { Dictionary } from "@/lib/i18n/types";
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://lostgarden.world";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.lostgarden.world";
 
 export const SITE = {
   name: "Lost Garden",
@@ -131,7 +132,7 @@ export function buildPageMetadata({
   ogImage = SITE.ogImage,
   ogImageWidth = SITE.ogImageWidth,
   ogImageHeight = SITE.ogImageHeight,
-  ogImageAlt = `${SITE.name}, official anime project`,
+  ogImageAlt,
   segmentImage = false,
 }: BuildPageMetadataOptions): Metadata {
   const canonical = absoluteUrl(path);
@@ -139,6 +140,9 @@ export function buildPageMetadata({
     pathSuffix && !noIndex
       ? localeHreflangAlternates(pathSuffix)
       : undefined;
+  const resolvedOgImageAlt =
+    ogImageAlt ??
+    (title.includes(SITE.name) ? title : `${title} | ${SITE.name}`);
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -165,7 +169,7 @@ export function buildPageMetadata({
                 url: ogImage,
                 width: ogImageWidth,
                 height: ogImageHeight,
-                alt: ogImageAlt,
+                alt: resolvedOgImageAlt,
               },
             ],
           }),
@@ -202,6 +206,11 @@ const schemaLanguages: Record<Locale, string> = {
 export function homePageJsonLd(locale: Locale, dict: Dictionary) {
   const image = absoluteUrl(SITE.ogImage);
   const pageUrl = absoluteUrl(`/${locale}`);
+  const creatorNode = {
+    "@type": "Person",
+    name: SITE.creator,
+    sameAs: [CREATOR_WIKIDATA],
+  };
 
   return {
     "@context": "https://schema.org",
@@ -226,11 +235,7 @@ export function homePageJsonLd(locale: Locale, dict: Dictionary) {
         },
         email: SITE.email,
         sameAs: Object.values(SOCIAL_LINKS),
-        founder: {
-          "@type": "Person",
-          name: SITE.creator,
-          sameAs: [CREATOR_WIKIDATA],
-        },
+        founder: creatorNode,
       },
       {
         "@type": "TVSeries",
@@ -243,15 +248,27 @@ export function homePageJsonLd(locale: Locale, dict: Dictionary) {
         inLanguage: schemaLanguages[locale],
         numberOfEpisodes: EPISODES.length,
         datePublished: SERIES_PUBLISHED_AT,
+        countryOfOrigin: {
+          "@type": "Country",
+          name: "France",
+        },
         sameAs: [
           ...Object.values(SOCIAL_LINKS),
           ...Object.values(DATABASE_LINKS),
         ],
-        creator: {
-          "@type": "Person",
-          name: SITE.creator,
-          sameAs: [CREATOR_WIKIDATA],
-        },
+        creator: creatorNode,
+        director: creatorNode,
+        episode: EPISODES.map((ep) => {
+          const copy = episodeCopy(dict, ep);
+          return {
+            "@type": "TVEpisode",
+            episodeNumber: ep.number,
+            name: `${copy.label}: ${copy.title}`,
+            url: absoluteUrl(localePath(locale, ep.pathSuffix)),
+            datePublished: ep.publishedAt,
+            ...(ep.duration ? { duration: ep.duration } : {}),
+          };
+        }),
       },
     ],
   };
@@ -404,20 +421,20 @@ export function faqPageJsonLd(
   };
 }
 
-export function episodeVideoJsonLd({
+function buildVideoObjectNode({
   locale,
   name,
   description,
-  episode = LATEST_EPISODE,
+  episode,
 }: {
   locale: Locale;
   name: string;
   description: string;
-  episode?: Episode;
+  episode: Episode;
 }) {
   return {
-    "@context": "https://schema.org",
     "@type": "VideoObject",
+    "@id": `${absoluteUrl(localePath(locale, episode.pathSuffix))}#video`,
     name,
     description,
     // The episode's own frame, not the site-wide image: Google shows it in video results.
@@ -427,7 +444,6 @@ export function episodeVideoJsonLd({
     ],
     uploadDate: episode.publishedAt,
     ...(episode.duration ? { duration: episode.duration } : {}),
-    contentUrl: episode.watchUrl,
     embedUrl: episode.embedUrl,
     inLanguage: schemaLanguages[locale],
     creator: {
@@ -445,19 +461,80 @@ export function episodeVideoJsonLd({
   };
 }
 
+export function episodeVideoJsonLd({
+  locale,
+  name,
+  description,
+  episode = LATEST_EPISODE,
+}: {
+  locale: Locale;
+  name: string;
+  description: string;
+  episode?: Episode;
+}) {
+  return {
+    "@context": "https://schema.org",
+    ...buildVideoObjectNode({ locale, name, description, episode }),
+  };
+}
+
+export function episodeJsonLd({
+  locale,
+  episode,
+  name,
+  description,
+  videoName,
+}: {
+  locale: Locale;
+  episode: Episode;
+  name: string;
+  description: string;
+  videoName: string;
+}) {
+  const pageUrl = absoluteUrl(localePath(locale, episode.pathSuffix));
+  const creatorNode = {
+    "@type": "Person",
+    name: SITE.creator,
+    sameAs: [CREATOR_WIKIDATA],
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "TVEpisode",
+    "@id": `${pageUrl}#episode`,
+    name,
+    description,
+    episodeNumber: episode.number,
+    url: pageUrl,
+    image: episodeThumbnailUrl(episode),
+    datePublished: episode.publishedAt,
+    ...(episode.duration ? { duration: episode.duration } : {}),
+    inLanguage: schemaLanguages[locale],
+    creator: creatorNode,
+    director: creatorNode,
+    partOfSeries: { "@id": `${SITE.url}/#series` },
+    video: buildVideoObjectNode({
+      locale,
+      name: videoName,
+      description,
+      episode,
+    }),
+  };
+}
+
 /**
  * Last real content change of each page (ISO date). A sitemap that claims every
  * page changed "just now" teaches crawlers to ignore the field: update a line
  * here when the page's content changes, and only then.
  */
 const PAGE_LAST_MODIFIED: Record<IndexablePathSuffix, string> = {
-  "/": "2026-11-16",
-  "/episode-2": "2026-09-15",
-  "/episode-1": "2026-09-15",
-  "/press": "2026-11-16",
-  "/stickers": "2026-10-01",
-  "/game": "2026-09-24",
-  "/webtoon": "2026-11-16",
+  "/": "2026-12-18",
+  "/episode-2": "2026-12-18",
+  "/episode-1": "2026-12-18",
+  "/press": "2026-12-18",
+  "/stickers": "2026-12-18",
+  "/game": "2026-12-18",
+  "/webtoon": "2026-12-18",
   "/vision": "2026-11-16",
   "/process": "2026-11-16",
   "/best-ai-anime": "2026-09-04",

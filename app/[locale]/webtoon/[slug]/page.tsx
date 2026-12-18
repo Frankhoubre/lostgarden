@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { StoryboardNotes } from "@/components/webtoon/StoryboardNotes";
+import { WebtoonAdminLinks } from "@/components/webtoon/WebtoonAdminLinks";
 import { notesOf } from "@/lib/webtoon/notes";
 import { WebtoonPageShell } from "@/components/webtoon/WebtoonPageShell";
 import { WebtoonReader } from "@/components/webtoon/WebtoonReader";
@@ -12,7 +12,6 @@ import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { localePath } from "@/lib/i18n/navigation";
 import { breadcrumbJsonLd, webPageJsonLd } from "@/lib/seo";
 import { comicIssueJsonLd, episodeDescription, episodeIntro, episodeMetadata, findEpisode, type EpisodeSummary } from "@/lib/webtoon/episode-seo";
-import { computeLayout } from "@/lib/webtoon/layout";
 import { fetchPublishedStrip, withPublishedPanels } from "@/lib/webtoon/published";
 import { fetchSeries } from "@/lib/webtoon/series-server";
 import { neighbours, type SeriesEpisode } from "@/lib/webtoon/series";
@@ -65,7 +64,6 @@ export default async function WebtoonReaderPage({ params }: PageProps) {
   const script = await withPublishedPanels(engineScript);
   const dict = await getDictionary(locale);
   const w = dict.webtoon;
-  const layout = computeLayout(script.panels);
   const path = localePath(locale, `/webtoon/${slug}`);
   const title = localizedText(script.title, locale);
   const summary: EpisodeSummary = (await findEpisode(slug, locale)) ?? { slug, series: script.series, episode: script.episode, title, panels: script.panels.length };
@@ -86,16 +84,14 @@ export default async function WebtoonReaderPage({ params }: PageProps) {
         <h1 className="anime-heading mt-1 font-display text-3xl text-lily sm:text-4xl">{title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ivory/85">{episodeIntro(dict, summary, script.panels.length)}</p>
         <p className="mt-2 text-xs text-ivory/60">
-          {fill(w.panels, { count: script.panels.length })} · {fill(w.height, { px: layout.total_height })}
+          {fill(w.panels, { count: script.panels.length })}
         </p>
-        <div className="mt-3 flex flex-wrap gap-4 text-sm">
-          <Link href={`${path}/editor`} className="text-cyan-pale/90 underline-offset-4 hover:text-magic hover:underline">
-            {w.openEditor}
-          </Link>
-          <a href={`/api/webtoon/${slug}`} className="text-cyan-pale/90 underline-offset-4 hover:text-magic hover:underline">
-            {w.jsonLink}
-          </a>
-        </div>
+        <WebtoonAdminLinks
+          editorHref={`${path}/editor`}
+          editorLabel={w.openEditor}
+          jsonHref={`/api/webtoon/${slug}`}
+          jsonLabel={w.jsonLink}
+        />
 
         <div className="webtoon-stage mt-8">
           <WebtoonReader panels={forReader(script.panels)} />
@@ -115,7 +111,6 @@ export default async function WebtoonReaderPage({ params }: PageProps) {
 async function ProjectEpisode({ locale, episode, summary: found, panels, previous, next }: { locale: Locale; episode: SeriesEpisode; summary: EpisodeSummary | null; panels: WebtoonPanel[]; previous?: SeriesEpisode; next?: SeriesEpisode }) {
   const dict = await getDictionary(locale);
   const w = dict.webtoon;
-  const layout = computeLayout(panels);
   const path = localePath(locale, `/webtoon/${episode.slug}`);
   const summary: EpisodeSummary = found ?? { slug: episode.slug, series: episode.series, episode: episode.episode, title: episode.title, cover: episode.cover, panels: panels.length, publishedAt: episode.published_at };
   return (
@@ -133,7 +128,7 @@ async function ProjectEpisode({ locale, episode, summary: found, panels, previou
         <h1 className="anime-heading mt-1 font-display text-3xl text-lily sm:text-4xl">{episode.title}</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ivory/85">{episodeIntro(dict, summary, panels.length)}</p>
         <p className="mt-2 text-xs text-ivory/60">
-          {fill(w.panels, { count: panels.length })} · {fill(w.height, { px: layout.total_height })}
+          {fill(w.panels, { count: panels.length })}
         </p>
         <div className="webtoon-stage mt-8">
           <WebtoonReader panels={forReader(panels)} />

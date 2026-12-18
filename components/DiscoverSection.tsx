@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { AnimatedInView } from "./AnimatedInView";
 import { ExperiencePitch } from "./experience/ExperiencePitch";
 import { AuthForm } from "./auth/AuthForm";
+import { LoginSceneBackground } from "./auth/LoginSceneBackground";
 import { SignOutButton } from "./auth/SignOutButton";
 import { SectionTitle } from "./SectionTitle";
 import { useAuth } from "./providers/AuthProvider";
@@ -11,11 +13,33 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { localePath } from "@/lib/i18n/navigation";
 
 export function DiscoverSection() {
-  const { user, loading } = useAuth();
+  const { user, loading, ensureAuth } = useAuth();
   const { locale, dict } = useLocale();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          ensureAuth();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [ensureAuth]);
 
   return (
-    <section id="discover" className="section-pad section-discover scroll-mt-14">
+    <section
+      ref={sectionRef}
+      id="discover"
+      className="section-pad section-discover scroll-mt-14"
+    >
+      <LoginSceneBackground />
       <AnimatedInView>
         <SectionTitle subtitle={dict.discover.subtitle}>
           {dict.discover.title}

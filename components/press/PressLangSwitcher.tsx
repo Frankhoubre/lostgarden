@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { LOCALE_COOKIE, type Locale } from "@/lib/i18n/config";
-import { replaceLocaleInPath } from "@/lib/i18n/navigation";
+import type { Locale } from "@/lib/i18n/config";
+import { replaceLocaleInPath, writeLocaleCookie } from "@/lib/i18n/navigation";
 import { useLocale } from "@/components/providers/LocaleProvider";
 
 const PRESS_LOCALES: Array<{ code: Locale; label: string }> = [
@@ -19,7 +19,7 @@ export function PressLangSwitcher() {
 
   function onSelect(nextLocale: Locale) {
     if (nextLocale === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    writeLocaleCookie(nextLocale);
     router.push(replaceLocaleInPath(pathname, nextLocale));
   }
 
@@ -35,10 +35,10 @@ export function PressLangSwitcher() {
             key={code}
             type="button"
             onClick={() => onSelect(code)}
-            className={`press-lang-pill min-w-[2.5rem] rounded-md px-2.5 py-1.5 font-display text-[0.7rem] font-bold tracking-[0.12em] transition ${
+            className={`press-lang-pill min-h-10 min-w-10 rounded-md px-2.5 py-2 font-display text-xs font-bold tracking-[0.12em] transition ${
               active
                 ? "bg-glow/20 text-lily shadow-[0_0_16px_rgba(56,189,248,0.2)]"
-                : "text-cyan-pale/55 hover:bg-cave-night/80 hover:text-cyan-pale"
+                : "text-cyan-pale/65 hover:bg-cave-night/80 hover:text-cyan-pale"
             }`}
             aria-current={active ? "true" : undefined}
           >

@@ -26,8 +26,8 @@ function FooterLinkList({
             href={link.href}
             className={
               prominent
-                ? "inline-block py-2 font-display text-xs font-semibold uppercase tracking-wider text-ivory/85 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm sm:text-sm"
-                : "inline-block py-2 font-body text-xs font-medium text-ivory/55 underline-offset-4 transition hover:text-cyan-pale hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm sm:text-sm"
+                ? "inline-flex min-h-11 items-center py-2 font-display text-xs font-semibold uppercase tracking-wider text-ivory/85 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm sm:text-sm"
+                : "inline-flex min-h-11 items-center py-2 font-body text-xs font-medium text-ivory/65 underline-offset-4 transition hover:text-cyan-pale hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm sm:text-sm"
             }
           >
             {link.label}
@@ -49,6 +49,7 @@ export function SiteFooter() {
   ] as const;
 
   const projectLinks: FooterLink[] = [
+    { label: dict.nav.webtoon, href: localePath(locale, "/webtoon") },
     { label: dict.footer.game, href: localePath(locale, "/game") },
     { label: dict.footer.blog, href: localePath(locale, "/blog") },
     {
@@ -80,7 +81,6 @@ export function SiteFooter() {
             alt={dict.common.logoAlt}
             width={1024}
             height={576}
-            unoptimized
             className="hero-logo-img h-auto w-full"
             sizes="(max-width: 640px) 85vw, 13rem"
           />
@@ -88,13 +88,13 @@ export function SiteFooter() {
         <p className="font-body text-sm font-medium text-ivory/75">
           {dict.footer.byline}
         </p>
-        <p className="font-body text-sm text-ivory/60">
+        <p className="font-body text-sm text-ivory/65">
           {dict.footer.madeWith}{" "}
           <a
             href={screenweaverUrl(locale)}
             target="_blank"
             rel="noopener"
-            className="inline-block py-1 font-semibold text-ivory/85 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm"
+            className="inline-flex min-h-11 items-center py-1 font-semibold text-ivory/85 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 rounded-sm"
           >
             ScreenWeaver
           </a>
@@ -111,7 +111,7 @@ export function SiteFooter() {
                         rel: "noopener noreferrer",
                       }
                     : {})}
-                  className="inline-block py-2 font-display text-sm font-semibold uppercase tracking-wider text-ivory/80 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 focus-visible:ring-offset-2 focus-visible:ring-offset-abyss rounded-sm"
+                  className="inline-flex min-h-11 items-center py-2 font-display text-sm font-semibold uppercase tracking-wider text-ivory/80 underline-offset-4 transition hover:text-magic hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60 focus-visible:ring-offset-2 focus-visible:ring-offset-abyss rounded-sm"
                 >
                   {link.label}
                 </a>
@@ -119,7 +119,7 @@ export function SiteFooter() {
             ))}
           </ul>
         </nav>
-        <div className="flex w-full max-w-2xl flex-col gap-6">
+        <div className="flex w-full max-w-2xl flex-col gap-4">
           <nav aria-label={dict.footer.projectAria}>
             <FooterLinkList links={projectLinks} prominent />
           </nav>
@@ -127,7 +127,7 @@ export function SiteFooter() {
             <FooterLinkList links={legalLinks} />
           </nav>
         </div>
-        <p className="text-xs text-ivory/50">
+        <p className="text-xs text-ivory/55">
           {formatMessage(dict.footer.copyright, {
             year: String(new Date().getFullYear()),
           })}

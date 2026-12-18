@@ -3,7 +3,10 @@
 import { useEffect, useRef } from "react";
 import type { FirestoreError } from "firebase/firestore";
 import type { Locale } from "@/lib/i18n/config";
-import { useAuth } from "@/components/providers/AuthProvider";
+import {
+  STUDIO_SESSION_HINT_KEY,
+  useAuth,
+} from "@/components/providers/AuthProvider";
 import { PANEL_SELECTOR, READING_BAND } from "@/components/webtoon/ReadingProgress";
 import { READS_COLLECTION, READS_SESSIONS, type ReadDevice } from "@/lib/webtoon/reads";
 import { isStudioUser } from "@/lib/webtoon/studio";
@@ -45,6 +48,14 @@ function keepSession(slug: string, state: SessionState) {
   }
 }
 
+function hasStudioHint(): boolean {
+  try {
+    return window.localStorage.getItem(STUDIO_SESSION_HINT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Anonymous reading statistics: how far down the strip this reading session
  * got, for the studio's "Lecture" tab. Nothing personal is recorded (see
@@ -53,16 +64,16 @@ function keepSession(slug: string, state: SessionState) {
  */
 export function ReadingStats({ slug, locale }: { slug: string; locale: Locale }) {
   const { user, loading } = useAuth();
-  // Read by the writer at write time: the account is known a moment after the page.
-  const skip = useRef<"wait" | "yes" | "no">("wait");
+  const skip = useRef(false);
   useEffect(() => {
-    skip.current = loading ? "wait" : isStudioUser(user?.email) ? "yes" : "no";
+    skip.current = hasStudioHint() || (!loading && isStudioUser(user?.email));
   }, [user, loading]);
 
   useEffect(() => {
     // The dev server writes to the same Firestore as the site: its visits are not readers.
     if (process.env.NODE_ENV !== "production") return;
     if (new URLSearchParams(window.location.search).has("dev") || navigator.webdriver) return;
+    if (hasStudioHint()) return;
     const panels = [...document.querySelectorAll<HTMLElement>(PANEL_SELECTOR)];
     const total = Math.min(panels.length, 5000);
     if (!total) return;
@@ -76,11 +87,7 @@ export function ReadingStats({ slug, locale }: { slug: string; locale: Locale })
     const write = async () => {
       window.clearTimeout(timer);
       timer = 0;
-      if (skip.current === "yes" || state.max < 0 || state.max <= state.sent) return;
-      if (skip.current === "wait") {
-        timer = window.setTimeout(() => void write(), 1000);
-        return;
-      }
+      if (skip.current || state.max < 0 || state.max <= state.sent) return;
       if (writing) {
         again = true;
         return;

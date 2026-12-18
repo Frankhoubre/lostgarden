@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { AnimatedInView } from "@/components/AnimatedInView";
+import { TikTokFacade } from "@/components/media/TikTokFacade";
+import { YouTubeFacade } from "@/components/media/YouTubeFacade";
 import { PressGallery } from "@/components/press/PressGallery";
 import { SectionTitle } from "@/components/SectionTitle";
+import { LATEST_EPISODE } from "@/lib/episode";
 import type { Locale } from "@/lib/i18n/config";
 import type { Dictionary } from "@/lib/i18n/types";
-import { localePath } from "@/lib/i18n/navigation";
 import { screenweaverUrl } from "@/lib/social";
 import {
   PRESS_ASSET_FILES,
@@ -68,7 +70,6 @@ export function PressKit({ locale, dict }: PressKitProps) {
             alt=""
             fill
             priority
-            unoptimized
             className="hero-reference-layer"
             sizes="100vw"
           />
@@ -145,7 +146,7 @@ export function PressKit({ locale, dict }: PressKitProps) {
 
       {/* In-page nav */}
       <nav
-        className="press-anchor-nav sticky top-[57px] z-40 border-b border-glow/15 bg-abyss/90 backdrop-blur-md"
+        className="press-anchor-nav sticky top-[61px] z-40 border-b border-glow/15 bg-abyss/90 backdrop-blur-md"
         aria-label={p.headline}
       >
         <div className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 py-2 sm:px-6">
@@ -153,7 +154,7 @@ export function PressKit({ locale, dict }: PressKitProps) {
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="press-anchor-link shrink-0 rounded-md px-3 py-2 font-display text-[0.7rem] font-semibold tracking-[0.1em] text-cyan-pale/70 transition hover:bg-cavern/70 hover:text-lily sm:text-xs"
+              className="press-anchor-link inline-flex min-h-10 shrink-0 items-center rounded-md px-3 py-2 font-display text-xs font-semibold tracking-[0.1em] text-cyan-pale/75 transition hover:bg-cavern/70 hover:text-lily"
             >
               {item.label}
             </a>
@@ -236,7 +237,6 @@ export function PressKit({ locale, dict }: PressKitProps) {
                 src={PRESS_EPISODE_STILL}
                 alt=""
                 fill
-                unoptimized
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
@@ -255,15 +255,12 @@ export function PressKit({ locale, dict }: PressKitProps) {
               <p className="anime-label mb-3 font-display text-xs tracking-[0.16em] text-cyan-pale/70">
                 {p.watch.youtubeLabel}
               </p>
-              <div className="trailer-frame relative aspect-video w-full overflow-hidden rounded-2xl">
-                <iframe
-                  src={`${PRESS_KIT.latestEpisodeEmbedUrl}?rel=0`}
-                  title={`${p.watch.title} · YouTube`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="absolute inset-0 h-full w-full border-0"
-                />
-              </div>
+              <YouTubeFacade
+                youtubeId={LATEST_EPISODE.youtubeId}
+                title={`${p.watch.title} · YouTube`}
+                playLabel={dict.episode.playVideo}
+                badge={p.watch.youtubeLabel}
+              />
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={PRESS_KIT.episodeTwoUrl}
@@ -288,15 +285,11 @@ export function PressKit({ locale, dict }: PressKitProps) {
               <p className="anime-label mb-3 font-display text-xs tracking-[0.16em] text-cyan-pale/70">
                 {p.watch.tiktokLabel}
               </p>
-              <div className="press-tiktok-frame trailer-frame relative w-full overflow-hidden rounded-2xl">
-                <iframe
-                  src={PRESS_KIT.tiktokEmbedUrl}
-                  title={`${p.watch.title} · TikTok`}
-                  allow="encrypted-media; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  className="press-tiktok-embed w-full border-0"
-                />
-              </div>
+              <TikTokFacade
+                embedUrl={PRESS_KIT.tiktokEmbedUrl}
+                title={`${p.watch.title} · TikTok`}
+                loadLabel={p.watch.loadTiktok}
+              />
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={PRESS_KIT.tiktokUrl}
@@ -403,7 +396,6 @@ export function PressKit({ locale, dict }: PressKitProps) {
                 src={PRESS_KIT.portraitImageUrl}
                 alt={p.aboutFrank.portraitAlt}
                 fill
-                unoptimized
                 className="object-cover"
                 sizes="280px"
               />
