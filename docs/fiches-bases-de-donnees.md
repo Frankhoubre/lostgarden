@@ -14,7 +14,7 @@ Trois fiches existent et ont déjà l'épisode 2, une est toujours en file d'att
 | TMDB | Existe, synopsis EN + 2 épisodes en ligne | `325287` | Ajouter le lien YouTube, vidéo/bande-annonce et backdrops (score actuel 59) |
 | Wikidata | Existe, `P1113 = 2` + Ep 1 (`Q141488086`) & Ep 2 (`Q141488087`) | `Q140266760` | Ajouter la chaîne YouTube officielle et les futurs identifiants croisés |
 | Anime News Network | Soumise le 4 septembre 2026 | | Toujours dans la file publique (1 136 titres en attente au 19/12/2026) |
-| TheTVDB | Absente | | À créer (ouvert aux web-séries françaises) |
+| TheTVDB | Créée le 19 décembre 2026, S01E01 (`12143125`) & S01E02 (`12143126`) + FR | `486592` (`https://thetvdb.com/series/lost-garden`) | Ajouter affiche/bannière si souhaité |
 | SensCritique | Absente | | À créer via le Wiki (connexion requise) |
 | Trakt | Vérification Cloudflare (`403`) | | À ouvrir manuellement pour récupérer l'URL importée depuis TMDB `325287` |
 | AniList | Inéligible | | Ne pas soumettre |
