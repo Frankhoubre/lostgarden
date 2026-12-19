@@ -15,10 +15,12 @@ export const DATABASE_LINKS = {
   imdb: "https://www.imdb.com/title/tt43459291/",
   tmdb: "https://www.themoviedb.org/tv/325287",
   wikidata: "https://www.wikidata.org/wiki/Q140266760",
+  filmfreeway: "https://filmfreeway.com/lost-garden-frank-houbre-screenweaver",
 } as const;
 
-/** Wikidata item for the creator, used in the Person markup. */
+/** Wikidata item and public creator profile used in Person `sameAs` markup. */
 export const CREATOR_WIKIDATA = "https://www.wikidata.org/wiki/Q139094807";
+export const CREATOR_FILMFREEWAY = "https://filmfreeway.com/FrankHOUBRE";
 
 /**
  * ScreenWeaver, the tool the series is written and produced in. Linked from

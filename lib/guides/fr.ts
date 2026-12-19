@@ -493,7 +493,7 @@ const makingOfEpisode1: Guide = {
       {
         heading: "La leçon honnête sur la cohérence des personnages",
         paragraphs: [
-          "Les Chevaliers avaient leurs planches modèles dès le départ : Lanterne (Sol), Serrure, Bourdon, Barrik, le Roi Voûte, le Décrocheur, le Chevalier Sombre, le Colosse et le Reptilien disposaient de références structurées. Leurs silhouettes restaient identifiables même dans l'ombre.",
+          "Les Chevaliers avaient leurs planches modèles dès le départ : Lanterne, Serrure, Bourdon, Barrik, le Roi Voûte, le Décrocheur, le Chevalier Sombre, le Colosse et le Reptilien disposaient de références structurées. Leurs silhouettes restaient identifiables même dans l'ombre.",
           "Pour Rose, le constat a été plus rude. Au début, elle ne disposait pas de planche multi-angles formelle, seulement de deux images fortes tirées du film (un visage en gros plan et une silhouette en pied). Dès qu'un angle de caméra ou un contre-jour cyan changeait, le modèle reprenait de la liberté sur ses proportions. Nous le notons franchement parce qu'une vraie planche évite des heures de prises refaites. Le détail complet est dans notre guide sur la [cohérence des personnages IA](/ai-character-consistency).",
         ],
       },

@@ -4,16 +4,19 @@ Dossiers de soumission prêts à coller. Chaque section reprend les champs réel
 
 Je ne peux pas créer les comptes ni envoyer les formulaires à ta place : ce sont des inscriptions et des publications en ton nom. Tout le reste est fait ici, il te reste le copier-coller et le bouton d'envoi.
 
-## État des lieux, vérifié le 4 septembre 2026, épisode 2 ajouté le 16 septembre 2026
+## État des lieux, revérifié le 19 décembre 2026
 
-Trois fiches existent déjà, une est soumise, et deux bases refusent le projet par principe. Rien ne sert de recréer ce qui est là, ni d'insister là où c'est fermé.
+Trois fiches existent et ont déjà l'épisode 2, une est toujours en file d'attente, deux bases sont fermées par principe aux productions françaises, et deux grandes bases ouvertes n'ont pas encore de fiche.
 
 | Base | État | Identifiant | Ce qu'il reste à faire |
 |---|---|---|---|
-| IMDb | Existe, bien remplie | `tt43459291` | Ajouter les genres manquants, ajouter l'épisode 2 |
-| TMDB | Existe | `325287` | Synopsis anglais, liens externes, ajouter l'épisode 2 |
-| Wikidata | Existe | `Q140266760` | Ajouter les identifiants croisés, ajouter l'épisode 2 |
-| Anime News Network | Soumise le 4 septembre 2026 | | En attente de validation |
+| IMDb | Existe, 2 épisodes en ligne | `tt43459291` (Ep 1 `tt43459679`, Ep 2 `tt46043260`) | Ajouter les genres (`Fantasy`, `Adventure`, `Drama`) et les synopsis d'épisodes |
+| TMDB | Existe, synopsis EN + 2 épisodes en ligne | `325287` | Ajouter le lien YouTube, vidéo/bande-annonce et backdrops (score actuel 59) |
+| Wikidata | Existe, `P1113 = 2` + Ep 1 (`Q141488086`) & Ep 2 (`Q141488087`) | `Q140266760` | Ajouter la chaîne YouTube officielle et les futurs identifiants croisés |
+| Anime News Network | Soumise le 4 septembre 2026 | | Toujours dans la file publique (1 136 titres en attente au 19/12/2026) |
+| TheTVDB | Absente | | À créer (ouvert aux web-séries françaises) |
+| SensCritique | Absente | | À créer via le Wiki (connexion requise) |
+| Trakt | Vérification Cloudflare (`403`) | | À ouvrir manuellement pour récupérer l'URL importée depuis TMDB `325287` |
 | AniList | Inéligible | | Ne pas soumettre |
 | MyAnimeList | Inéligible | | Ne pas soumettre |
 

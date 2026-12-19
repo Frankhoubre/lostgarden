@@ -4,7 +4,7 @@ import type { Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/navigation";
 import type { Dictionary } from "@/lib/i18n/types";
 import { SITE, absoluteUrl, buildPageMetadata } from "@/lib/seo";
-import { CREATOR_WIKIDATA } from "@/lib/social";
+import { CREATOR_FILMFREEWAY, CREATOR_WIKIDATA } from "@/lib/social";
 import { listWebtoonScripts } from "@/lib/webtoon/scripts";
 import type { SeriesEpisode } from "@/lib/webtoon/series";
 import { fetchSeries } from "@/lib/webtoon/series-server";
@@ -162,7 +162,7 @@ function seriesId(series: string): string {
   return `${SITE.url}/webtoon#${key}`;
 }
 
-const AUTHOR = { "@type": "Person", name: SITE.creator, sameAs: [CREATOR_WIKIDATA] };
+const AUTHOR = { "@type": "Person", name: SITE.creator, sameAs: [CREATOR_WIKIDATA, CREATOR_FILMFREEWAY] };
 
 function issueNode(locale: Locale, episode: EpisodeSummary) {
   const url = absoluteUrl(localePath(locale, `/webtoon/${episode.slug}`));

@@ -493,7 +493,7 @@ export const makingOfEpisode1: Guide = {
       {
         heading: "What went wrong with character consistency",
         paragraphs: [
-          "The Knights had dedicated model sheets from the start: Lanterne (Sol), Serrure, Bourdon, Barrik, the Vault King, the Unhooker, the Dark Knight, the Colossus, and the Reptilian all had structured turnarounds and armor notes. That kept silhouettes unmistakable across dark lighting.",
+          "The Knights had dedicated model sheets from the start: Lanterne, Serrure, Bourdon, Barrik, the Vault King, the Unhooker, the Dark Knight, the Colossus, and the Reptilian all had structured turnarounds and armor notes. That kept silhouettes unmistakable across dark lighting.",
           "Rose was a harder lesson. Early in the project she did not have a formal turnaround sheet, only two strong film stills (a close-up face and a full-body view). Every time she moved into a new camera angle or strong cyan rim light, the model had more freedom to invent subtle changes in her proportions. We documented that mistake openly because a real turnaround sheet saves hours of retries down the line. The full breakdown lives in our guide on [AI character consistency](/ai-character-consistency).",
         ],
       },

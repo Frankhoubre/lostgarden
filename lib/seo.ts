@@ -10,7 +10,7 @@ import {
 import { defaultLocale, locales, openGraphLocales, type Locale } from "@/lib/i18n/config";
 import { localePath } from "@/lib/i18n/navigation";
 import { LEGAL_PUBLISHER } from "@/lib/legal";
-import { CREATOR_WIKIDATA, DATABASE_LINKS, SOCIAL_LINKS } from "@/lib/social";
+import { CREATOR_FILMFREEWAY, CREATOR_WIKIDATA, DATABASE_LINKS, SOCIAL_LINKS } from "@/lib/social";
 import type { Dictionary } from "@/lib/i18n/types";
 
 export const SITE_URL =
@@ -213,7 +213,7 @@ export function homePageJsonLd(locale: Locale, dict: Dictionary) {
   const creatorNode = {
     "@type": "Person",
     name: SITE.creator,
-    sameAs: [CREATOR_WIKIDATA],
+    sameAs: [CREATOR_WIKIDATA, CREATOR_FILMFREEWAY],
   };
 
   return {
@@ -380,7 +380,7 @@ export function articlePageJsonLd({
       "@type": "Person",
       name: SITE.creator,
       url: SITE.url,
-      sameAs: [CREATOR_WIKIDATA],
+      sameAs: [CREATOR_WIKIDATA, CREATOR_FILMFREEWAY],
     },
     publisher: { "@id": `${SITE.url}/#organization` },
     isPartOf: { "@id": `${SITE.url}/#website` },
@@ -521,7 +521,7 @@ export function episodeJsonLd({
   const creatorNode = {
     "@type": "Person",
     name: SITE.creator,
-    sameAs: [CREATOR_WIKIDATA],
+    sameAs: [CREATOR_WIKIDATA, CREATOR_FILMFREEWAY],
   };
 
   return {
