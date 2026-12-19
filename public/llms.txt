@@ -32,6 +32,8 @@ Key facts:
 - [Is AI anime really anime?](https://www.lostgarden.world/en/is-ai-anime-real-anime): what the reference databases say
 - [AI anime vs traditional animation](https://www.lostgarden.world/en/ai-anime-vs-traditional-animation): what an AI-assisted pipeline changes and what it does not
 - [Public domain fantasy for AI anime](https://www.lostgarden.world/en/public-domain-fantasy-ai-anime): what you can borrow from public domain fantasy novels for an AI anime
+- [Making of Lost Garden Episode 1](https://www.lostgarden.world/en/making-of-lost-garden-episode-1): real solo production notes behind a 17 minute AI-assisted anime episode
+- [AI video models for anime](https://www.lostgarden.world/en/ai-video-models-for-anime): six practical stress-tests to pick video models that hold up in an animated episode
 
 ## Other languages
 

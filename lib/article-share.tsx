@@ -19,6 +19,8 @@ const SHARE_PAGES = {
   "/is-ai-anime-real-anime": { cover: "/images/rose.png", headline: (d: Dictionary) => d.guides.isAiAnimeRealAnime.headline },
   "/ai-anime-vs-traditional-animation": { cover: "/images/sleeping-machines.png", headline: (d: Dictionary) => d.guides.aiAnimeVsTraditional.headline },
   "/public-domain-fantasy-ai-anime": { cover: "/images/underground-cavern.png", headline: (d: Dictionary) => d.guides.publicDomainFantasy.headline },
+  "/making-of-lost-garden-episode-1": { cover: "/images/hero-banner.png", headline: (d: Dictionary) => d.guides.makingOfEpisode1.headline },
+  "/ai-video-models-for-anime": { cover: "/images/pelerins.png", headline: (d: Dictionary) => d.guides.aiVideoModelsForAnime.headline },
 } as const;
 
 export type SharePage = keyof typeof SHARE_PAGES;

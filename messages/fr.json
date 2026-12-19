@@ -77,6 +77,14 @@
     "webtoon": {
       "title": "Webtoon Lost Garden : lire la série dark fantasy en ligne",
       "description": "Lost Garden adapté en webtoon vertical : lisez l'épisode 1 case par case, avec le storyboard et le moteur d'adaptation qui le produit."
+    },
+    "makingOfEpisode1": {
+      "title": "Making-of Lost Garden épisode 1 : produire un animé IA seul",
+      "description": "Coulisses d'un épisode d'animé assisté par IA de 17 minutes produit en solo : scénario, bible, prises jetées, son et adaptation en webtoon."
+    },
+    "aiVideoModelsForAnime": {
+      "title": "Modèles vidéo IA pour l'animé : 6 tests de production réels",
+      "description": "Loin des classements éphémères, six tests concrets pour évaluer un modèle vidéo IA en animation : trait, visages, scènes sombres et coût réel."
     }
   },
   "episode": {
@@ -409,6 +417,28 @@
         "animé IA adaptation",
         "William Morris fantasy",
         "bible du monde animé IA",
+        "Lost Garden"
+      ]
+    },
+    "makingOfEpisode1": {
+      "headline": "Making-of de Lost Garden, épisode 1 : carnet d'une production solo",
+      "keywords": [
+        "making-of animé IA",
+        "Lost Garden épisode 1",
+        "production animé solo",
+        "pipeline animé IA",
+        "ScreenWeaver",
+        "Imaginode"
+      ]
+    },
+    "aiVideoModelsForAnime": {
+      "headline": "Modèles vidéo IA pour l'animé : six tests qui comptent vraiment",
+      "keywords": [
+        "modèles vidéo IA animé",
+        "animation IA",
+        "comparatif vidéo IA anime",
+        "cohérence animé IA",
+        "Imaginode",
         "Lost Garden"
       ]
     }

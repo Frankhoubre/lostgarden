@@ -461,10 +461,207 @@ const publicDomainFantasy: Guide = {
   ],
 };
 
+const makingOfEpisode1: Guide = {
+  article: {
+    byline:
+      "Carnet de fabrication de l'épisode 1 de Lost Garden (17 minutes, sorti le 29 mai 2026), produit seul. Pas de démo sélectionnée pour briller, uniquement les choix qui ont permis de boucler l'épisode.",
+    sections: [
+      {
+        paragraphs: [
+          "La plupart des articles de coulisses sur la vidéo IA montrent un plan flatteur posé à côté d'un prompt. Cela n'apprend presque rien sur la façon de tenir dix-sept minutes de récit cohérent où le même chevalier creux et la même enfant doivent porter une caverne, un silence et une fin.",
+          "L'épisode 1 de Lost Garden a été mené en solo de la page blanche à la mise en ligne sur YouTube le 29 mai 2026, suivi de l'épisode 2 (Le Roi sous la Voûte, environ 21 minutes) le 15 septembre 2026. L'ensemble représente près de 38 minutes de dark fantasy terminées. Voici ce qui s'est réellement passé sur le premier épisode.",
+        ],
+      },
+      {
+        heading: "Ce que raconte la première minute",
+        paragraphs: [
+          "Quand on démonte la minute d'ouverture de l'épisode 1 (de 0:00 à 1:04, adaptée ensuite case par case dans le [webtoon vertical](/webtoon/ep1-opening)), on compte vingt-deux plans et une seule réplique parlée : « Trouve-moi. » à 17,9 secondes.",
+          "Cette retenue est volontaire. Les modèles vidéo IA peinent encore dès qu'il faut tenir un dialogue long où synchronisation labiale, direction du regard et justesse émotionnelle s'enchaînent. Écrire une ouverture bâtie sur le découpage, l'immobilité, la pierre humide et une unique voix permet de s'appuyer sur la force première de l'animation : la tension visuelle avant l'explication.",
+        ],
+        callouts: [
+          "Dans les 64 premières secondes de l'épisode 1 : 22 plans, deux fondus au noir assumés, un choc métallique sec (« KLANG ») et une seule réplique.",
+        ],
+      },
+      {
+        heading: "La vraie chaîne d'outils, du scénario au montage",
+        paragraphs: [
+          "Rien ne démarre dans un générateur d'images. Le scénario reste dans [ScreenWeaver](https://screenweaver.ai), où scènes, temps forts et intentions restent lisibles sans prompts parasites. Avant le premier plan, la bible d'univers fixe les règles souterraines : forêts bleues, brume cyan, pierre mouillée, et aucune lumière solaire.",
+          "La génération d'images et de vidéos tourne dans [Imaginode](https://imaginode.ai). Rassembler plusieurs modèles sur un même espace sert moins à courir après la nouveauté qu'à sauver un plan précis : quand un modèle déforme une cape ou efface la fente d'un heaume pendant un lent travelling avant, on relance la même image clé sur un autre moteur sans reconstruire le contexte.",
+          "Une fois les plans produits, le montage et le son portent le film. Couper tôt masque la dérive. Les bruitages (articulations d'armure, pas sur la roche humide, profondeur de grotte) font croire l'oreille au volume du décor bien mieux qu'une hausse de définition.",
+        ],
+      },
+      {
+        heading: "La leçon honnête sur la cohérence des personnages",
+        paragraphs: [
+          "Les Chevaliers avaient leurs planches modèles dès le départ : Lanterne (Sol), Serrure, Bourdon, Barrik, le Roi Voûte, le Décrocheur, le Chevalier Sombre, le Colosse et le Reptilien disposaient de références structurées. Leurs silhouettes restaient identifiables même dans l'ombre.",
+          "Pour Rose, le constat a été plus rude. Au début, elle ne disposait pas de planche multi-angles formelle, seulement de deux images fortes tirées du film (un visage en gros plan et une silhouette en pied). Dès qu'un angle de caméra ou un contre-jour cyan changeait, le modèle reprenait de la liberté sur ses proportions. Nous le notons franchement parce qu'une vraie planche évite des heures de prises refaites. Le détail complet est dans notre guide sur la [cohérence des personnages IA](/ai-character-consistency).",
+        ],
+      },
+      {
+        heading: "Jeter des prises fait partie du métier",
+        paragraphs: [
+          "On me demande souvent combien de temps il faut pour générer un épisode. Ce n'est pas la bonne question. Générer prend quelques secondes ou quelques minutes ; réaliser demande des arbitrages. Sur Lost Garden, une grande partie des plans générés finissent écartés parce qu'ils sortent de la palette, dérivent au bout de deux secondes, bougent le mauvais bras ou ressemblent à un bel extrait d'un autre film.",
+          "Deux règles simples évitent de s'épuiser. D'abord, ne jamais générer huit secondes quand le montage n'a besoin que de deux secondes et demie. Ensuite, noter la raison d'un rejet : si trois essais échouent pour le même défaut (par exemple un décor trop chargé qui mange la silhouette), on change le cadrage au lieu de relancer dix fois.",
+        ],
+      },
+      {
+        heading: "Passer de l'épisode 1 au webtoon vertical",
+        paragraphs: [
+          "Une fois l'épisode 1 monté, la minute d'ouverture a servi de banc d'essai pour notre moteur d'adaptation verticale (devenu [Frametoon](https://frametoon.com)). Reconstruire 0:00 à 1:04 oblige à repenser la mise en scène : un cadre 16:9 ne s'empile pas tel quel sur téléphone. Un grand plan de caverne devient un 9:16 vertigineux, un gros plan s'ouvre à l'horizontale et un fondu au noir de deux secondes se transforme en respiration de 900 pixels.",
+          "Comparer l'[épisode 1](/episode-1) et le [lecteur webtoon](/webtoon) montre concrètement comment un studio solo réutilise une même colonne vertébrale narrative sur plusieurs formats. Pour approfondir toute la méthode en français, le [catalogue des formations Frank Houbre](https://formations.frankhoubre.com/catalogue) détaille le flux de travail complet.",
+        ],
+      },
+      {
+        heading: "Ce que je changerais avant l'épisode 3",
+        paragraphs: [
+          "Préparer une planche multi-angles pour chaque personnage récurrent avant de verrouiller la moindre scène, y compris les rôles secondaires qui n'apparaissent que deux fois. Et garder des plans sobres : moins de mouvements de caméra démonstratifs, davantage de cadres fixes tenus par la lumière et le son. La tension immobile résiste mieux au montage, coûte moins cher en essais et colle davantage à la dark fantasy classique.",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "Combien de temps dure l'épisode 1 de Lost Garden ?",
+      answer:
+        "L'épisode 1 dure environ 17 minutes et a été mis en ligne gratuitement sur YouTube le 29 mai 2026. L'épisode 2 (Le Roi sous la Voûte) dure environ 21 minutes et est sorti le 15 septembre 2026.",
+    },
+    {
+      question: "Lost Garden a-t-il été réalisé par une équipe ou en solo ?",
+      answer:
+        "Il a été écrit, réalisé, généré, monté et finalisé par une seule personne, Frank Houbre, avec un flux assisté par IA où chaque plan et chaque coupe restent décidés à la main.",
+    },
+    {
+      question: "Quels outils servent à produire la série ?",
+      answer:
+        "Le scénario est rédigé dans ScreenWeaver, la génération d'images et de vidéos passe par plusieurs modèles réunis dans Imaginode, et l'adaptation en webtoon vertical repose sur Frametoon.",
+    },
+    {
+      question: "Faut-il beaucoup de mouvements de caméra sur chaque plan ?",
+      answer:
+        "Non. Des plans tenus, une parallaxe discrète, des silhouettes nettes et un travail sonore soigné installent souvent mieux l'ambiance que des mouvements brusques qui déforment la géométrie.",
+    },
+    {
+      question: "Où voir l'épisode 1 et lire l'ouverture en webtoon ?",
+      answer:
+        "L'épisode complet est visible gratuitement depuis la page Épisode 1 (via YouTube), et la séquence d'ouverture adaptée est lisible directement dans la rubrique Webtoon.",
+    },
+  ],
+  related: [
+    { label: "Regarder Lost Garden épisode 1", href: "/episode-1" },
+    { label: "Lire l'ouverture en webtoon", href: "/webtoon/ep1-opening" },
+    { label: "Comment faire un animé avec l'IA, étape par étape", href: "/how-to-make-ai-anime" },
+    { label: "Garder un personnage cohérent d'un plan à l'autre", href: "/ai-character-consistency" },
+    { label: "Modèles vidéo IA pour l'animé : 6 tests réels", href: "/ai-video-models-for-anime" },
+  ],
+};
+
+const aiVideoModelsForAnime: Guide = {
+  article: {
+    byline:
+      "Les classements changent toutes les trois semaines. Voici la grille de six tests concrets que nous utilisons pour vérifier si un modèle vidéo IA tient vraiment une scène d'animé.",
+    sections: [
+      {
+        paragraphs: [
+          "Tapez « meilleur modèle vidéo IA pour animé » et vous tombez sur dix articles illustrés par les trois mêmes démos : une rue au néon, un visage sous des fleurs de cerisier, un coup d'épée au ralenti. Aucun de ces extraits ne dit si le modèle survivra à vingt plans consécutifs dans une caverne sombre.",
+          "Les moteurs évoluent plus vite que les articles. Plutôt qu'un palmarès périmé le mois prochain, ce guide rassemble le protocole de test que nous rejouons sur chaque nouveau modèle dans [Imaginode](https://imaginode.ai) avant de l'intégrer à une vraie scène de Lost Garden.",
+        ],
+      },
+      {
+        heading: "1. Stabilité du trait et des aplats d'une image à l'autre",
+        paragraphs: [
+          "La majorité des modèles vidéo restent entraînés pour la prise de vue réelle. Donnez-leur une image clé d'animé et observez les contours noirs entre la 12e et la 48e image. Les moteurs faibles font frémir le trait, déplacent les ombres au hasard ou glissent vers un rendu 3D plastique.",
+          "Test : un plan poitrine calme avec une respiration et un léger mouvement de cheveux. Si l'encrage reste propre et si la frontière des ombres ne rampe pas, le modèle passe l'étape.",
+        ],
+      },
+      {
+        heading: "2. Travelling avant lent sans fondre le décor",
+        paragraphs: [
+          "L'animé dramatique vit sur la pression calme : une avancée lente vers une porte, un chevalier immobile dans la brume, une ruine qui prend du volume. Les modèles trop fragiles transforment les colonnes en matière molle dès que la parallaxe bouge.",
+          "Test : une image clé avec des lignes droites d'architecture (arches, marches, plaques d'armure) et une poussée lente vers l'avant. Écartez tout moteur qui tord les verticales ou invente des arches derrière le sujet.",
+        ],
+      },
+      {
+        heading: "3. Tenue des visages en plan large",
+        paragraphs: [
+          "Produire un beau portrait quand la tête remplit la moitié du cadre est devenu facile. Un épisode a besoin de plans larges où le personnage n'occupe que dix à quinze pour cent de l'écran. C'est là que les yeux fusionnent, que les heaumes perdent leur symétrie et que les silhouettes se brouillent.",
+          "Test : placez votre personnage en pied dans un décor large et demandez-lui cinq pas. Regardez à 100 % sur écran, pas sur miniature téléphone. Un bon modèle préserve le ratio tête/corps et une lecture claire du visage pendant la marche.",
+        ],
+      },
+      {
+        heading: "4. Lisibilité des silhouettes dans les scènes sombres",
+        paragraphs: [
+          "Les clips promotionnels adorent le plein soleil parce que la lumière forte cache les défauts de compression. La dark fantasy vit dans l'ombre, le contre-jour, la brume cyan et la roche mouillée. Certains modèles écrasent les noirs en taches qui bouillent ou délavent tout en gris dès la première seconde.",
+          "Test : une image clé sombre avec une seule lumière de contour. Vérifiez le dégradé entre haute lumière et ombre. Si du grain instable envahit la zone sombre, l'étalonnage deviendra un cauchemar.",
+        ],
+      },
+      {
+        heading: "5. Prévisibilité du mouvement plutôt que spectacle",
+        paragraphs: [
+          "Un réalisateur n'a pas besoin d'un accident génial de temps en temps. Il lui faut un outil qui exécute un ordre simple : tourner la tête à gauche, tenir une seconde, avancer d'un pas, s'arrêter. Les moteurs qui ajoutent des étincelles ou des coups de fouet de caméra non demandés plaisent en boucle sociale mais ruinent un montage.",
+          "Donnez la même consigne sobre à deux modèles. Celui qui réussit le petit geste et s'arrête où prévu bat celui qui improvise une bande-annonce.",
+        ],
+      },
+      {
+        heading: "6. Coût réel par seconde gardée (rejets inclus)",
+        paragraphs: [
+          "Une grille tarifaire cache toujours le vrai coût d'un plan. Un modèle bon marché qui demande huit essais coûte plus cher en crédits et en heures qu'un moteur plus onéreux qui livre le bon cadre dès la deuxième prise.",
+          "Suivez un indicateur simple sur une scène : le nombre de secondes gardées au montage divisé par le nombre de générations lancées. Ce chiffre pèse plus lourd que n'importe quelle démo marketing.",
+        ],
+        callouts: [
+          "Ne comparez jamais deux modèles au prix affiché par clip. Comparez-les au coût total en crédits et en temps pour obtenir un plan réellement montable.",
+        ],
+      },
+      {
+        heading: "Pourquoi nous combinons plusieurs modèles sur un épisode",
+        paragraphs: [
+          "Aucun modèle vidéo ne maîtrise en même temps les grands cadres atmosphériques, les micro-expressions calmes, les silhouettes d'action rapide et le dialogue. S'enfermer dans un seul moteur oblige à subir son point faible sur toute la durée du récit.",
+          "Sur Lost Garden, l'image clé fixe d'abord le style d'après la bible et les planches personnages. Le plan part ensuite sur le moteur vidéo le plus fiable pour ce mouvement précis dans [Imaginode](https://imaginode.ai), avant d'être unifié au montage par le rythme, le son et l'étalonnage. Pour structurer cette approche en production, retrouvez notre [guide complet animé IA](/how-to-make-ai-anime), nos [notes de production](/process) et les [formations Studio Frank Houbre](https://formations.frankhoubre.com/catalogue).",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "Existe-t-il un seul meilleur modèle vidéo IA pour l'animé ?",
+      answer:
+        "Non. Un moteur est souvent meilleur sur les émotions discrètes pendant qu'un autre tient mieux la parallaxe architecturale ou le mouvement rapide. Combiner deux ou trois forces donne une série plus régulière.",
+    },
+    {
+      question: "Pourquoi mes plans d'animé deviennent-ils 3D ou plastiques à l'animation ?",
+      answer:
+        "La plupart des moteurs vidéo généralistes tirent vers un éclairage photo lorsqu'ils reconstruisent la profondeur. Des références nettes, des ombres franches et des plans courts limitent fortement cette dérive.",
+    },
+    {
+      question: "Vaut-il mieux générer des plans longs de 10 s ou courts de 3 à 5 s ?",
+      answer:
+        "Les plans courts l'emportent presque toujours. Les générations longues dérivent sur le dessin du personnage et brûlent des crédits sur des secondes coupées au montage.",
+    },
+    {
+      question: "Quel jeu de test garder pour comparer un nouveau modèle ?",
+      answer:
+        "Conservez trois images clés fixes issues de votre propre projet : un gros plan pour le trait, un plan large architectural en poussée lente et une silhouette sombre en contre-jour.",
+    },
+    {
+      question: "Comment garder une unité visuelle en mélangeant plusieurs modèles ?",
+      answer:
+        "Verrouillez toutes les images clés sur la même bible avant d'animer, puis unifiez température de couleur, niveau des noirs, grain et ambiance sonore au montage.",
+    },
+  ],
+  related: [
+    { label: "Making-of de Lost Garden épisode 1", href: "/making-of-lost-garden-episode-1" },
+    { label: "Comment faire un animé avec l'IA, étape par étape", href: "/how-to-make-ai-anime" },
+    { label: "Garder un personnage cohérent d'un plan à l'autre", href: "/ai-character-consistency" },
+    { label: "Le top 6 des animés créés par IA", href: "/best-ai-anime" },
+    { label: "Notes de production de Lost Garden", href: "/process" },
+  ],
+};
+
 export const guidesFr: Record<GuideSlug, Guide> = {
   "/how-to-make-ai-anime": howToMakeAiAnime,
   "/ai-character-consistency": characterConsistency,
   "/is-ai-anime-real-anime": isAiAnimeRealAnime,
   "/ai-anime-vs-traditional-animation": aiVsTraditional,
   "/public-domain-fantasy-ai-anime": publicDomainFantasy,
+  "/making-of-lost-garden-episode-1": makingOfEpisode1,
+  "/ai-video-models-for-anime": aiVideoModelsForAnime,
 };

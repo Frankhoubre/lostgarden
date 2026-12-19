@@ -77,6 +77,14 @@
     "webtoon": {
       "title": "Lost Garden 웹툰: 다크 판타지 시리즈를 세로 스크롤로",
       "description": "Lost Garden을 세로 스크롤 웹툰으로 각색했습니다. 1화 전체를 컷 단위로, 스토리보드와 각색 엔진과 함께 감상하세요."
+    },
+    "makingOfEpisode1": {
+      "title": "Lost Garden 1화 메이킹: 1인 AI 애니메이션 제작기",
+      "description": "17분 분량 AI 협업 애니메이션을 혼자 완성한 과정. 각본, 세계관 바이블, 폐기된 컷, 사운드 디자인, 웹툰 각색까지 솔직하게 정리했습니다."
+    },
+    "aiVideoModelsForAnime": {
+      "title": "애니메이션용 AI 영상 모델: 6가지 실전 테스트 기준",
+      "description": "잠깐 유행하는 순위 대신 실제 제작 기준으로 평가합니다. 선 안정성, 원경 얼굴, 어두운 장면, 움직임 제어, 폐기 비용까지 확인하는 6가지 테스트."
     }
   },
   "episode": {
@@ -407,6 +415,28 @@
         "AI 애니메이션 원작",
         "윌리엄 모리스",
         "AI 애니메이션 세계관",
+        "Lost Garden"
+      ]
+    },
+    "makingOfEpisode1": {
+      "headline": "Lost Garden 1화 메이킹: 1인 제작 현장의 기록",
+      "keywords": [
+        "AI 애니메이션 메이킹",
+        "Lost Garden 1화",
+        "1인 애니메이션 제작",
+        "AI 애니 파이프라인",
+        "ScreenWeaver",
+        "Imaginode"
+      ]
+    },
+    "aiVideoModelsForAnime": {
+      "headline": "애니메이션용 AI 영상 모델: 실제로 중요한 6가지 테스트",
+      "keywords": [
+        "AI 영상 모델 애니메이션",
+        "AI 애니 모델 비교",
+        "AI 애니메이션 도구",
+        "캐릭터 일관성",
+        "Imaginode",
         "Lost Garden"
       ]
     }

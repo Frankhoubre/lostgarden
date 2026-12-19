@@ -38,6 +38,8 @@ export const INDEXABLE_PATH_SUFFIXES = [
   "/is-ai-anime-real-anime",
   "/ai-anime-vs-traditional-animation",
   "/public-domain-fantasy-ai-anime",
+  "/making-of-lost-garden-episode-1",
+  "/ai-video-models-for-anime",
   "/press",
   "/stickers",
   "/game",
@@ -79,6 +81,8 @@ const SITEMAP_HINTS: Record<
   "/is-ai-anime-real-anime": { changeFrequency: "monthly", priority: 0.8 },
   "/ai-anime-vs-traditional-animation": { changeFrequency: "monthly", priority: 0.7 },
   "/public-domain-fantasy-ai-anime": { changeFrequency: "monthly", priority: 0.7 },
+  "/making-of-lost-garden-episode-1": { changeFrequency: "monthly", priority: 0.8 },
+  "/ai-video-models-for-anime": { changeFrequency: "monthly", priority: 0.8 },
   "/legal-notice": { changeFrequency: "yearly", priority: 0.2 },
   "/privacy-policy": { changeFrequency: "yearly", priority: 0.2 },
 };
@@ -303,6 +307,28 @@ export function webPageJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    name,
+    description,
+    url: absoluteUrl(path),
+    isPartOf: { "@id": `${SITE.url}/#website` },
+    inLanguage: schemaLanguages[locale],
+  };
+}
+
+export function collectionPageJsonLd({
+  locale,
+  name,
+  description,
+  path,
+}: {
+  locale: Locale;
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
     name,
     description,
     url: absoluteUrl(path),
@@ -538,12 +564,14 @@ const PAGE_LAST_MODIFIED: Record<IndexablePathSuffix, string> = {
   "/vision": "2026-11-16",
   "/process": "2026-11-16",
   "/best-ai-anime": "2026-09-04",
-  "/blog": "2026-11-16",
+  "/blog": "2026-12-19",
   "/how-to-make-ai-anime": "2026-09-04",
   "/ai-character-consistency": "2026-09-04",
   "/is-ai-anime-real-anime": "2026-09-04",
   "/ai-anime-vs-traditional-animation": "2026-09-04",
   "/public-domain-fantasy-ai-anime": "2026-12-15",
+  "/making-of-lost-garden-episode-1": "2026-12-19",
+  "/ai-video-models-for-anime": "2026-12-19",
   "/legal-notice": "2026-09-24",
   "/privacy-policy": "2026-09-29",
 };

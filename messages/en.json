@@ -77,6 +77,14 @@
     "webtoon": {
       "title": "Lost Garden Webtoon: Read the Dark Fantasy Series Online",
       "description": "Lost Garden adapted as a vertical webtoon: read Episode 1 panel by panel, with the storyboard and the adaptation engine behind it."
+    },
+    "makingOfEpisode1": {
+      "title": "Making of Lost Garden Episode 1: Solo AI Anime Pipeline",
+      "description": "Inside the solo production of a 17-minute AI-assisted anime episode: script, world bible, discarded takes, sound design, and webtoon adaptation."
+    },
+    "aiVideoModelsForAnime": {
+      "title": "AI Video Models for Anime: 6 Real Production Tests",
+      "description": "Skip benchmark hype. Six practical tests to judge any AI video model for anime: line stability, wide-shot faces, dark scenes, motion, and reject cost."
     }
   },
   "episode": {
@@ -410,6 +418,28 @@
         "AI anime adaptation",
         "William Morris fantasy",
         "AI anime world bible",
+        "Lost Garden"
+      ]
+    },
+    "makingOfEpisode1": {
+      "headline": "Making of Lost Garden Episode 1: notes from a solo production",
+      "keywords": [
+        "making of AI anime",
+        "Lost Garden Episode 1",
+        "solo anime production",
+        "AI anime pipeline",
+        "ScreenWeaver",
+        "Imaginode"
+      ]
+    },
+    "aiVideoModelsForAnime": {
+      "headline": "AI video models for anime: six tests that actually matter",
+      "keywords": [
+        "AI video models for anime",
+        "AI animation tools",
+        "best AI video model anime",
+        "AI anime consistency",
+        "Imaginode",
         "Lost Garden"
       ]
     }

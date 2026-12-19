@@ -77,6 +77,14 @@
     "webtoon": {
       "title": "Lost Garden ウェブトゥーン：ダークファンタジーを縦読みで",
       "description": "Lost Garden を縦読みウェブトゥーンに翻案。第1話をコマごとに、絵コンテと翻案エンジンとともにオンラインで楽しめます。"
+    },
+    "makingOfEpisode1": {
+      "title": "Lost Garden第1話メイキング：1人AIアニメ制作の記録",
+      "description": "17分のAI支援アニメを1人で完成させた制作の裏側。脚本、世界観バイブル、ボツカット、音響設計、縦読みウェブトゥーン化までを具体的に解説。"
+    },
+    "aiVideoModelsForAnime": {
+      "title": "アニメ向けAI動画モデルの見極め方：6つの実戦テスト",
+      "description": "流行のランキングではなく制作現場の基準で選ぶ。線の安定、引きの顔、暗所シルエット、動きの予測性、ボツ込みのコストを確認する6つのテスト。"
     }
   },
   "episode": {
@@ -408,6 +416,28 @@
         "AIアニメ 原作",
         "ウィリアム・モリス",
         "AIアニメ 世界観",
+        "Lost Garden"
+      ]
+    },
+    "makingOfEpisode1": {
+      "headline": "Lost Garden第1話メイキング：1人制作の現場ノート",
+      "keywords": [
+        "AIアニメ メイキング",
+        "Lost Garden 第1話",
+        "個人制作 アニメ",
+        "AIアニメ 制作工程",
+        "ScreenWeaver",
+        "Imaginode"
+      ]
+    },
+    "aiVideoModelsForAnime": {
+      "headline": "アニメ向けAI動画モデル：制作で本当に見るべき6つのテスト",
+      "keywords": [
+        "AI動画モデル アニメ",
+        "生成AI アニメ 比較",
+        "AIアニメーション ツール",
+        "キャラクター一貫性",
+        "Imaginode",
         "Lost Garden"
       ]
     }

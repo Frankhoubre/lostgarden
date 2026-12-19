@@ -11,12 +11,14 @@ import {
   absoluteUrl,
   breadcrumbJsonLd,
   buildPageMetadata,
+  collectionPageJsonLd,
   itemListJsonLd,
-  webPageJsonLd,
 } from "@/lib/seo";
 
 /** Editorial pages listed on the blog index, newest intent first. */
 const ARTICLES = [
+  { path: "/making-of-lost-garden-episode-1", meta: "makingOfEpisode1" },
+  { path: "/ai-video-models-for-anime", meta: "aiVideoModelsForAnime" },
   { path: "/best-ai-anime", meta: "bestAiAnime" },
   { path: "/how-to-make-ai-anime", meta: "howToMakeAiAnime" },
   { path: "/ai-character-consistency", meta: "aiCharacterConsistency" },
@@ -76,7 +78,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         ])}
       />
       <JsonLd
-        data={webPageJsonLd({
+        data={collectionPageJsonLd({
           locale,
           name: dict.blog.headline,
           description: dict.meta.blog.description,

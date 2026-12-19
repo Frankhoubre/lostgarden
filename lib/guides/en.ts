@@ -461,10 +461,207 @@ const publicDomainFantasy: Guide = {
   ],
 };
 
+export const makingOfEpisode1: Guide = {
+  article: {
+    byline:
+      "Production notes from making Episode One of Lost Garden (17 minutes, released 29 May 2026) alone. No cherry-picked demo reels, only the decisions that got the episode across the finish line.",
+    sections: [
+      {
+        paragraphs: [
+          "Most behind-the-scenes posts about AI video show a single polished shot next to a prompt box. That teaches almost nothing about finishing seventeen minutes of coherent storytelling where the same hollow knight and the same child have to carry a cavern, a silence, and an ending.",
+          "Episode One of Lost Garden took one person from blank page to YouTube upload on 29 May 2026, followed by Episode Two (The King Beneath the Vault, about 21 minutes) on 15 September 2026. Together the series sits near 38 minutes of finished dark fantasy. Here is what actually happened inside the first episode.",
+        ],
+      },
+      {
+        heading: "Why the first minute tells the whole story",
+        paragraphs: [
+          "If you look at the opening minute of Episode One (from 0:00 to 1:04, which we later mapped panel by panel for the [vertical webtoon](/webtoon/ep1-opening)), there are twenty-two shots and only one spoken line: \"Find me.\" at 17.9 seconds.",
+          "That restraint was deliberate. Generative video models still struggle most with long spoken exchanges where lip sync, eye line, and emotional timing all have to land together. Writing an atmospheric opening built on cuts, stillness, wet stone, and a single voice beat meant the episode leaned into what animation does best anyway: visual tension before exposition.",
+        ],
+        callouts: [
+          "In the first 64 seconds of Episode One: 22 shots, two deliberate fades to black, one sharp metallic sound cue (\"KLANG\"), and a single line of dialogue.",
+        ],
+      },
+      {
+        heading: "The real toolchain from screenplay to final cut",
+        paragraphs: [
+          "Nothing starts in an image generator. The screenplay lives in [ScreenWeaver](https://screenweaver.ai), where scenes, beats, and character intentions stay readable without prompts cluttering the page. Before generating a shot, the world bible fixes the underground rules: blue forests, cyan mist, damp stone, and zero natural sunlight.",
+          "Image and video generation run inside [Imaginode](https://imaginode.ai). Having multiple models behind one canvas matters less for novelty than for rescue work: when one video model warps a cape or forgets a helmet slit during a slow push-in, you can re-run the exact same keyframe through another model without rebuilding the scene context.",
+          "After generation, editing and sound design carry the film. Cutting early hides drift. Sound effects (armor joints, footsteps on wet rock, cavern depth) convince the ear that the space has weight even when a frame is held briefly.",
+        ],
+      },
+      {
+        heading: "What went wrong with character consistency",
+        paragraphs: [
+          "The Knights had dedicated model sheets from the start: Lanterne (Sol), Serrure, Bourdon, Barrik, the Vault King, the Unhooker, the Dark Knight, the Colossus, and the Reptilian all had structured turnarounds and armor notes. That kept silhouettes unmistakable across dark lighting.",
+          "Rose was a harder lesson. Early in the project she did not have a formal turnaround sheet, only two strong film stills (a close-up face and a full-body view). Every time she moved into a new camera angle or strong cyan rim light, the model had more freedom to invent subtle changes in her proportions. We documented that mistake openly because a real turnaround sheet saves hours of retries down the line. The full breakdown lives in our guide on [AI character consistency](/ai-character-consistency).",
+        ],
+      },
+      {
+        heading: "Discarding takes is the actual job",
+        paragraphs: [
+          "People often ask how fast an episode gets generated. That is the wrong question. Generation takes seconds or minutes per attempt; directing takes decisions. On Lost Garden, a large share of generated shots end up on the cutting room floor because they break the palette, drift after two seconds, move the wrong limb, or look like a prettier image from a completely different anime.",
+          "Two practical rules kept the schedule sane. First, never generate an eight-second clip when the cut only needs two and a half seconds. Second, write down why you reject a take. If three consecutive attempts fail for the same reason (for example, a cluttered background distracting from the knight's silhouette), rewrite the framing instead of rolling the dice a tenth time.",
+        ],
+      },
+      {
+        heading: "Adapting Episode One into a vertical webtoon",
+        paragraphs: [
+          "Once Episode One was edited, the opening minute became the test bed for our vertical webtoon engine (later spun into [Frametoon](https://frametoon.com)). Rebuilding 0:00 to 1:04 forced another editing pass: horizontal 16:9 framing does not simply stack on a phone. Wide cavern establishing shots convert to tall 9:16 drops, close-ups widen into horizontal punches, and a two-second fade to black becomes a 900-pixel scroll gutter.",
+          "Seeing the opening side by side in [Episode One](/episode-1) and in the [webtoon reader](/webtoon) is probably the clearest look at how a solo studio reuses one narrative spine across formats without turning it into filler.",
+        ],
+      },
+      {
+        heading: "What I would change before Episode Three",
+        paragraphs: [
+          "First, build turnaround sheets for every recurring character before locking a single scene, even secondary ones who only appear in two shots. Second, keep shot lists lean: fewer sweeping camera moves, more intentional static frames with strong foreground staging and sound. Static tension survives compression, saves generation cost, and feels closer to classic dark fantasy anime than constant restless drifting.",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "How long is Lost Garden Episode One?",
+      answer:
+        "Episode One runs about 17 minutes and premiered free on YouTube on 29 May 2026. Episode Two (The King Beneath the Vault) runs about 21 minutes and premiered on 15 September 2026.",
+    },
+    {
+      question: "Was Lost Garden made by a team or one person?",
+      answer:
+        "It was written, directed, generated, edited, and finished by one creator, Frank Houbre, working with an AI-assisted production pipeline where human direction controls every shot and cut.",
+    },
+    {
+      question: "Which software tools are behind the episode?",
+      answer:
+        "The screenplay is written in ScreenWeaver, image and video generation run across multiple models inside Imaginode, and the vertical webtoon adaptation workflow is powered by Frametoon.",
+    },
+    {
+      question: "Do all shots need heavy camera movement?",
+      answer:
+        "No. Held frames, restrained parallax, strong silhouettes, and layered cavern audio often sell atmosphere better than aggressive AI camera pans, which tend to warp geometry.",
+    },
+    {
+      question: "Where can I watch Episode One and read the opening webtoon?",
+      answer:
+        "You can watch the full episode on the Episode One page of this site (free via YouTube) and scroll through the adapted opening sequence in the Webtoon section.",
+    },
+  ],
+  related: [
+    { label: "Watch Lost Garden Episode 1", href: "/episode-1" },
+    { label: "Read the Episode 1 webtoon opening", href: "/webtoon/ep1-opening" },
+    { label: "How to make an AI anime, step by step", href: "/how-to-make-ai-anime" },
+    { label: "Keeping a character consistent across shots", href: "/ai-character-consistency" },
+    { label: "AI video models for anime: 6 real tests", href: "/ai-video-models-for-anime" },
+  ],
+};
+
+export const aiVideoModelsForAnime: Guide = {
+  article: {
+    byline:
+      "Leaderboard rankings expire every three weeks. Here is the six-test evaluation sheet we use when judging whether an AI video model can actually hold a scene in an anime episode.",
+    sections: [
+      {
+        paragraphs: [
+          "Search for the best AI video model for anime and you get ten articles praising the same three demos: a neon street, a girl turning her head in cherry blossoms, and a sword slash in slow motion. None of those clips tell you whether a model can survive twenty consecutive shots in a dark underground cavern.",
+          "Models change faster than articles do. Rather than publishing a perishable tier list that goes stale next month, this guide shares the repeatable stress-test we run on any new video model inside [Imaginode](https://imaginode.ai) before letting it touch a real scene of Lost Garden.",
+        ],
+      },
+      {
+        heading: "1. Line-art and cel-shading stability across frames",
+        paragraphs: [
+          "Most video models are still tuned toward photorealistic camera footage. Put an anime keyframe in and watch the dark ink outlines carefully between frame 12 and frame 48. Weak models boil lines into noisy shimmer, thicken shadows randomly, or drift halfway toward 3D CGI plastic.",
+          "Test shot: a medium close-up with gentle breathing and hair movement only. If the contour lines stay crisp and the shadow boundary stays locked without crawling, the model passes step one.",
+        ],
+      },
+      {
+        heading: "2. Slow push-in without background melting",
+        paragraphs: [
+          "Dramatic anime runs on quiet camera pressure: a slow dolly toward a doorway, a knight standing beneath mist, a ruined pillar revealing depth. Cheap motion models turn distant stone columns into liquid geometry as soon as parallax shifts.",
+          "Test shot: a locked static keyframe with architectural lines (arches, stair edges, armor plates) and a subtle forward push. Reject any model that bends straight edges or invents random extra arches behind the foreground subject.",
+        ],
+      },
+      {
+        heading: "3. Wide-shot face collapse",
+        paragraphs: [
+          "Anyone can generate a clean portrait when the face fills half the frame. Narrative episodes need wide shots where characters occupy ten to fifteen percent of the screen. That is where eyes fuse together, helmets lose symmetry, and silhouettes soften into mud.",
+          "Test shot: place your character full-body in a wide environment and prompt them to walk five steps. Watch at 100% zoom, not on a phone preview. A model worth paying for keeps the head-to-body ratio and basic eye-nose placement readable throughout the walk.",
+        ],
+      },
+      {
+        heading: "4. Dark-scene silhouette retention",
+        paragraphs: [
+          "Demo clips love midday sunlight because bright exposure hides compression artifacts. Dark fantasy lives in shadows, rim lights, cyan fog, and wet stone. Some video models crush dark gradients into flickering blotches or wash out blacks to flat gray within a second.",
+          "Test shot: run a low-key night keyframe with one strong edge light. Check the transition from highlight to shadow on a calibrated display. If banding or boiling grain floods the dark half of the frame, you will waste hours fixing it in grading.",
+        ],
+      },
+      {
+        heading: "5. Motion predictability versus spectacle",
+        paragraphs: [
+          "A director does not need a model that occasionally produces a jaw-dropping accident. You need a model that obeys a small instruction: look left, hold for one beat, step forward, stop. Flashy models that add unasked-for flips, sparks, and camera whips look exciting on social feeds and useless in an edit.",
+          "Give the exact same boring prompt to two models. The one that executes the small gesture cleanly and stops where you asked beats the one that improvises a trailer shot.",
+        ],
+      },
+      {
+        heading: "6. Cost per usable second (including rejects)",
+        paragraphs: [
+          "Credit tables rarely show the real cost of a finished shot. A model priced low per generation that requires eight retries costs more in both money and evening hours than a pricier model that nails the framing on attempt two.",
+          "Track one simple ratio during a scene: usable seconds kept in the timeline divided by total generations spent. That single number tells you more than any marketing benchmark.",
+        ],
+        callouts: [
+          "Never compare models by sticker price per clip. Compare them by total credits and minutes spent to land one shot you actually keep in the edit.",
+        ],
+      },
+      {
+        heading: "Why we mix models on one episode",
+        paragraphs: [
+          "No single video model excels at wide atmospheric holds, subtle facial emotion, fast action silhouettes, and dialogue framing at the same time. Treating production as a single-model commitment forces you to fight the weakest part of that tool on every scene.",
+          "On Lost Garden, the keyframe sets the look first, locked to the world bible and character sheets. Then the shot moves to whichever video engine handles that exact camera move best inside [Imaginode](https://imaginode.ai), and finally everything gets unified in the edit with consistent pacing, sound, and color grading. You can read the whole sequence in [how to make an AI anime](/how-to-make-ai-anime) and inspect our [production process](/process).",
+        ],
+      },
+    ],
+  },
+  faq: [
+    {
+      question: "Is there one single best AI video model for anime right now?",
+      answer:
+        "No. One model usually handles subtle facial acting cleanly while another holds wide architectural parallax or fast movement better. Mixing two or three strengths per episode produces steadier results than locking into one tool.",
+    },
+    {
+      question: "Why do my anime shots look 3D or glossy after image-to-video?",
+      answer:
+        "Most general video models default toward photographic lighting when they guess depth between frames. Stronger reference frames, flat shadow cues, and shorter clip lengths reduce that plastic drift.",
+    },
+    {
+      question: "Should I generate long 10-second clips or short 3 to 5-second beats?",
+      answer:
+        "Short beats almost always win. Longer generations drift in character design and waste credits on seconds you will cut out in editing anyway.",
+    },
+    {
+      question: "What test frame should I use when evaluating a new model?",
+      answer:
+        "Save a three-shot benchmark pack from your own project: one close-up for line stability, one wide architectural push-in, and one low-key dark silhouette shot. Run every new model on those exact same frames.",
+    },
+    {
+      question: "How do I keep different video models looking like one series?",
+      answer:
+        "Lock your keyframes to one shared world bible first, then unify color temperature, contrast floor, grain, and sound ambience inside your editing software after generating the clips.",
+    },
+  ],
+  related: [
+    { label: "Making of Lost Garden Episode 1", href: "/making-of-lost-garden-episode-1" },
+    { label: "How to make an AI anime, step by step", href: "/how-to-make-ai-anime" },
+    { label: "Keeping a character consistent across shots", href: "/ai-character-consistency" },
+    { label: "The 6 best AI anime, ranked", href: "/best-ai-anime" },
+    { label: "Lost Garden production notes", href: "/process" },
+  ],
+};
+
 export const guidesEn: Record<GuideSlug, Guide> = {
   "/how-to-make-ai-anime": howToMakeAiAnime,
   "/ai-character-consistency": characterConsistency,
   "/is-ai-anime-real-anime": isAiAnimeRealAnime,
   "/ai-anime-vs-traditional-animation": aiVsTraditional,
   "/public-domain-fantasy-ai-anime": publicDomainFantasy,
+  "/making-of-lost-garden-episode-1": makingOfEpisode1,
+  "/ai-video-models-for-anime": aiVideoModelsForAnime,
 };

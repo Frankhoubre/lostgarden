@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import type { User } from "firebase/auth";
 import { useLocale } from "@/components/providers/LocaleProvider";
@@ -9,34 +9,45 @@ import { localePath } from "@/lib/i18n/navigation";
 
 const JOINED_STORAGE_KEY = "lostgarden-joined-notice";
 
+function subscribeNoop() {
+  return () => {};
+}
+
+function readJoinedStorage() {
+  try {
+    return window.sessionStorage.getItem(JOINED_STORAGE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 type ExperienceJoinedNoticeProps = {
   user: User;
 };
 
 export function ExperienceJoinedNotice({ user: _user }: ExperienceJoinedNoticeProps) {
+  void _user;
   const searchParams = useSearchParams();
   const { locale, dict } = useLocale();
-  const [visible, setVisible] = useState(false);
+  const joinedParam = searchParams.get("joined") === "1";
+  const storedJoined = useSyncExternalStore(subscribeNoop, readJoinedStorage, () => false);
+  const [dismissed, setDismissed] = useState(false);
   const experiencePath = localePath(locale, "/experience");
 
   useEffect(() => {
-    if (searchParams.get("joined") === "1") {
-      setVisible(true);
+    if (joinedParam) {
       sessionStorage.setItem(JOINED_STORAGE_KEY, "1");
       window.history.replaceState(null, "", experiencePath);
-      return;
     }
-    if (sessionStorage.getItem(JOINED_STORAGE_KEY) === "1") {
-      setVisible(true);
-    }
-  }, [searchParams, experiencePath]);
+  }, [joinedParam, experiencePath]);
 
+  const visible = !dismissed && (joinedParam || storedJoined);
   if (!visible) return null;
 
   const { postSignup } = dict.experience;
 
   function dismiss() {
-    setVisible(false);
+    setDismissed(true);
     sessionStorage.removeItem(JOINED_STORAGE_KEY);
   }
 

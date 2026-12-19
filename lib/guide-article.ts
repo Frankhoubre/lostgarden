@@ -16,4 +16,6 @@ export type GuideSlug =
   | "/ai-character-consistency"
   | "/is-ai-anime-real-anime"
   | "/ai-anime-vs-traditional-animation"
-  | "/public-domain-fantasy-ai-anime";
+  | "/public-domain-fantasy-ai-anime"
+  | "/making-of-lost-garden-episode-1"
+  | "/ai-video-models-for-anime";

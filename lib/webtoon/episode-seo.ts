@@ -86,11 +86,16 @@ export function episodeNumber(dict: Dictionary, episode: number): string {
   return fill(dict.webtoon.episodeNumber, { n: episode });
 }
 
-/** "Lost Garden · Épisode 1 · The Awakening of the Lantern Knight | Webtoon". */
+/** Keeps chapter page titles concise (<= 60 chars when possible). */
 export function episodeTitle(dict: Dictionary, episode: EpisodeSummary): string {
-  // A project titled only "Lost Garden · Épisode 2" already says it all.
-  if (episode.title.includes(episode.series)) return `${episode.title} | ${dict.webtoon.headline}`;
-  return `${episode.series} · ${episodeNumber(dict, episode.episode)} · ${episode.title} | ${dict.webtoon.headline}`;
+  const full = episode.title.includes(episode.series)
+    ? `${episode.title} | ${dict.webtoon.headline}`
+    : `${episode.series} · ${episodeNumber(dict, episode.episode)} · ${episode.title} | ${dict.webtoon.headline}`;
+  if (full.length <= 60) return full;
+  const compact = `${episode.title} | ${dict.webtoon.headline}`;
+  if (compact.length <= 60) return compact;
+  const epCompact = `${episodeNumber(dict, episode.episode)}: ${episode.title}`;
+  return epCompact.length <= 60 ? epCompact : `${episode.title.slice(0, 59).trimEnd()}…`;
 }
 
 /** The visible intro of the episode page, also its meta description. */
