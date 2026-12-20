@@ -4,17 +4,15 @@ Dossiers de soumission prêts à coller. Chaque section reprend les champs réel
 
 Je ne peux pas créer les comptes ni envoyer les formulaires à ta place : ce sont des inscriptions et des publications en ton nom. Tout le reste est fait ici, il te reste le copier-coller et le bouton d'envoi.
 
-## État des lieux, revérifié le 19 décembre 2026
-
-Trois fiches existent et ont déjà l'épisode 2, une est toujours en file d'attente, deux bases sont fermées par principe aux productions françaises, et deux grandes bases ouvertes n'ont pas encore de fiche.
+## État des lieux, revérifié le 20 décembre 2026
 
 | Base | État | Identifiant | Ce qu'il reste à faire |
 |---|---|---|---|
-| IMDb | Existe, 2 épisodes en ligne | `tt43459291` (Ep 1 `tt43459679`, Ep 2 `tt46043260`) | Ajouter les genres (`Fantasy`, `Adventure`, `Drama`) et les synopsis d'épisodes |
-| TMDB | Existe, synopsis EN + 2 épisodes en ligne | `325287` | Ajouter le lien YouTube, vidéo/bande-annonce et backdrops (score actuel 59) |
-| Wikidata | Existe, `P1113 = 2` + Ep 1 (`Q141488086`) & Ep 2 (`Q141488087`) | `Q140266760` | Ajouter la chaîne YouTube officielle et les futurs identifiants croisés |
+| IMDb | **Validé (20/12/2026)** : genres, liens TheTVDB/FilmFreeway & synopsis Ep 1/Ep 2 en ligne. Autres films **validés** : *VOIDBORN* (`tt39131154`), *Ronces* (`tt53736691`), *The Seam* (`tt53736710`). *OUT OF FRAME* soumis (`#261220-124427-703000`, `16/12/2026`). | `tt43459291` (Ep 1 `tt43459679`, Ep 2 `tt46043260`) | Récupérer le `tt...` d'*OUT OF FRAME* dès validation |
+| TMDB | À jour (19/12/2026) : synopsis EN, 2 épisodes, 4 genres, IMDb, Wikidata & TheTVDB `486592` | `325287` | Ajouter un backdrop / bande-annonce si souhaité (épisodes complets interdits en Videos) |
+| Wikidata | À jour (19/12/2026) : `P1113 = 2`, Ep 1 & 2, IMDb, TMDB, TheTVDB (`P4835`), YouTube (`P11245`), IG (`P2003`), TikTok (`P7085`) | `Q140266760` | Ajouter d'autres bases quand créées (ANN / SensCritique) |
 | Anime News Network | Soumise le 4 septembre 2026 | | Toujours dans la file publique (1 136 titres en attente au 19/12/2026) |
-| TheTVDB | Créée le 19 décembre 2026, S01E01 (`12143125`) & S01E02 (`12143126`) + FR | `486592` (`https://thetvdb.com/series/lost-garden`) | Ajouter affiche/bannière si souhaité |
+| TheTVDB | Supprimée par modération (20/12/2026, `REF-3005113` : « Web Series minimum requirements have not been met »). Retirée du `sameAs`. | | Seuls *The Seam* (`378141`) et *OUT OF FRAME* (`378142`) sont approuvés sur TheTVDB |
 | SensCritique | Absente | | À créer via le Wiki (connexion requise) |
 | Trakt | Vérification Cloudflare (`403`) | | À ouvrir manuellement pour récupérer l'URL importée depuis TMDB `325287` |
 | AniList | Inéligible | | Ne pas soumettre |

@@ -15,7 +15,6 @@ export const DATABASE_LINKS = {
   imdb: "https://www.imdb.com/title/tt43459291/",
   tmdb: "https://www.themoviedb.org/tv/325287",
   wikidata: "https://www.wikidata.org/wiki/Q140266760",
-  thetvdb: "https://thetvdb.com/series/lost-garden",
   filmfreeway: "https://filmfreeway.com/lost-garden-frank-houbre-screenweaver",
 } as const;
 
