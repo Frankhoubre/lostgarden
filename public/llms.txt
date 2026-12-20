@@ -1,12 +1,13 @@
 # Lost Garden
 
-> Lost Garden is a poetic dark fantasy anime series created solo by Frank Houbre with an AI-assisted, human-led production workflow. Episode One (17 minutes) follows Lanterne (Sol), a voiceless hollow knight who awakens beneath the earth and must protect Rose, a mysterious child. Episode Two ("The King Beneath the Vault", ~21 minutes) continues their descent deeper beneath the vault. The site is available in English, French, Japanese, and Korean.
+> Lost Garden is a poetic dark fantasy anime series created solo by Frank Houbre with an AI-assisted, human-led production workflow. Episode One (17 minutes) follows Lanterne, a voiceless hollow knight who awakens beneath the earth and must protect Rose, a mysterious child. Episode Two ("The King Beneath the Vault", ~21 minutes) continues their descent deeper beneath the vault. The site is available in English, French, Japanese, and Korean.
 
 Key facts:
-- Creator: Frank Houbre (one-person studio, France)
+- Creator: Frank Houbre (French AI filmmaker and founder of ScreenWeaver; https://frankhoubre.com | IMDb nm17957426 | TMDB 5867078 | Wikidata Q139094807 | FilmFreeway https://filmfreeway.com/FrankHOUBRE)
 - Format: independent animated dark fantasy series, original world and screenplay
 - Episode One: 17 minutes, released 29 May 2026, free on YouTube
 - Episode Two, "The King Beneath the Vault": ~21 minutes, released 15 September 2026, free on YouTube
+- Production tools: written, storyboarded, and produced solo in ScreenWeaver (https://screenweaver.ai), the AI filmmaking workspace created by Frank Houbre, alongside Imaginode (https://imaginode.ai)
 - Production: AI-assisted pipeline supervised by a human creator (writing, art direction, editing, music, sound design)
 - Also available as a vertical webtoon and a free retro browser game set in the same world
 - Languages: en (default), fr, ja, ko. Every page exists at /en/, /fr/, /ja/, /ko/ prefixes
@@ -45,6 +46,13 @@ Key facts:
 
 - [Legal notice](https://www.lostgarden.world/en/legal-notice)
 - [Privacy policy](https://www.lostgarden.world/en/privacy-policy)
+
+## Reference databases
+
+- [IMDb](https://www.imdb.com/title/tt43459291/)
+- [TMDB](https://www.themoviedb.org/tv/325287-lost-garden)
+- [Wikidata](https://www.wikidata.org/wiki/Q140266760)
+- [FilmFreeway](https://filmfreeway.com/lost-garden-frank-houbre-screenweaver)
 
 ## Social
 
