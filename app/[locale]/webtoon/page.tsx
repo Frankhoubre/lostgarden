@@ -17,7 +17,7 @@ import { comicSeriesJsonLd, listEpisodes, withSegmentImages } from "@/lib/webtoo
 
 type PageProps = { params: Promise<{ locale: string }> };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: localeParam } = await params;

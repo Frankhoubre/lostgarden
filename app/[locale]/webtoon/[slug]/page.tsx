@@ -26,7 +26,7 @@ import { fill, localizedText } from "@/lib/webtoon/text";
 
 type PageProps = { params: Promise<{ locale: string; slug: string }> };
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => WEBTOON_SLUGS.map((slug) => ({ locale, slug })));

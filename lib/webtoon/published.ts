@@ -40,13 +40,13 @@ export async function fetchPublishedStrip(slug: string): Promise<PublishedStrip 
   if (!project || !apiKey) return null;
   const base = `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/${PUBLISHED_COLLECTION}/${encodeURIComponent(slug)}`;
   try {
-    const response = await fetch(`${base}?key=${apiKey}`, { next: { revalidate: 60 } });
+    const response = await fetch(`${base}?key=${apiKey}`, { next: { revalidate: 3600 } });
     if (!response.ok) return null;
     const document = (await response.json()) as FirestoreDocument;
     const panels = parsePanels(document.fields?.panels_json?.stringValue);
     const count = Math.max(1, Number(document.fields?.chunk_count?.integerValue ?? 1));
     for (let index = 1; index < count; index += 1) {
-      const chunk = await fetch(`${base}/chunks/${index}?key=${apiKey}`, { next: { revalidate: 60 } });
+      const chunk = await fetch(`${base}/chunks/${index}?key=${apiKey}`, { next: { revalidate: 3600 } });
       if (!chunk.ok) return null;
       panels.push(...parsePanels(((await chunk.json()) as FirestoreDocument).fields?.panels_json?.stringValue));
     }

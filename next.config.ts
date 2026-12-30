@@ -5,7 +5,8 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
   images: {
-    formats: ["image/avif", "image/webp"],
+    formats: ["image/webp"],
+    minimumCacheTTL: 2592000,
   },
   experimental: {
     // The dev filesystem cache (on by default in Next 16) kept serving a stale

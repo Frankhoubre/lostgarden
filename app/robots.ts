@@ -32,6 +32,14 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/", "/go/"],
       },
+      {
+        userAgent: "Bytespider",
+        disallow: "/",
+      },
+      {
+        userAgent: "YisouSpider",
+        disallow: "/",
+      },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE.url,

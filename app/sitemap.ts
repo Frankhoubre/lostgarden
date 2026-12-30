@@ -5,7 +5,7 @@ import { absoluteUrl, getSitemapEntries, localeHreflangAlternates } from "@/lib/
 import { listEpisodes } from "@/lib/webtoon/episode-seo";
 
 // The published webtoon episodes change with the studio: re-read them hourly.
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Every readable episode (the published series, then the built-in ones), with its last publication.
