@@ -85,6 +85,26 @@ export function SiteFooter() {
             sizes="(max-width: 640px) 85vw, 13rem"
           />
         </Link>
+        {/* Communauté de Frank, en anglais seulement (31 déc. 2026). */}
+        {locale === "en" && (
+          <div className="flex w-full max-w-xl flex-col items-center gap-4 rounded-2xl border border-ivory/15 bg-ivory/[0.04] px-6 py-7">
+            <p className="font-display text-lg font-semibold text-ivory sm:text-xl">
+              Want to make a series like this one?
+            </p>
+            <p className="font-body text-sm leading-relaxed text-ivory/75">
+              I’ve just opened a free community where I show how I make Lost Garden with AI. Beginners are welcome, and it’s free for the first 1,000 members.
+            </p>
+            <a
+              href="https://courses.frankhoubre.com/about?utm_source=lostgarden&utm_medium=footer&utm_campaign=community-en"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex min-h-11 items-center rounded-full border border-glow/50 px-6 py-2 font-display text-sm font-semibold uppercase tracking-wider text-ivory transition hover:border-magic hover:text-magic focus:outline-none focus-visible:ring-2 focus-visible:ring-glow/60"
+            >
+              Join for free
+            </a>
+            <p className="font-body text-xs text-ivory/60">Frank Houbre, director of Lost Garden</p>
+          </div>
+        )}
         <p className="font-body text-sm font-medium text-ivory/75">
           {dict.footer.byline}
         </p>
