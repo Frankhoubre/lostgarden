@@ -1,4 +1,5 @@
 import { after } from "next/server";
+import { SITE_URL } from "@/lib/seo";
 import { STALE_MS, chain, log, runStep } from "@/lib/webtoon/job-runner";
 import { loadJob, saveJob, sealToken, validStep } from "@/lib/webtoon/job-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
@@ -25,7 +26,10 @@ type RouteContext = { params: Promise<{ slug: string }> };
 
 export async function POST(request: Request, { params }: RouteContext) {
   const { slug } = await params;
-  const origin = new URL(request.url).origin;
+  const origin =
+    process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development"
+      ? new URL(request.url).origin
+      : SITE_URL.replace(/\/$/, "");
   const body = (await request.json().catch(() => ({}))) as {
     action?: "start" | "step" | "cancel" | "kick";
     job_id?: string;
@@ -39,7 +43,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   };
 
   if (body.action === "step") {
-    if (!body.job_id || !body.sealed || !validStep(slug, body.job_id, request.headers.get("x-job-signature"))) return Response.json({ error: "step refused" }, { status: 403 });
+    if (!body.job_id || !body.sealed || !validStep(slug, body.job_id, request.headers.get("x-job-signature"), body.sealed)) return Response.json({ error: "step refused" }, { status: 403 });
     const { job_id, sealed } = body;
     after(() => runStep(origin, slug, job_id, sealed).catch((error: unknown) => console.error("[webtoon job] step failed", error)));
     return Response.json({ ok: true }, { status: 202 });

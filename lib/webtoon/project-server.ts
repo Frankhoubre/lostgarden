@@ -91,19 +91,78 @@ const REMOTE_CACHE = new Map<string, { at: number; value: Promise<string> }>();
 const REMOTE_TTL_MS = 10 * 60_000;
 const REMOTE_MAX_ENTRIES = 300;
 const REMOTE_MAX_CHARS = 600_000;
+const REMOTE_MAX_BYTES = 25 * 1024 * 1024;
+
+export function isAllowedStorageUrl(src: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") return false;
+  if (url.hostname !== "firebasestorage.googleapis.com") return false;
+  const bucket = process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET;
+  if (bucket) {
+    return url.pathname.startsWith(`/v0/b/${bucket}/o/`);
+  }
+  if (process.env.NODE_ENV === "production") return false;
+  return url.pathname.startsWith("/v0/b/");
+}
+
+async function readResponseWithLimit(response: Response, maxBytes: number): Promise<Buffer> {
+  const declared = Number(response.headers.get("content-length") ?? 0);
+  if (declared && declared > maxBytes) throw new Error(`image too large (${declared} bytes)`);
+  if (!response.body) {
+    const buf = Buffer.from(await response.arrayBuffer());
+    if (buf.byteLength > maxBytes) throw new Error("image too large");
+    return buf;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => {});
+      throw new Error("image too large");
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks, total);
+}
 
 async function fetchAsDataUrl(src: string): Promise<string> {
-  const response = await fetch(src, { cache: "no-store", signal: AbortSignal.timeout(30_000) });
+  if (!isAllowedStorageUrl(src)) {
+    throw new Error(`image host refused: ${src.slice(0, 80)}`);
+  }
+  const response = await fetch(src, {
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(30_000),
+  });
   if (!response.ok) throw new Error(`image ${response.status}: ${src.slice(0, 80)}`);
-  const type = response.headers.get("content-type") ?? "image/jpeg";
-  const bytes = Buffer.from(await response.arrayBuffer());
+  const type = (response.headers.get("content-type") ?? "image/jpeg").split(";")[0].trim().toLowerCase();
+  if (!type.startsWith("image/")) throw new Error(`unexpected content-type: ${type}`);
+  const bytes = await readResponseWithLimit(response, REMOTE_MAX_BYTES);
   return `data:${type};base64,${bytes.toString("base64")}`;
 }
 
 /** An image as a data URL: a file of the site (`/webtoon/...`) or a Storage URL of a project. */
 export async function imageAsDataUrl(src: string): Promise<string> {
-  if (src.startsWith("data:")) return src;
+  if (src.startsWith("data:")) {
+    if (!/^data:image\/(png|jpeg|webp);base64,/i.test(src)) {
+      throw new Error("data URL refused");
+    }
+    return src;
+  }
   if (/^https?:\/\//.test(src)) {
+    if (!isAllowedStorageUrl(src)) {
+      throw new Error(`image host refused: ${src.slice(0, 80)}`);
+    }
     const now = Date.now();
     const hit = REMOTE_CACHE.get(src);
     if (hit && now - hit.at < REMOTE_TTL_MS) return hit.value;

@@ -18,9 +18,14 @@ import type { MailContent } from "./alerts-mail";
 
 // ---- Secrets and signed links ----
 
-/** Its own variable when set, else derived from the gateway key the server already keeps. */
+/** Its own secret in production (no fallback to AI_GATEWAY_API_KEY in prod). */
 function secretKey(): Buffer {
-  const material = process.env.WEBTOON_ALERTS_SECRET || `${process.env.AI_GATEWAY_API_KEY ?? ""}:webtoon-alerts-v1`;
+  const dedicated = process.env.WEBTOON_ALERTS_SECRET;
+  const material =
+    dedicated ||
+    (process.env.NODE_ENV !== "production"
+      ? `${process.env.AI_GATEWAY_API_KEY ?? ""}:webtoon-alerts-v1`
+      : "");
   if (material.length < 24) throw new Error("no server secret for episode alerts (WEBTOON_ALERTS_SECRET)");
   return createHash("sha256").update(material).digest();
 }
@@ -39,6 +44,139 @@ export function normalizeEmail(value: unknown): string | null {
   const email = value.trim().toLowerCase();
   if (email.length < 6 || email.length > 254) return null;
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : null;
+}
+
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  "9k3r.com",
+  "tanpony.com",
+  "ripelane.com",
+  "guerrillamail.com",
+  "guerrillamail.org",
+  "guerrillamail.net",
+  "guerrillamail.biz",
+  "guerrillamail.de",
+  "guerrillamail.info",
+  "guerrillamailblock.com",
+  "grr.la",
+  "pokemail.net",
+  "spam4.me",
+  "sharklasers.com",
+  "mailinator.com",
+  "mailinator.net",
+  "mailinator2.com",
+  "yopmail.com",
+  "yopmail.fr",
+  "yopmail.net",
+  "10minutemail.com",
+  "10minutemail.net",
+  "10minutemail.org",
+  "trashmail.com",
+  "trashmail.me",
+  "trashmail.net",
+  "trashmail.org",
+  "trashmail.io",
+  "trashmail.at",
+  "tempmail.com",
+  "tempmail.net",
+  "tempmail.org",
+  "temp-mail.org",
+  "temp-mail.io",
+  "tempail.com",
+  "throwaway.email",
+  "throwawaymail.com",
+  "getnada.com",
+  "nada.email",
+  "dispostable.com",
+  "maildrop.cc",
+  "mailnesia.com",
+  "mohmal.com",
+  "fakeinbox.com",
+  "emailondeck.com",
+  "mintemail.com",
+  "mytemp.email",
+  "mailcatch.com",
+  "spamgourmet.com",
+  "burnermail.io",
+  "inboxbear.com",
+  "crazymailing.com",
+  "jetable.org",
+  "courrieltemporaire.com",
+  "ephemail.net",
+  "binkmail.com",
+  "spambox.us",
+  "generator.email",
+  "harakirimail.com",
+  "mailnull.com",
+  "meltmail.com",
+  "spambog.com",
+  "spambog.de",
+  "spambog.ru",
+  "wegwerfmail.de",
+  "wegwerfmail.net",
+  "wegwerfmail.org",
+  "mailtemp.info",
+  "tmpmail.org",
+  "tmpmail.net",
+  "moakt.com",
+  "moakt.ws",
+  "emailfake.com",
+  "dropmail.me",
+]);
+
+const DISPOSABLE_EMAIL_PATTERNS = [
+  /^guerrillamail\./,
+  /^yopmail\./,
+  /^10minutemail\./,
+  /^trashmail\./,
+  /^tempmail\./,
+  /^temp-mail\./,
+  /\.invalid$/,
+  /\.example$/,
+  /\.test$/,
+  /\.localhost$/,
+];
+
+export function isDisposableEmail(email: string): boolean {
+  const at = email.lastIndexOf("@");
+  if (at === -1) return true;
+  const domain = email.slice(at + 1).trim().toLowerCase().replace(/\.$/, "");
+  if (!domain || !domain.includes(".")) return true;
+  if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) return true;
+  if (DISPOSABLE_EMAIL_PATTERNS.some((re) => re.test(domain))) return true;
+  for (const blocked of DISPOSABLE_EMAIL_DOMAINS) {
+    if (domain.endsWith(`.${blocked}`)) return true;
+  }
+  return false;
+}
+
+export function clientIp(request: Request): string {
+  const vercelFwd = request.headers.get("x-vercel-forwarded-for");
+  if (vercelFwd) return vercelFwd.split(",")[0].trim();
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+  const fwd = request.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0].trim();
+  return "local";
+}
+
+export async function verifyTurnstileToken(token: unknown, remoteIp: string): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return true;
+  if (typeof token !== "string" || !token) return false;
+  try {
+    const form = new URLSearchParams({ secret, response: token, remoteip: remoteIp });
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form,
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true;
+  } catch {
+    return false;
+  }
 }
 
 /** The document id of an address: 43 base64url characters only the server can compute. */

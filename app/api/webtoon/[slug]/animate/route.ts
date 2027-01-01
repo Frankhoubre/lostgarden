@@ -3,7 +3,7 @@ import path from "node:path";
 import { recordCostLater } from "@/lib/webtoon/cost-server";
 import { MOTION_MODEL, MOTION_RESOLUTION, motionEstimate, motionSeconds } from "@/lib/webtoon/motion";
 import { startVideo, videoStatus, type VideoImage } from "@/lib/webtoon/providers/gateway-video";
-import { getProjectContext, publicImageFile } from "@/lib/webtoon/project-server";
+import { getProjectContext, isAllowedStorageUrl, publicImageFile } from "@/lib/webtoon/project-server";
 import { uploadToStorage } from "@/lib/webtoon/storage-server";
 import { verifyStudioRequest } from "@/lib/webtoon/studio-server";
 import type { PanelMotion } from "@/lib/webtoon/types";
@@ -31,7 +31,49 @@ type RouteContext = { params: Promise<{ slug: string }> };
 const PUBLIC_ORIGIN = /^https:\/\//.test(process.env.NEXT_PUBLIC_SITE_URL ?? "") ? process.env.NEXT_PUBLIC_SITE_URL : "https://www.lostgarden.world";
 const MIME: Record<string, string> = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
 const LOCAL_IMAGE = /^\/[\w./%-]+\.(jpe?g|png|webp)$/i;
-const STORAGE_IMAGE = /^https:\/\/firebasestorage\.googleapis\.com\/\S+$/;
+const VIDEO_MAX_BYTES = 50 * 1024 * 1024;
+
+function isSafeVideoUrl(raw: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") return false;
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  if (
+    !host ||
+    host === "localhost" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    host === "metadata.google.internal" ||
+    host === "::1" ||
+    host === "::" ||
+    /^fe[89ab][0-9a-f]:/i.test(host) ||
+    /^fc[0-9a-f]{2}:|^fd[0-9a-f]{2}:/i.test(host)
+  ) {
+    return false;
+  }
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) {
+    const parts = host.split(".").map(Number);
+    if (parts.some((p) => p > 255)) return false;
+    const [a, b] = parts;
+    if (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && b === 168) ||
+      a >= 224
+    ) {
+      return false;
+    }
+  }
+  return true;
+}
 
 /**
  * The image as the gateway can read it. Most video models only fetch a URL:
@@ -39,9 +81,9 @@ const STORAGE_IMAGE = /^https:\/\/firebasestorage\.googleapis\.com\/\S+$/;
  * and sent as bytes otherwise (a file added locally, not deployed yet).
  */
 async function gatewayImage(image: string): Promise<VideoImage> {
-  if (STORAGE_IMAGE.test(image)) return { type: "url", url: image };
+  if (isAllowedStorageUrl(image)) return { type: "url", url: image };
   try {
-    const online = await fetch(`${PUBLIC_ORIGIN}${image}`, { method: "HEAD", redirect: "follow", cache: "no-store" });
+    const online = await fetch(`${PUBLIC_ORIGIN}${image}`, { method: "HEAD", redirect: "error", cache: "no-store" });
     if (online.ok && (online.headers.get("content-type") ?? "").startsWith("image/")) return { type: "url", url: online.url };
   } catch {
     // Not reachable: the bytes below.
@@ -52,11 +94,41 @@ async function gatewayImage(image: string): Promise<VideoImage> {
 }
 
 async function videoBytes(video: { url?: string; base64?: string }): Promise<Buffer> {
-  if (video.base64) return Buffer.from(video.base64, "base64");
+  if (video.base64) {
+    const buf = Buffer.from(video.base64, "base64");
+    if (buf.byteLength > VIDEO_MAX_BYTES) throw new Error("video too large");
+    return buf;
+  }
   if (!video.url) throw new Error("no video to download");
-  const response = await fetch(video.url, { cache: "no-store" });
+  if (!isSafeVideoUrl(video.url)) throw new Error("video URL refused");
+  const response = await fetch(video.url, {
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(60_000),
+  });
   if (!response.ok) throw new Error(`video download ${response.status}`);
-  return Buffer.from(await response.arrayBuffer());
+  const declared = Number(response.headers.get("content-length") ?? 0);
+  if (declared && declared > VIDEO_MAX_BYTES) throw new Error("video too large");
+  if (!response.body) {
+    const buf = Buffer.from(await response.arrayBuffer());
+    if (buf.byteLength > VIDEO_MAX_BYTES) throw new Error("video too large");
+    return buf;
+  }
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > VIDEO_MAX_BYTES) {
+      await reader.cancel().catch(() => {});
+      throw new Error("video too large");
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks, total);
 }
 
 export async function POST(request: Request, { params }: RouteContext) {
@@ -83,7 +155,7 @@ export async function POST(request: Request, { params }: RouteContext) {
   const prompt = String(body.prompt ?? "").trim().slice(0, 1500);
   const seconds = motionSeconds(body.seconds);
   if (!/^[\w-]{1,80}$/.test(panelId)) return Response.json({ error: "unknown panel" }, { status: 400 });
-  if (!LOCAL_IMAGE.test(image) && !STORAGE_IMAGE.test(image)) return Response.json({ error: "La case n'a pas d'image à animer" }, { status: 400 });
+  if (!LOCAL_IMAGE.test(image) && !isAllowedStorageUrl(image)) return Response.json({ error: "La case n'a pas d'image à animer" }, { status: 400 });
   if (!prompt) return Response.json({ error: "Écrivez d'abord le mouvement voulu" }, { status: 400 });
 
   try {

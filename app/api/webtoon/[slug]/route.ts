@@ -7,7 +7,7 @@ import { getWebtoonScript, WEBTOON_SLUGS } from "@/lib/webtoon/scripts";
  * computed layout. This is the contract ScreenWeaver (or any renderer) reads.
  * When the studio published an edited version, that version is served.
  */
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 export function generateStaticParams() {
   return WEBTOON_SLUGS.map((slug) => ({ slug }));

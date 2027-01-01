@@ -47,7 +47,7 @@ export async function chain(origin: string, slug: string, jobId: string, sealed:
     try {
       const response = await fetch(`${origin}/api/webtoon/${encodeURIComponent(slug)}/job`, {
         method: "POST",
-        headers: { "content-type": "application/json", "x-job-signature": stepSignature(slug, jobId) },
+        headers: { "content-type": "application/json", "x-job-signature": stepSignature(slug, jobId, sealed) },
         body: JSON.stringify({ action: "step", job_id: jobId, sealed }),
         signal: AbortSignal.timeout(20_000),
       });

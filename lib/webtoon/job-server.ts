@@ -18,9 +18,14 @@ import type { LibraryOverlay, ReferenceAsset, WebtoonPanel } from "./types";
 const PROJECT = () => process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID ?? "";
 const BASE = () => `https://firestore.googleapis.com/v1/projects/${PROJECT()}/databases/(default)/documents`;
 
-/** The key of the job secrets: its own variable when set, else derived from the gateway key the server already keeps. */
+/** The key of the job secrets: its own variable in production (no fallback to AI_GATEWAY_API_KEY in prod). */
 function secretKey(): Buffer {
-  const material = process.env.WEBTOON_JOB_SECRET || `${process.env.AI_GATEWAY_API_KEY ?? ""}:webtoon-job-v1`;
+  const dedicated = process.env.WEBTOON_JOB_SECRET;
+  const material =
+    dedicated ||
+    (process.env.NODE_ENV !== "production"
+      ? `${process.env.AI_GATEWAY_API_KEY ?? ""}:webtoon-job-v1`
+      : "");
   if (material.length < 24) throw new Error("no server secret for background jobs (WEBTOON_JOB_SECRET)");
   return createHash("sha256").update(material).digest();
 }
@@ -40,15 +45,22 @@ export function openToken(sealed: string): string {
 }
 
 /** The signature of a step call: only this server can start the next step of a job. */
-export function stepSignature(slug: string, jobId: string): string {
-  return createHmac("sha256", secretKey()).update(`${slug}:${jobId}`).digest("base64url");
+export function stepSignature(slug: string, jobId: string, sealed?: string): string {
+  const sealedHash = sealed ? createHash("sha256").update(sealed).digest("base64url") : "";
+  const message = sealed ? `${slug}:${jobId}:${sealedHash}` : `${slug}:${jobId}`;
+  return createHmac("sha256", secretKey()).update(message).digest("base64url");
 }
 
-export function validStep(slug: string, jobId: string, signature: string | null): boolean {
+export function validStep(slug: string, jobId: string, signature: string | null, sealed?: string): boolean {
   if (!signature) return false;
-  const expected = Buffer.from(stepSignature(slug, jobId));
   const given = Buffer.from(signature);
-  return expected.length === given.length && timingSafeEqual(expected, given);
+  const candidates = sealed
+    ? [stepSignature(slug, jobId, sealed), stepSignature(slug, jobId)]
+    : [stepSignature(slug, jobId)];
+  return candidates.some((c) => {
+    const expected = Buffer.from(c);
+    return expected.length === given.length && timingSafeEqual(expected, given);
+  });
 }
 
 /** A fresh ID token of the studio account, from the refresh token the tab handed over. */
